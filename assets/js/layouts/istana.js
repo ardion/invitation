@@ -16,6 +16,8 @@
   L.fonts = 'Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=PT+Sans:wght@400;700';
   var A = 'assets/img/istana/', P = 'assets/img/delima/';
 
+  /* bunga sampul diunduh begitu skrip ini dimuat, sebelum HTML undangan dibuat, supaya tidak muncul telat */
+  new Image().src = A + 'bunga.png';
   function img(f, cls) { return '<img class="' + (cls || '') + '" src="' + A + f + '" alt="" loading="lazy">'; }
   /* hiasan bergoyang dari pangkalnya; flip = dicerminkan lewat gambar dalam, bukan pembungkus (GSAP) */
   function deco(f, cls, flip) { return '<div class="ti-d ' + cls + '" aria-hidden="true">' + img(f, flip ? 'flip' : '') + '</div>'; }
@@ -147,8 +149,9 @@
           '<button class="ti-btn" id="open-btn" type="button">' + UK.icon('mail', 18) + 'Buka Undangan</button>' +
         '</div>' +
         /* rumpun mawar diam di kaki sampul (tanpa gerak), susunan sama dengan taman */
-        '<div class="ti-cover-fl" aria-hidden="true">' + deco('bunga.png', 'flw ck l') + deco('bunga.png', 'flw ck r', 1) +
-          deco('bunga.png', 'flw fl') + deco('bunga.png', 'flw fr', 1) + deco('bunga.png', 'flw cf') + '</div>' +
+        ('<div class="ti-cover-fl" aria-hidden="true">' + deco('bunga.png', 'flw ck l') + deco('bunga.png', 'flw ck r', 1) +
+          deco('bunga.png', 'flw fl') + deco('bunga.png', 'flw fr', 1) + deco('bunga.png', 'flw cf') + '</div>')
+          .replace(/ loading="lazy"/g, ' fetchpriority="high"') +
         /* pintu Prancis: tampil saat tombol ditekan, lalu berayun terbuka */
         '<div class="ti-doors" aria-hidden="true">' + door('l') + door('r') + '</div>' +
       '</div>' +
@@ -272,6 +275,8 @@
   L.open = function (done) {
     if (!motion()) return instant(done);
     run(function () {
+      /* nama & kabut disembunyikan sejak awal: kalau tidak, nama sempat terlihat lewat kaca pintu saat latar sampul memudar */
+      gsap.set('.ti-veil, .ti-names-card', { autoAlpha: 0 });
       gsap.set('.ti-doors', { visibility: 'visible' });
       gsap.timeline({ onComplete: done })
         /* pintu tertutup muncul di atas sampul, lalu latar sampul memudar: taman tampak di balik pintu */
