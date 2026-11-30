@@ -1,0 +1,79 @@
+# Undangan per pasangan lewat Google Sheets
+
+Setiap pelanggan punya satu alamat: `domainanda.com/diky-yuni`. Nama tamu ditambahkan dengan `?to=`:
+`domainanda.com/diky-yuni?to=Pak Budi`.
+
+Ada dua sheet yang berbeda fungsi:
+
+| Sheet | Isi | Dibaca situs? | Publik? |
+|---|---|---|---|
+| **Pasangan** (satu untuk semua pelanggan) | Satu baris per pelanggan: nama, tanggal, acara, rekening | Ya | Ya (terbit ke web) |
+| **Tamu** (satu per pelanggan) | Nama tamu dan nomor WhatsApp | Tidak | Tidak |
+
+> **Peringatan.** Sheet Pasangan yang diterbitkan ke web bisa dibaca siapa pun yang tahu URL CSV-nya,
+> **termasuk semua baris pelanggan dan nomor rekeningnya**. Pakai ini untuk tahap awal. Untuk pelanggan
+> sungguhan dalam jumlah banyak, bacalah lewat fungsi server kecil supaya rekening tidak terbuka.
+> Jangan menaruh data yang tidak boleh terbuka (misalnya nomor WhatsApp tamu) di sheet Pasangan.
+
+## 1. Sheet Pasangan
+
+Baris pertama adalah nama kolom (persis seperti di bawah). Contoh lengkap: `docs/contoh-pasangan.csv`.
+
+**Wajib:** `slug`, `pria`, `wanita`, `tanggal`. Kolom lain boleh kosong.
+
+| Kolom | Isi | Contoh |
+|---|---|---|
+| `slug` | Alamat undangan. Huruf kecil, angka, tanda minus. Harus unik. | `diky-yuni` |
+| `template` | Id template. Kosong = `pawiwahan-prada`. | `pawiwahan-prada` |
+| `pria`, `wanita` | Nama lengkap dengan gelar | `Diky Pratama, S.T.` |
+| `panggilan_pria`, `panggilan_wanita` | Nama di sampul. Kosong = kata pertama nama. | `Diky` |
+| `ortu_pria`, `ortu_wanita` | Keterangan di bawah nama | `Putra Bapak Slamet & Ibu Sri Wahyuni` |
+| `tanggal` | Format `2027-01-23` | `2027-01-23` |
+| `akad`, `resepsi` | Jam. Kosong = acara itu tidak tampil. | `08.00 WIB` |
+| `tempat` | Lokasi. Dipakai juga untuk tombol Google Maps. | `Gedung Kenanga, Yogyakarta` |
+| `rek1_bank`, `rek1_logo`, `rek1_no`, `rek1_nama` | Rekening 1 (sampai `rek4_`). Kosong semua = bagian Tanda kasih tidak tampil. | `BCA`, `bca`, `0000 0000 00`, `Diky Pratama` |
+| `kisah1_tahun`, `kisah1_judul`, `kisah1_isi` | Babak Kisah Kami (sampai `kisah5_`). Kosong = bagian Kisah Kami tidak tampil. | `2019`, `Pertama bertemu`, `...` |
+
+Kode logo bank (`rek1_logo`): `bca`, `mandiri`, `bni`, `bri`. Kosong = nama bank ditulis sebagai teks.
+
+**Tips:**
+- Beri kolom `tanggal` format **Teks biasa** (Format > Angka > Teks biasa), kalau tidak Sheets mengubahnya menjadi tanggal lokal.
+- Tanda `<` dan `>` otomatis dibuang dari semua isi, dan `"` diganti `”`.
+
+## 2. Menerbitkan sheet Pasangan
+
+1. Buka sheet Pasangan, **Berkas > Bagikan > Publikasikan ke web**.
+2. Pilih tab **Pasangan** dan format **Nilai yang dipisahkan koma (.csv)**, lalu **Publikasikan**.
+3. Salin URL-nya (berbentuk `https://docs.google.com/spreadsheets/d/e/.../pub?output=csv`).
+4. Tempel di `assets/js/data.js`, pada `UK.config.sheetUrl`.
+5. Naikkan `UK.version`, commit, dan push.
+
+Perubahan di sheet baru terlihat di undangan setelah sekitar 5 menit (jeda Google).
+
+## 3. Sheet Tamu (milik tiap pelanggan)
+
+Contoh: `docs/contoh-tamu.csv`. Isi nama dan nomor WhatsApp (format `62812...`, tanpa `+`), lalu rumus
+membuat link dan tombol kirim:
+
+| Kolom | Isi |
+|---|---|
+| A `nama_tamu` | `Pak Budi` |
+| B `whatsapp` | `62812000000001` |
+| C `link_tamu` | `="https://domainanda.com/diky-yuni?to="&ENCODEURL(A2)` |
+| D `kirim_whatsapp` | `="https://wa.me/"&B2&"?text="&ENCODEURL("Kepada Yth. "&A2&CHAR(10)&"Kami mengundang Anda ke pernikahan kami: "&C2)` |
+
+Seret rumus ke bawah untuk semua tamu. Menekan link di kolom D membuka WhatsApp dengan pesan yang sudah terisi.
+Ganti `domainanda.com` dan `diky-yuni` sesuai milik pelanggan.
+
+## 4. Alamat di Vercel
+
+`vercel.json` mengalihkan `/<slug>` ke `demo.html`. Tidak perlu membuat folder per pelanggan. Untuk
+subdomain per pelanggan (`diky-yuni.domainanda.com`) dibutuhkan domain sendiri dengan wildcard DNS;
+itu bisa menyusul tanpa mengubah isi sheet.
+
+## Yang belum per pasangan
+
+- **Foto.** Template masih memakai foto contoh. Foto asli tiap pelanggan perlu cara unggah tersendiri.
+- **Template selain Pawiwahan Prada.** Kolom `template` sudah dibaca, tapi belum diuji di template lain.
+  Template lain yang belum menangani daftar rekening kosong akan menampilkan judul Tanda kasih tanpa isi.
+- **Jenis acara.** Baru pernikahan (dua mempelai). Khitanan dan aqiqah menyusul.

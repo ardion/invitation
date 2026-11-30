@@ -1,5 +1,6 @@
 /* =========================================================
-   Undangan interaktif — demo.html#<id-template>
+   Undangan interaktif — demo.html#<id-template>  (demo)
+                      atau /<slug-pasangan>      (undangan asli, data dari Google Sheets: couple.js)
    Parameter opsional:  ?to=Nama+Tamu   (nama tamu di sampul)
                         ?live=1         (sembunyikan bar demo)
    ========================================================= */
@@ -8,8 +9,10 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var params = (function () { try { return new URLSearchParams(location.search); } catch (e) { return { get: function () { return null; } }; } })();
   var cdTimer = null, audio = null, io = null, layout = null;
+  var couple = null;   /* {tpl, e} bila dibuka lewat /<slug>, selain itu mode demo */
 
   function pick() {
+    if (couple) return couple.tpl;
     var id = decodeURIComponent(location.hash.slice(1));
     return UK.templates.filter(function (t) { return t.id === id; })[0] || UK.templates[0];
   }
@@ -53,9 +56,9 @@
       UK.loadLayout(t.layout, function (ok) { if (!ok) failed[t.layout] = true; render(); });
       return;
     }
-    var e = UK.sample[tpl.events[0]], q = UK.quotes[tpl.quote], jw = !!t.jawa;
+    var e = couple ? couple.e : UK.sample[tpl.events[0]], q = UK.quotes[tpl.quote], jw = !!t.jawa;
     stopMusic(); clearInterval(cdTimer); if (io) io.disconnect();
-    document.title = tpl.name + ' · Demo Undangan · ' + UK.config.brand;
+    document.title = couple ? 'Undangan Pernikahan ' + e.names.join(' & ') : tpl.name + ' · Demo Undangan · ' + UK.config.brand;
     document.body.classList.add('locked');
 
     var root = document.documentElement.style;
@@ -79,7 +82,7 @@
     }).join('');
     var mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.place);
     var orderUrl = UK.wa('Halo ' + UK.config.brand + ', saya mau pesan template "' + tpl.name + '".');
-    var showBar = params.get('live') !== '1';
+    var showBar = !couple && params.get('live') !== '1';
 
     var parts = {
       countdown: '<div class="cd" id="cd" role="timer" aria-label="Hitung mundur ke hari acara"></div>',
@@ -94,7 +97,7 @@
         '<div class="wishes" id="wishes" aria-live="polite"></div>',
       /* e.banks = [{name, no, owner}, ...] untuk beberapa rekening; bila tidak ada, pakai e.bank */
       gift: (e.banks || [e.bank]).map(function (b) {
-        return '<div class="rek"><small>' + UK.esc(b.name) + '</small><b class="rek-no">' + b.no + '</b><small>a.n. ' + UK.esc(b.owner) + ' (contoh)</small><br>' +
+        return '<div class="rek"><small>' + UK.esc(b.name) + '</small><b class="rek-no">' + b.no + '</b><small>a.n. ' + UK.esc(b.owner) + (e.real ? '' : ' (contoh)') + '</small><br>' +
           '<button class="pbtn light copy" type="button">' + UK.icon('copy', 18) + '<span>Salin nomor</span></button></div>';
       }).join('')
     };
@@ -291,6 +294,17 @@
     if (btn) { btn.classList.remove('on'); btn.setAttribute('aria-pressed', 'false'); btn.setAttribute('aria-label', 'Nyalakan musik'); btn.innerHTML = UK.icon('musicOff', 20); }
   }
 
-  window.addEventListener('hashchange', render);
-  render();
+  /* /<slug>: ambil data pasangan dulu, baru tampilkan. Selain itu mode demo (template dari #hash). */
+  var slug = UK.couple && UK.couple.slug();
+  if (slug) {
+    UK.couple.loading(app);
+    UK.couple.load(slug, function (err, res) {
+      if (err) return UK.couple.fail(app, err);
+      couple = res;
+      render();
+    });
+  } else {
+    window.addEventListener('hashchange', render);
+    render();
+  }
 })(window.UK);

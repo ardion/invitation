@@ -1,0 +1,128 @@
+/* =========================================================
+   UNDANGAN PER PASANGAN
+   demo.html dibuka lewat /<slug> (mis. /diky-yuni). Data pasangan dibaca dari satu
+   Google Sheets (terbit ke web sebagai CSV, URL-nya di UK.config.sheetUrl), satu baris
+   per pelanggan. Nama tamu tetap dari ?to=. Panduan kolom: docs/gsheet.md.
+
+   UK.couple.slug()      -> slug dari alamat, atau '' (mode demo biasa)
+   UK.couple.load(slug, cb) -> cb(null, {tpl, e}) atau cb({kind, miss}) bila gagal
+   UK.couple.fail(app, err) -> tampilkan pesan ramah untuk pengunjung
+   ========================================================= */
+(function (UK) {
+  var DAYS = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+  var MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  var DEFAULT_TEMPLATE = 'pawiwahan-prada';
+
+  function slug() {
+    var p = location.pathname.replace(/^\/+|\/+$/g, '');
+    return /^[a-z0-9][a-z0-9-]*$/i.test(p) ? p.toLowerCase() : '';
+  }
+
+  /* CSV (RFC 4180): kutip ganda, koma dan baris baru di dalam kutip, CRLF */
+  function parseCSV(s) {
+    var rows = [], row = [], f = '', q = false, i, c;
+    s = s.replace(/^﻿/, '');
+    for (i = 0; i < s.length; i++) {
+      c = s.charAt(i);
+      if (q) {
+        if (c === '"') { if (s.charAt(i + 1) === '"') { f += '"'; i++; } else q = false; } else f += c;
+      } else if (c === '"') q = true;
+      else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && s.charAt(i + 1) === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+      else f += c;
+    }
+    if (f !== '' || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  }
+
+  /* Isi sheet berasal dari pelanggan, jadi tidak dipercaya: buang < > supaya tidak bisa
+     membentuk tag, dan ganti " supaya tidak memutus atribut HTML. */
+  function clean(v) { return String(v == null ? '' : v).replace(/[<>]/g, '').replace(/"/g, '”').replace(/\s+/g, ' ').trim(); }
+
+  function parseDate(s) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s) || (function (x) { return x && [x[0], x[3], x[2], x[1]]; })(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/.exec(s));
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3], dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return { y: y, mo: mo, d: d, wd: dt.getUTCDay() };
+  }
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function firstTime(s) { var m = /(\d{1,2})[.:](\d{2})/.exec(s || ''); return m ? two(+m[1]) + ':' + m[2] : '08:00'; }
+
+  function build(r) {
+    var c = function (k) { return clean(r[k]); };
+    var miss = ['slug', 'pria', 'wanita', 'tanggal'].filter(function (k) { return !c(k); });
+    var d = c('tanggal') && parseDate(c('tanggal'));
+    if (c('tanggal') && !d) miss.push('tanggal (tulis 2027-01-23)');
+    if (miss.length) return { kind: 'incomplete', miss: miss };
+
+    var tpl = UK.templates.filter(function (t) { return t.id === c('template') && t.events.indexOf('Pernikahan') > -1; })[0] ||
+              UK.templates.filter(function (t) { return t.id === DEFAULT_TEMPLATE; })[0];
+    var call = function (full, k) { return c(k) || full.split(',')[0].split(' ')[0]; };
+    var pp = call(c('pria'), 'panggilan_pria'), pw = call(c('wanita'), 'panggilan_wanita');
+
+    var events = [];
+    if (c('akad')) events.push({ n: 'Akad Nikah', t: c('akad') });
+    if (c('resepsi')) events.push({ n: 'Resepsi', t: c('resepsi') });
+    if (!events.length) events.push({ n: 'Acara', t: '08.00 WIB' });
+
+    var banks = [];
+    for (var i = 1; i <= 4; i++) {
+      var no = c('rek' + i + '_no'), who = c('rek' + i + '_nama');
+      if (!no || !who) continue;
+      var logo = c('rek' + i + '_logo').toLowerCase();
+      banks.push({ name: c('rek' + i + '_bank') || 'Rekening', logo: /^[a-z0-9-]+$/.test(logo) ? logo : '', no: no, owner: who });
+    }
+    var story = [];
+    for (var k = 1; k <= 5; k++) {
+      if (c('kisah' + k + '_judul') || c('kisah' + k + '_isi')) story.push({ y: c('kisah' + k + '_tahun'), t: c('kisah' + k + '_judul'), d: c('kisah' + k + '_isi') });
+    }
+
+    var e = {
+      real: true,
+      pre: 'The Wedding of', names: [pp, pw], hash: '#' + pp + pw,
+      date: two(d.d) + ' · ' + two(d.mo) + ' · ' + d.y,
+      long: DAYS[d.wd] + ', ' + d.d + ' ' + MONTHS[d.mo - 1] + ' ' + d.y,
+      target: d.y + '-' + two(d.mo) + '-' + two(d.d) + 'T' + firstTime(c('akad') || c('resepsi')) + ':00+07:00',
+      intro: 'untuk menghadiri acara pernikahan putra-putri kami:',
+      people: [{ n: c('pria'), d: c('ortu_pria') }, { n: c('wanita'), d: c('ortu_wanita') }],
+      events: events, place: c('tempat'), banks: banks, bank: banks[0] || null, story: story.length ? story : undefined
+    };
+    return { tpl: tpl, e: e };
+  }
+
+  function load(s, cb) {
+    var url = UK.config.sheetUrl;
+    if (!url || !window.fetch) return cb({ kind: 'offline' });
+    fetch(url).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (txt) {
+      var rows = parseCSV(txt).filter(function (r) { return r.some(function (x) { return x.trim(); }); });
+      if (!rows.length) return cb({ kind: 'notfound' });
+      var head = rows[0].map(function (h) { return h.trim().toLowerCase().replace(/\s+/g, '_'); }), hit = null;
+      rows.slice(1).some(function (r) {
+        var o = {}; head.forEach(function (h, i) { o[h] = r[i]; });
+        if (clean(o.slug).toLowerCase() === s) { hit = o; return true; }
+      });
+      if (!hit) return cb({ kind: 'notfound' });
+      var res = build(hit);
+      if (res.kind) return cb(res);
+      cb(null, res);
+    }).catch(function () { cb({ kind: 'offline' }); });
+  }
+
+  /* pesan untuk pengunjung (tanpa istilah teknis); kolom yang kurang hanya untuk pemilik */
+  function fail(app, err) {
+    var msg = {
+      notfound: ['Undangan tidak ditemukan', 'Periksa kembali link yang Anda terima, atau hubungi pengirim undangan.'],
+      offline: ['Undangan belum bisa dimuat', 'Periksa koneksi internet Anda, lalu muat ulang halaman ini.'],
+      incomplete: ['Data undangan belum lengkap', 'Pemilik undangan perlu melengkapi: ' + (err.miss || []).join(', ') + '.']
+    }[err.kind] || ['Undangan belum bisa dimuat', 'Coba lagi beberapa saat lagi.'];
+    document.body.classList.remove('locked');
+    app.innerHTML = '<div style="min-height:100svh;display:flex;align-items:center;justify-content:center;padding:32px;text-align:center;background:#2b1810;color:#fff8f6;font:16px/1.6 Raleway,system-ui,sans-serif">' +
+      '<div style="max-width:320px"><h1 style="font:600 26px/1.25 \'Playfair Display\',Georgia,serif;margin-bottom:12px">' + UK.esc(msg[0]) + '</h1><p style="color:#e9dcd5">' + UK.esc(msg[1]) + '</p></div></div>';
+  }
+  function loading(app) {
+    app.innerHTML = '<div role="status" style="min-height:100svh;display:flex;align-items:center;justify-content:center;background:#2b1810;color:#c59b5f;font:600 13px Raleway,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase">Memuat undangan</div>';
+  }
+
+  UK.couple = { slug: slug, load: load, fail: fail, loading: loading, parseCSV: parseCSV };
+})(window.UK);

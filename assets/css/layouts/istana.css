@@ -1,0 +1,200 @@
+/* =========================================================
+   TAMAN ISTANA
+   Palet: merah anggur #702430 / #8E3B46, emas sampanye #C5A059, gading #FEF9F2,
+          gading tua #F8F3EC, mawar tua #8E4B5A, tinta #1D1C18, abu mawar #544243
+   Huruf: Great Vibes (nama & judul) + Cormorant Garamond (subjudul, ayat, tanggal) + PT Sans (teks)
+   ========================================================= */
+
+/* ---------- sampul (sesuai desain Stitch) ---------- */
+.ti-cover { background: transparent; justify-content: flex-start; align-items: stretch; overflow: hidden; color: #1D1C18; }
+.ti-cover-bg { position: absolute; inset: 0; background: #FEF9F2; }
+/* foto selebar layar, bawahnya memudar ke gading (tanpa tepi lurus) */
+.ti-cover-ph { position: relative; flex: none; width: 100%; height: 58svh; overflow: hidden; -webkit-mask: linear-gradient(#000 58%, transparent); mask: linear-gradient(#000 58%, transparent); }
+.ti-cover-ph-in { position: absolute; inset: 0; background-size: cover; background-position: 50% 18%; background-color: #EDE3D3; }
+.ti-cover-in { position: relative; z-index: 5; width: 100%; max-width: 420px; margin: -5svh auto 0; padding: 0 24px; text-align: center; font-family: 'PT Sans', sans-serif; }
+.ti-pre { font: 600 16px 'Cormorant Garamond', serif; letter-spacing: .06em; color: #544243; }
+.ti-cnames, .ti-names { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: 46px; line-height: 1.1; color: #702430; margin: 2px 0 6px; }
+.ti-cnames span, .ti-names span { color: #8E4B5A; font-size: .8em; }
+.ti-names span { display: block; }
+.ti-names { font-size: 52px; line-height: 1.05; padding: .12em 0; overflow: visible; }
+.ti-names.sm { font-size: 46px; }
+.ti-to { margin: 10px auto 16px; max-width: 300px; }
+.ti-to .sg-to { font: 400 14px 'PT Sans', sans-serif; color: #544243; opacity: 1; }
+.ti-to .sg-guest { margin-top: 2px; font: 700 20px/1.3 'PT Sans', sans-serif; color: #1D1C18; text-wrap: balance; }
+.ti-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 30px; border: 1px solid rgba(197,160,89,.5); border-radius: 999px; background: #8E3B46; color: #FFF9F7; font: 700 13px 'PT Sans', sans-serif; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; box-shadow: 0 10px 22px -10px rgba(112,36,48,.7); }
+.ti-btn:hover { background: #702430; }
+.ti-btn.sm { min-height: 44px; padding: 0 20px; margin-top: 14px; letter-spacing: .08em; }
+
+/* foto lengkung berbingkai emas */
+.ti-ph { position: relative; margin: 0 auto; padding: 6px; border: 1.5px solid #C5A059; border-radius: 999px 999px 14px 14px; background: #FFFDF8; }
+.ti-ph-in { aspect-ratio: 3 / 4; border-radius: 999px 999px 10px 10px; background-size: cover; background-position: 50% 28%; background-color: #EDE3D3; }
+.ti-ph.big { width: 56%; margin-bottom: 16px; }
+
+/* hiasan: pembungkus diputar GSAP, gambar dalam dicerminkan CSS (tidak bentrok) */
+.ti-d { position: absolute; pointer-events: none; }
+.ti-d img { display: block; width: 100%; height: auto; }
+.ti-d img.flip { transform: scaleX(-1); }
+
+/* pintu Prancis */
+.ti-doors { position: absolute; inset: 0; z-index: 30; visibility: hidden; perspective: 1100px; pointer-events: none; }
+.ti-door { position: absolute; top: 0; bottom: 0; width: 50%; will-change: transform; }
+.ti-door svg { display: block; width: 100%; height: 100%; }
+.ti-door.l { left: 0; transform-origin: 0 50%; }
+.ti-door.r { right: 0; transform-origin: 100% 50%; }
+
+/* kupu-kupu: gambar yang sama dibelah kiri-kanan, dilipat dari garis badan */
+.ti-bf { position: absolute; left: 0; top: 0; z-index: 6; aspect-ratio: 1; margin: -18px 0 0 -18px; pointer-events: none; perspective: 300px; }
+.ti-bf-bob, .ti-bf-in { position: absolute; inset: 0; }
+.ti-bf-in { transform-style: preserve-3d; transform: rotateX(28deg); }
+.ti-bf .w { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 50%; }
+.ti-bf .w.l { clip-path: inset(0 50% 0 0); }
+.ti-bf .w.r { clip-path: inset(0 0 0 50%); }
+
+/* kelopak mawar & daun */
+.ti-petals { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; perspective: 600px; }
+.ti-petals i { position: absolute; top: 0; width: 11px; height: 13px; opacity: 0; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: radial-gradient(circle at 40% 35%, #F7D3D9, #D58A99 80%); }
+.ti-petals i.l { width: 9px; height: 15px; border-radius: 0 100% 0 100%; background: linear-gradient(135deg, #B7C8AE, #8FA889); }
+
+/* ---------- isi ---------- */
+.ti { font-family: 'PT Sans', sans-serif; text-align: center; background: #FEF9F2; color: #1D1C18; }
+/* layar lebar: isi memenuhi layar (tanpa latar samping); teks & kartu tetap selebar kolom HP di tengah */
+.ti.sg { max-width: none; box-shadow: none; }
+.ti .form, .ti .wishes { max-width: 440px; margin-left: auto; margin-right: auto; }
+.ti .ti-sec, .ti .ti-dark { position: relative; overflow: hidden; padding: 72px 24px; }
+.ti .ti-sec { background: #FEF9F2; }
+.ti .ti-sec.alt { background: #F8F3EC; }
+.ti .ti-dark { background: #702430; color: #FFF9F7; }
+.ti-sec > *, .ti-dark > * { position: relative; z-index: 5; }
+.ti-sec > .ti-d, .ti-dark > .ti-d, .ti-sec > .ti-bf, .ti-dark > .ti-bf, .ti-dark > .ti-petals { position: absolute; }
+.ti-sec > .ti-d, .ti-dark > .ti-d { z-index: 1; }
+.ti-h { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: 46px; line-height: 1.1; color: #702430; margin-bottom: 12px; }
+.ti-h.light { color: #FFF9F7; }
+.ti-lead { font-size: 15px; line-height: 1.75; color: #544243; max-width: 34ch; margin: 0 auto; }
+
+/* 1. taman istana (dipakai juga di penutup) */
+.ti .ti-hero { position: relative; overflow: hidden; min-height: 100svh; padding: 0; background: linear-gradient(#FBF9F4, #F4EFE6 39%, #ECE7DC 56%, #DDE4D3 56%, #C8D3BC); }
+/* adegan taman di kolom tengah; langit & rumput di latar bagian menyambung sampai tepi layar */
+.ti-world { position: absolute; top: 0; bottom: 0; left: 0; right: 0; max-width: 520px; margin: 0 auto; transform-origin: 50% 62%; }
+.ti-sky { position: absolute; inset: 0 0 42% 0; background: linear-gradient(#FBF9F4, #F4EFE6 70%, #ECE7DC); }
+.ti-lawn { position: absolute; inset: 56% 0 0 0; background: linear-gradient(#DDE4D3, #C8D3BC); }
+.ti-path { position: absolute; inset: 56% 0 0 0; background: linear-gradient(#F2ECE2, #E3D9CA); clip-path: polygon(42% 0, 58% 0, 80% 100%, 20% 100%); }
+.ti-palace { position: absolute; left: 4%; right: 4%; top: 30%; }
+.ti-palace img { display: block; width: 100%; height: auto; }
+.ti-d.fol.tl { top: -8%; left: -22%; width: 66%; transform-origin: 0 0; }
+.ti-d.fol.tr { top: -8%; right: -22%; width: 66%; transform-origin: 100% 0; }
+.ti-d.fol.ml { top: 24%; left: -30%; width: 58%; transform-origin: 0 50%; }
+.ti-d.fol.mr { top: 24%; right: -30%; width: 58%; transform-origin: 100% 50%; }
+.ti-d.bush.bl { top: 50%; left: -8%; width: 54%; transform-origin: 50% 100%; }
+.ti-d.bush.br { top: 50%; right: -8%; width: 54%; transform-origin: 50% 100%; }
+.ti-fountain { position: absolute; left: 31%; right: 31%; bottom: 13%; }
+.ti-fountain img { display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 12px rgba(72,54,38,.14)); }
+.ti-shimmer { position: absolute; left: 32%; right: 32%; top: 3%; height: 24%; opacity: .45; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.65), rgba(210,240,255,.22) 45%, transparent 74%); }
+.ti-hero .ti-d.flw, .ti-end .ti-d.flw { transform-origin: 50% 100%; }
+.ti-d.flw.fl { left: -14%; bottom: -3%; width: 52%; }
+.ti-d.flw.fr { right: -14%; bottom: -3%; width: 52%; }
+.ti-d.flw.cm { left: 28%; bottom: -7%; width: 44%; }
+/* kabut gading: pekat di belakang tulisan, memudar ke luar, dedaunan di baliknya diburamkan supaya tidak menembus huruf */
+.ti-veil { position: absolute; z-index: 4; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 60% 26% at 50% 30%, rgba(254,249,242,.72) 0%, rgba(254,249,242,.5) 50%, rgba(254,249,242,0) 100%);
+  -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  -webkit-mask: radial-gradient(ellipse 66% 30% at 50% 30%, #000 40%, transparent 100%); mask: radial-gradient(ellipse 66% 30% at 50% 30%, #000 40%, transparent 100%); }
+.ti-save { margin-top: 16px; }
+.ti-names-card { position: absolute; z-index: 5; left: 0; right: 0; top: 12%; padding: 0 24px; text-align: center; }
+.ti-names-card .ti-pre, .ti-names-card .ti-date { text-shadow: 0 0 2px #FEF9F2, 0 0 12px rgba(254,249,242,.95); }
+.ti-names-card .ti-names { text-shadow: 0 0 3px #FEF9F2, 0 0 16px rgba(254,249,242,.95); }
+.ti-date { font: 600 15px 'Cormorant Garamond', serif; letter-spacing: .16em; color: #544243; }
+
+/* 2. ayat: kartu lengkung gading di atas merah anggur */
+.ti-d.fol.qtl { top: -12%; left: -24%; width: 62%; transform-origin: 0 0; opacity: .55; }
+.ti-d.fol.qbr { bottom: -14%; right: -24%; width: 62%; transform-origin: 100% 100%; opacity: .55; }
+.ti-arch-card { max-width: 320px; margin: 0 auto; padding: 56px 26px 34px; background: #FEF9F2; color: #1D1C18; border: 1.5px solid #C5A059; border-radius: 999px 999px 18px 18px; box-shadow: 0 0 0 6px rgba(197,160,89,.25); }
+.ti-verse { font: italic 500 19px/1.6 'Cormorant Garamond', serif; color: #3A2A2B; }
+.ti-src { margin-top: 14px; font: 700 15px 'Cormorant Garamond', serif; letter-spacing: .08em; color: #702430; }
+
+/* 3. mempelai */
+.ti-person { margin: 30px auto 0; max-width: 280px; }
+.ti-person { max-width: 300px; }
+/* bingkai lengkung bergelombang: foto dipotong mengikuti path #tiFrame, garis emas di atasnya */
+.ti-fr { position: relative; width: 74%; margin: 0 auto; aspect-ratio: 3 / 4.1; }
+.ti-fr-ph { position: absolute; inset: 0; z-index: 2; background-size: cover; background-position: 50% 26%; background-color: #EDE3D3; clip-path: url(#tiFrame); }
+.ti-fr-line { position: absolute; inset: -4px; z-index: 3; width: calc(100% + 8px); height: calc(100% + 8px); overflow: visible; pointer-events: none; }
+.ti-fr-line path { fill: none; stroke: #C5A059; stroke-width: 3; vector-effect: non-scaling-stroke; filter: drop-shadow(0 2px 3px rgba(112,36,48,.25)); }
+.ti-d.fol.pf { z-index: 1; top: 18%; width: 62%; opacity: .55; }
+.ti-d.fol.pf.l { left: -38%; transform-origin: 100% 50%; }
+.ti-d.fol.pf.r { right: -38%; transform-origin: 0 50%; }
+.ti-d.flw.pb { z-index: 4; bottom: -12%; width: 58%; }
+.ti-d.flw.pb.l { left: -26%; transform-origin: 50% 100%; }
+.ti-d.flw.pb.r { right: -26%; transform-origin: 50% 100%; }
+.ti-person figcaption { margin-top: 30px; }
+.ti-person h3 { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: 38px; color: #702430; margin-top: 14px; }
+.ti-person p { font-size: 14px; line-height: 1.55; color: #544243; margin-top: 4px; }
+.ti-amp { font-family: 'Great Vibes', cursive; font-size: 60px; color: #C5A059; margin: 18px 0 0; }
+
+/* 4. hitung mundur */
+.ti-cd-date { font: 600 18px 'Cormorant Garamond', serif; letter-spacing: .06em; color: #F3DCC3; }
+.ti-cd { max-width: 420px; margin: 0 auto; }
+.ti-cd .cd div { background: rgba(255,249,247,.08); border: 1px solid rgba(197,160,89,.6); border-radius: 14px; }
+.ti-cd .cd b { font: 700 30px 'Cormorant Garamond', serif; color: #FFF9F7; }
+.ti-cd .cd span { font-family: 'PT Sans', sans-serif; color: #F3DCC3; }
+
+/* 5. acara */
+.ti-ev { max-width: 330px; margin: 18px auto; padding: 28px 22px 24px; background: #FFFDF8; border: 1px solid #DAC1C1; border-radius: 18px; box-shadow: 0 16px 30px -24px rgba(112,36,48,.6); }
+.ti-ev h3 { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: 38px; color: #702430; margin-bottom: 6px; }
+.ti-ev-d { font: 600 18px 'Cormorant Garamond', serif; color: #1D1C18; }
+.ti-ev-t { font-size: 14px; color: #544243; margin-top: 2px; }
+.ti-ev-p { font-size: 14px; line-height: 1.55; color: #544243; margin-top: 10px; }
+.ti-d.fol.etr { top: -6%; right: -26%; width: 60%; max-width: 300px; transform-origin: 100% 0; opacity: .5; }
+.ti-d.fol.ebl { bottom: -8%; left: -26%; width: 60%; max-width: 300px; transform-origin: 0 100%; opacity: .5; }
+
+/* 6. kisah kami: kartu foto lebar bergantian dengan garis emas di tengah */
+.ti-d.fol.stl { top: -10%; right: -26%; width: 60%; transform-origin: 100% 0; opacity: .8; }
+.ti-stories { list-style: none; padding: 0; margin: 26px auto 0; max-width: 340px; text-align: left; }
+.ti-st { perspective: 900px; position: relative; margin: 0 0 30px; padding: 12px 12px 18px; background: #FFFDF8; border: 1px solid #DAC1C1; border-radius: 16px; }
+.ti-st:last-child { margin-bottom: 0; }
+.ti-st-ph { aspect-ratio: 16 / 10; border-radius: 10px; background-size: cover; background-position: 50% 35%; }
+.ti-st-body { padding: 14px 6px 0; }
+.ti-st-y { font: 700 14px 'Cormorant Garamond', serif; letter-spacing: .1em; color: #8E4B5A; }
+.ti-st h3 { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: 32px; color: #702430; margin: 0 0 4px; }
+.ti-st p { font-size: 14px; line-height: 1.6; color: #544243; }
+
+/* 7. momen kami */
+.ti-gal { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 480px; margin: 18px auto 0; }
+.ti-g { margin: 0; aspect-ratio: 3 / 4; background-size: cover; background-position: 50% 30%; border-radius: 12px; border: 1px solid rgba(197,160,89,.6); }
+.ti-g.g1 { grid-column: span 2; aspect-ratio: 4 / 3; border-radius: 999px 999px 14px 14px; }
+
+/* 8. tanda kasih, ucapan */
+/* tanda kasih: tombol buka, kartu digeser satu-satu (S.gift di signature.js) */
+.ti-gift-wrap { max-width: 340px; margin: 22px auto 0; }
+.ti-gift-box { margin-top: 18px; }
+.ti-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; border-radius: 18px; }
+.ti-track::-webkit-scrollbar { display: none; }
+.ti .ti-rek { position: relative; flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; margin: 0; padding: 30px 22px 26px; background: #FFFDF8; color: #1D1C18; border: 1px solid #C5A059; border-radius: 18px; font-family: 'PT Sans', sans-serif; }
+.ti .ti-rek::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(197,160,89,.45); border-radius: 13px; pointer-events: none; }
+.ti-rek-bank { font-size: 14px; color: #544243; }
+.ti-rek-logo { display: block; height: 26px; width: auto; max-width: 120px; margin: 0 0 12px auto; object-fit: contain; }
+.ti .ti-rek .rek-no { display: block; margin: 6px 0 4px; font: 700 28px 'Cormorant Garamond', serif; letter-spacing: .06em; color: #702430; font-variant-numeric: tabular-nums; }
+.ti-rek-own { font: italic 500 17px 'Cormorant Garamond', serif; color: #544243; }
+.ti-dots { display: flex; justify-content: center; margin-top: 4px; }
+.ti-dots button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; }
+.ti-dots i { width: 8px; height: 8px; border-radius: 50%; background: #DAC1C1; }
+.ti-dots [aria-current] i { width: 22px; border-radius: 999px; background: #702430; }
+.ti-dots button:focus-visible { outline: 2px solid #702430; outline-offset: -8px; border-radius: 999px; }
+.ti .form input, .ti .form select, .ti .form textarea { border-radius: 12px; border-color: #DAC1C1; background: #FFFDF8; font-family: 'PT Sans', sans-serif; }
+.ti .pbtn { border-radius: 999px; }
+
+/* penutup: taman istana, teks di atas */
+.ti .ti-end { position: relative; overflow: hidden; min-height: 100svh; padding: 0; background: linear-gradient(#FBF9F4, #F4EFE6 39%, #ECE7DC 56%, #DDE4D3 56%, #C8D3BC); }
+.ti-end-in { position: relative; z-index: 5; padding: 64px 24px 0; text-shadow: 0 1px 10px rgba(251,249,244,.95); }
+/* mawar bawah makin rimbun: kredit diberi alas gading supaya tetap terbaca di atasnya */
+.ti-end .sg-credit { position: absolute; z-index: 7; left: 50%; bottom: 12px; transform: translateX(-50%); white-space: nowrap; padding: 4px 12px; border-radius: 99px; background: rgba(251,249,244,.92); color: #544243; }
+.ti-end .ti-palace { top: 40%; }
+.ti-end .ti-d.bush.bl, .ti-end .ti-d.bush.br { top: 58%; }
+/* mawar di kaki sampul: diam, di bawah teks & tombol; lebar dibatasi supaya di layar lebar tetap sebesar di HP */
+.ti-cover-fl { position: absolute; z-index: 2; inset: 0; max-width: 520px; margin: 0 auto; pointer-events: none; }
+/* slide 2 & penutup: dua rumpun besar kiri-kanan saling bertemu di tengah, kaki air mancur tertutup mawar */
+.ti-world .ti-d.flw.fl, .ti-cover-fl .ti-d.flw.fl { left: -8%; bottom: -7%; width: 66%; }
+.ti-world .ti-d.flw.fr, .ti-cover-fl .ti-d.flw.fr { right: -8%; bottom: -7%; width: 66%; }
+.ti-world .ti-d.flw.ck, .ti-cover-fl .ti-d.flw.ck { bottom: -6%; width: 46%; }
+.ti-world .ti-d.flw.ck.l, .ti-cover-fl .ti-d.flw.ck.l { left: -16%; }
+.ti-world .ti-d.flw.ck.r, .ti-cover-fl .ti-d.flw.ck.r { right: -16%; }
+.ti-world .ti-d.flw.cf, .ti-cover-fl .ti-d.flw.cf { left: 22%; bottom: -9%; width: 56%; }

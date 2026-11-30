@@ -5,7 +5,118 @@ window.UK = window.UK || {};
 
 /* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
    Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
-UK.version = '49';
+UK.version = '86';
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
+
+/* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
+   Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
 
 /* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
    Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
@@ -148,7 +259,11 @@ UK.version = '49';
 UK.config = {
   brand: 'Undangan Kita',
   whatsapp: '6281234567890', // GANTI: nomor WhatsApp bisnis, format 62...
-  instagram: 'undangankita.id' // GANTI
+  instagram: 'undangankita.id', // GANTI
+  /* Data pasangan untuk undangan /<slug>. Isi dengan URL "Publikasikan ke web" Google Sheets
+     (Berkas > Bagikan > Publikasikan ke web > pilih sheet Pasangan > format CSV). Panduan: docs/gsheet.md.
+     Sheet "Undangan Kita - Data", tab Pasangan. Untuk mencoba tanpa internet: 'docs/contoh-pasangan.csv'. */
+  sheetUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vT2mEl8URmSvKmMbEtVqq69tAxskVYdtKEBFLMFWK5wm8_sI1mpzHN_UR7UcJSYJZ9pQwivsu1LVbkB/pub?gid=0&single=true&output=csv'
 };
 
 UK.wa = function (msg) {
@@ -168,6 +283,7 @@ UK.themes = {
   terasering: { layout: 'terasering', bg: '#27472f', paper: '#eef1e6', ink: '#1d3324', accent: '#b9913f', deep: '#9c4a2f', sky: '#dfe8d6', shape: 'arch',     scene: 'terasering', fr: '200px 200px 14px 14px', greet: SALAM },
   songket:    { layout: 'songket',    bg: '#7a1a1c', paper: '#f6ecd9', ink: '#2a1214', accent: '#d4a63a', deep: '#1d1213', sky: '#efdcbc', shape: 'frame',    scene: 'songket',  fr: '10px', greet: SALAM },
   prada:      { layout: 'prada',      thumb: 'assets/img/pawiwahan/bingkai.jpg', bg: '#31170a', paper: '#fff8f6', ink: '#1f1b19', accent: '#c59b5f', deep: '#173839', sky: '#f5ece9', shape: 'gunungan', scene: 'joglo', fr: '50%', greet: SALAM },
+  istana:     { layout: 'istana',     thumb: 'assets/img/istana/istana.png', bg: '#702430', paper: '#FEF9F2', ink: '#1D1C18', accent: '#C5A059', deep: '#8E3B46', sky: '#F8F3EC', shape: 'arch', scene: 'gerbang', fr: '200px 200px 14px 14px', greet: SALAM },
   delima:     { layout: 'delima',     thumb: 'assets/img/toile/toile-1.jpg', bg: '#6b1322', paper: '#f6e7e2', ink: '#3a1a1e', accent: '#8e1d2c', deep: '#6b1322', sky: '#ecd2cb', shape: 'arch', scene: 'gerbang', fr: '200px 200px 14px 14px', greet: SALAM },
   gerbang:    { layout: 'gerbang',    thumb: 'assets/img/taman/monet-iris.jpg', bg: '#1f2a1f', paper: '#f6f0e4', ink: '#253023', accent: '#d9a441', deep: '#a3282f', sky: '#ffd88a', shape: 'arch', scene: 'gerbang', fr: '200px 200px 14px 14px', greet: 'Salam hangat' },
   pantai:     { layout: 'pantai',     thumb: 'assets/img/pantai/laut-senja.jpg',    bg: '#1d2b40', paper: '#efe4d3', ink: '#23303f', accent: '#f0a35e', deep: '#b8655f', sky: '#f9d9b6', shape: 'circle',   scene: 'pantai',   fr: '50%', greet: 'Salam hangat' },
@@ -202,6 +318,7 @@ UK.templates = [
   { id: 'parahyangan',     name: 'Hijau Parahyangan', sec: 'adat',     cat: 'Adat Sunda',  events: ['Pernikahan'],                price: 169, theme: 'terasering', quote: 'islam' },
   { id: 'rumah-gadang',    name: 'Rumah Gadang',      sec: 'adat',     cat: 'Adat Minang', events: ['Pernikahan'],                price: 169, theme: 'songket',    quote: 'islam' },
   { id: 'garden-party',    name: 'Garden Party',      sec: 'alam',     cat: 'Taman',       events: ['Pernikahan'],                price: 149, theme: 'gerbang',    quote: 'umum' },
+  { id: 'taman-istana',    name: 'Taman Istana',      sec: 'alam',     cat: 'Taman',       events: ['Pernikahan'],                price: 199, theme: 'istana',     quote: 'islam', badge: 'Baru' },
   { id: 'senja-pantai',    name: 'Senja di Pantai',   sec: 'alam',     cat: 'Pantai',      events: ['Pernikahan'],                price: 159, theme: 'pantai',     quote: 'umum', badge: 'Baru' },
   { id: 'puncak-kabut',    name: 'Puncak Kabut',      sec: 'alam',     cat: 'Pegunungan',  events: ['Pernikahan'],                price: 159, theme: 'pinus',      quote: 'umum', badge: 'Baru' },
   { id: 'nur-hidayah',     name: 'Nur Hidayah',       sec: 'religius', cat: 'Islami',      events: ['Pernikahan', 'Khitanan'],    price: 149, theme: 'misykat',    quote: 'islam' },

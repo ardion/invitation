@@ -87,3 +87,18 @@ Gambar "pendopo malam" dan foto pasangan dari Stitch tidak dipakai karena tampak
 
 Logo adalah merek dagang bank masing-masing. Dipakai hanya untuk menunjukkan bank tujuan transfer.
 
+## istana/ (template Taman Istana)
+
+Ilustrasi cat air buatan pengguna sendiri lewat proyek Google Stitch "Animated Digital Wedding Invitation" (Romantic Garden Estate, milik pengguna, diekspor 30 November 2026). Gambar tertanam di dalam ekspor .zip, lalu diperbesar 4× dengan Real-ESRGAN (realesr-animevideov3), dikecilkan, dan disimpan sebagai PNG palet 256 warna.
+
+| File | Isi |
+|---|---|
+| istana.png | Istana gaya Eropa |
+| dedaunan.png | Rumpun dedaunan pastel |
+| semak.png | Semak dan rumput |
+| airmancur.png | Air mancur batu bertingkat dengan bunga |
+| bunga.png | Rangkaian mawar |
+| kupu.png | Kupu-kupu merah muda (dibelah kiri-kanan lewat CSS untuk kepak) |
+
+Pintu Prancis digambar sebagai SVG, mengikuti desain Stitch pengguna. Foto pasangan dari Stitch tidak dipakai; demo memakai `delima/` (foto dari folder `fotoprewed` pengguna).
+
