@@ -198,3 +198,5 @@
 .ti-world .ti-d.flw.ck.l, .ti-cover-fl .ti-d.flw.ck.l { left: -16%; }
 .ti-world .ti-d.flw.ck.r, .ti-cover-fl .ti-d.flw.ck.r { right: -16%; }
 .ti-world .ti-d.flw.cf, .ti-cover-fl .ti-d.flw.cf { left: 22%; bottom: -9%; width: 56%; }
+/* HP dengan bilah navigasi menyatu: area di bawah viewport menampilkan latar halaman. Samakan dengan gading sampul supaya tidak ada pita merah */
+html, body { background: #FEF9F2; }
