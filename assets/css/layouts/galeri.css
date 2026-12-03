@@ -241,7 +241,8 @@ body[data-layout="galeri"] .backdrop { display: none; }
 
 
 /* kawanan kupu-kupu Morpho: lapisan tetap di atas sampul & isi, tidak bisa diketuk */
-.gc-flock { position: fixed; inset: 0; z-index: 45; pointer-events: none; overflow: hidden; }
+/* selebar kolom undangan (480 px), bukan seluruh jendela: kupu-kupu tidak terbang ke latar samping di layar lebar */
+.gc-flock { position: fixed; top: 0; bottom: 0; left: 50%; width: min(100%, 480px); translate: -50% 0; z-index: 45; pointer-events: none; overflow: hidden; }
 .gc-flock .gc-bf.fly { width: 50px; margin: -20px 0 0 -25px; }
 .gc-flock .gc-bf.fly.s { width: 40px; }
 .gc-flock .k-morpho { aspect-ratio: 220 / 183; }

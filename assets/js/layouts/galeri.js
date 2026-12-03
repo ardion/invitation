@@ -202,9 +202,9 @@
     gsap.fromTo('.gc-shine b', { xPercent: -110 }, { xPercent: 360, duration: 2.6, ease: 'sine.inOut', repeat: -1, repeatDelay: 3.5 });
   }
 
-  /* kawanan kupu-kupu: terbang dari satu titik kosong ke titik kosong lain di layar.
-     Titik tujuan dipilih yang tidak berada di atas foto/teks/tombol; bila jalurnya sempat melintas di atas isi,
-     kupu-kupu memudar dulu (aturan 8: hiasan tidak boleh menutupi isi). */
+  /* kawanan kupu-kupu: selalu tampak dari sampul sampai penutup (permintaan pengguna, tidak dipudarkan).
+     Titik tujuan dipilih yang tidak berada di atas foto/teks/tombol, dengan lompatan pendek, supaya jarang
+     melintas di atas isi; lapisannya pointer-events: none sehingga isi tetap bisa diketuk. */
   var BLOCK = '.gc-cloud, .gc-swipe, .gc-slot, .gc-photo-in, .gc-card, .gc-glass-txt, .gc-verse-box, .gc-cap, .gc-g, .gc-fr-ph, .gc-st-ph, ' +
     '.gc-h, .gc-ev, .gc-lead, .gc-place2, .gc-btn, .rek, form, .wishes, .gc-names, .gc-pre, .gc-st-body, .cd, .sg-credit, #music';
   function busyAt(x, y) {
@@ -215,9 +215,15 @@
     }
     return false;
   }
-  function freePoint() {
-    var W = window.innerWidth, H = window.innerHeight, p;
-    for (var t = 0; t < 14; t++) { p = [R(0.06, 0.94) * W, R(0.06, 0.92) * H]; if (!busyAt(p[0], p[1])) return p; }
+  /* titik kosong berikutnya: utamakan yang dekat (lompatan pendek, jarang melintas di atas isi) */
+  /* koordinat di dalam lapisan kawanan (selebar kolom undangan); busyAt memakai koordinat layar, jadi ditambah tepi kiri lapisan */
+  function freePoint(from) {
+    var box = document.querySelector('.gc-flock').getBoundingClientRect(), W = box.width, H = box.height, p;
+    var cx = gsap.utils.clamp(0.08 * W, 0.92 * W), cy = gsap.utils.clamp(0.06 * H, 0.92 * H);
+    for (var t = 0; t < 18; t++) {
+      p = from && t < 12 ? [cx(from[0] + R(-170, 170)), cy(from[1] + R(-200, 200))] : [R(0.08, 0.92) * W, R(0.06, 0.92) * H];
+      if (!busyAt(box.left + p[0], box.top + p[1])) return p;
+    }
     return p;
   }
   function flock() {
@@ -229,20 +235,13 @@
       gsap.to(bf.querySelector('.gc-bf-bob'), { y: 7, duration: 0.8 + k * 0.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
       var p0 = freePoint(); gsap.set(bf, { x: p0[0], y: p0[1] });
       (function hop() {
-        var a = [gsap.getProperty(bf, 'x'), gsap.getProperty(bf, 'y')], b = freePoint();
+        var a = [gsap.getProperty(bf, 'x'), gsap.getProperty(bf, 'y')], b = freePoint(a);
         var d = Math.hypot(b[0] - a[0], b[1] - a[1]), ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI + 90;
         gsap.to(bf, { rotation: ang, duration: 0.45, ease: 'sine.inOut' });
         gsap.to(bf, { x: b[0], y: b[1], duration: gsap.utils.clamp(1.6, 4, d / 110), ease: 'sine.inOut', delay: 0.15, onComplete: hop });
       })();
     });
-    /* periksa tiap 160 ms: di atas isi -> pudar, di tempat kosong -> tampak */
-    var id = setInterval(function () {
-      birds.forEach(function (bf) {
-        var r = bf.getBoundingClientRect(), hide = busyAt(r.left + r.width / 2, r.top + r.height / 2);
-        if (hide !== !!bf._hid) { bf._hid = hide; gsap.to(bf.querySelector('.gc-bf-in'), { autoAlpha: hide ? 0 : 1, duration: 0.25, overwrite: true }); }
-      });
-    }, 160);
-    return function () { clearInterval(id); };
+    return function () {};
   }
   /* kupu-kupu hinggap di taman sampul: sayap membuka-menutup pelan (dipipihkan dari garis badan) */
   function coverButterflies() {
