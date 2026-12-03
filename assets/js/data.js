@@ -5,7 +5,7 @@ window.UK = window.UK || {};
 
 /* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
    Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
-UK.version = '89';
+UK.version = '106';
 
 /* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
    Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
@@ -290,6 +290,7 @@ UK.themes = {
   songket:    { layout: 'songket',    bg: '#7a1a1c', paper: '#f6ecd9', ink: '#2a1214', accent: '#d4a63a', deep: '#1d1213', sky: '#efdcbc', shape: 'frame',    scene: 'songket',  fr: '10px', greet: SALAM },
   prada:      { layout: 'prada',      thumb: 'assets/img/pawiwahan/bingkai.jpg', bg: '#31170a', paper: '#fff8f6', ink: '#1f1b19', accent: '#c59b5f', deep: '#173839', sky: '#f5ece9', shape: 'gunungan', scene: 'joglo', fr: '50%', greet: SALAM },
   istana:     { layout: 'istana',     thumb: 'assets/img/istana/istana.png', bg: '#702430', paper: '#FEF9F2', ink: '#1D1C18', accent: '#C5A059', deep: '#8E3B46', sky: '#F8F3EC', shape: 'arch', scene: 'gerbang', fr: '200px 200px 14px 14px', greet: SALAM },
+  galeri:     { layout: 'galeri',     thumb: 'assets/img/galeri/dinding.jpg', bg: '#26334A', paper: '#F8F3EA', ink: '#263040', accent: '#B8954C', deep: '#9C4560', sky: '#F6ECE6', shape: 'arch', scene: 'gerbang', fr: '200px 200px 14px 14px', greet: SALAM },
   delima:     { layout: 'delima',     thumb: 'assets/img/toile/toile-1.jpg', bg: '#6b1322', paper: '#f6e7e2', ink: '#3a1a1e', accent: '#8e1d2c', deep: '#6b1322', sky: '#ecd2cb', shape: 'arch', scene: 'gerbang', fr: '200px 200px 14px 14px', greet: SALAM },
   gerbang:    { layout: 'gerbang',    thumb: 'assets/img/taman/monet-iris.jpg', bg: '#1f2a1f', paper: '#f6f0e4', ink: '#253023', accent: '#d9a441', deep: '#a3282f', sky: '#ffd88a', shape: 'arch', scene: 'gerbang', fr: '200px 200px 14px 14px', greet: 'Salam hangat' },
   pantai:     { layout: 'pantai',     thumb: 'assets/img/pantai/laut-senja.jpg',    bg: '#1d2b40', paper: '#efe4d3', ink: '#23303f', accent: '#f0a35e', deep: '#b8655f', sky: '#f9d9b6', shape: 'circle',   scene: 'pantai',   fr: '50%', greet: 'Salam hangat' },
@@ -331,6 +332,7 @@ UK.templates = [
   { id: 'berkat-kasih',    name: 'Berkat Kasih',      sec: 'religius', cat: 'Kristiani',   events: ['Pernikahan'],                price: 149, theme: 'kaca',       quote: 'kristen' },
   { id: 'surat-bersegel',  name: 'Surat Bersegel',    sec: 'modern',   cat: 'Klasik',      events: ['Pernikahan'],                price: 179, theme: 'surat',      quote: 'umum' },
   { id: 'grand-ballroom',  name: 'Grand Ballroom',    sec: 'modern',   cat: 'Art Deco',    events: ['Pernikahan', 'Ulang Tahun'], price: 169, theme: 'deco',       quote: 'umum' },
+  { id: 'galeri-cermin',   name: 'Galeri Cermin',     sec: 'modern',   cat: 'Klasik',      events: ['Pernikahan'],                price: 199, theme: 'galeri',     quote: 'islam', badge: 'Baru' },
   { id: 'lukis-delima',    name: 'Lukis Delima',      sec: 'modern',   cat: 'Oriental',    events: ['Pernikahan'],                price: 189, theme: 'delima',     quote: 'islam', badge: 'Baru' },
   { id: 'ivory',           name: 'Ivory',             sec: 'modern',   cat: 'Minimalis',   events: ['Pernikahan', 'Ulang Tahun'], price: 129, theme: 'ivory',      quote: 'umum' },
   { id: 'tiket-pesta',     name: 'Tiket Pesta',       sec: 'anak',     cat: 'Ulang Tahun', events: ['Ulang Tahun', 'Khitanan'],   price: 119, theme: 'tiket',      quote: 'anak' },

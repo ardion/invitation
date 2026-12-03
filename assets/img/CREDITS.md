@@ -102,3 +102,20 @@ Ilustrasi cat air buatan pengguna sendiri lewat proyek Google Stitch "Animated D
 
 Pintu Prancis digambar sebagai SVG, mengikuti desain Stitch pengguna. Foto pasangan dari Stitch tidak dipakai; demo memakai `delima/` (foto dari folder `fotoprewed` pengguna).
 
+
+## galeri/ (template Galeri Cermin)
+Ukiran diwarnai ulang menjadi tinta emas di atas gading; huruf penanda panel ("A", "B"), judul, dan keterangan pelat dihapus.
+
+| Berkas | Sumber | Lisensi |
+|---|---|---|
+| dinding.jpg | *Wainscoting with Three Panels and Mirror*, *Nouveaux desseins de Lambris*, abad ke-18. Cooper Hewitt CH 18238719. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bound_Print,_Wainscoting_with_Three_Panels_and_Mirror,_Nouveaux_desseins_de_Lambris_(New_Wainscoting_Designs),_18th_century_(CH_18238719).jpg) | Domain publik |
+| sofa.jpg | *Wall with Canapé and Mirror*, *Desseins de Lambris*, abad ke-18. Cooper Hewitt CH 18238813. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bound_Print,_Wall_with_Canap%C3%A9_and_Mirror,_Desseins_de_Lambris_(Wainscoting_Designs),_18th_century_(CH_18238813).jpg) | Domain publik |
+| bingkai.png | *Frame with Cartouche*, *Premier Livre de Cadres*, 1740–68. Cooper Hewitt CH 18238161. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bound_Print,_Frame_with_Cartouche,_Premier_Livre_de_Cadres_(First_Book_of_Frames),_1740%E2%80%9368_(CH_18238161).jpg). Monogram di kartusnya dihapus, latar dibuat transparan. | Domain publik |
+| wisteria-a.png, wisteria-b.png | *Botanical Magazine* vol. 47, pl. 2083 (1819), Wisteria. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wisteria_Botanical_Magazine_vol_47.jpg). Dua bagian, garis lipatan kertas dihapus. | Domain publik |
+| mawar.png | Pierre-Joseph Redouté, *Rosa centifolia foliacea*, *Les Roses*. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Redoute_-_Rosa_centifolia_foliacea.jpg). Keterangan dipotong. | Domain publik |
+| keladi.png | *Les plantes à feuillage coloré*, pl. VI, *Caladium mirabile*. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Les_plantes_a_feuillage_color%C3%A9_(plate_006_PL._VI)_(8716463849).jpg). Latar dihapus. | Domain publik |
+| hortensia-pink.png, hortensia-biru.png | Siebold & Zuccarini, *Flora Japonica*, *Hydrangea macrophylla* SZ53. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla_SZ53.png). Latar & gambar bagian bunga dihapus; versi biru = rona merah muda diputar. | Domain publik |
+| guci.png | *Three Vases*, *Suitte de vases projetes pour Nimphenbourg* (1770), vas C. Cooper Hewitt CH 18238957. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bound_Print,_Three_Vases,_Suitte_de_vases_projetes_pour_Nimphenbourg_(Set_of_Vases_Designed_for_Nymphenburg),_1770_(CH_18238957).jpg). Dipotong mengikuti tepi vas, diwarnai emas; huruf & tulisan alas tidak dipakai. | Domain publik |
+| kupu-putih.png | Hewitson, *Illustrations of new species of exotic butterflies*, *Morpho sulkowskyi*. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Illustrations_of_new_species_of_exotic_butterflies_-_Morpho_sulkowskyi_(page_22).jpg). Latar & nomor dihapus. | Domain publik |
+| kupu-emas.png | Hewitson, *Morpho cypris*, betina. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Illustrations_of_new_species_of_exotic_butterflies_-_Morpho_cypris,_Female_(page_22).jpg). Latar & nomor dihapus. | Domain publik |
+| kupu-morpho.png | Seitz, *Macrolepidoptera* V, *Fauna Americana* pl. 66, *Morpho aega*. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Seitz5FaunaAmericanaPlate066_-_Morpho_I.jpg). Dipotong satu kupu-kupu, tanpa nama spesies. | Domain publik |

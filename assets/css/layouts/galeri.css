@@ -1,0 +1,250 @@
+/* =========================================================
+   GALERI CERMIN
+   Palet: gading dinding #F8F3EA, tinta ungu tua #263040, emas ukiran #7A5A22 / #B8954C,
+          wisteria #9A7B45, senja lilac #26334A, lilac muda #F6ECE6, mawar #9C4560
+   Huruf: Pinyon Script (nama & judul) + EB Garamond (teks)
+   ========================================================= */
+
+/* ---------- sampul ---------- */
+/* lapis-lapis sampul: makin besar data-d makin dekat ke kamera */
+.gc-cover { touch-action: none; background: linear-gradient(#CFC5B8 0 22%, #F3EEE6 22%); color: #263040; }
+.gc-dp { position: absolute; inset: 0; pointer-events: none; }
+.gc-cv-world { position: absolute; left: 50%; top: 17svh; height: 66svh; aspect-ratio: 2000 / 1522; transform-origin: 50% 45%; translate: -50% 0; }
+.gc-cv-world img { display: block; width: 100%; height: 100%; filter: blur(.6px); }
+/* untaian wisteria menjuntai di depan dinding */
+.gc-cv-hang .gc-pl { top: -3%; transform-origin: 50% 0; }
+.gc-cv-hang .h1 { left: -4%; width: 30%; }
+.gc-cv-hang .h2 { left: 18%; width: 22%; top: -7%; }
+.gc-cv-hang .h3 { left: 40%; width: 20%; top: -12%; }
+.gc-cv-hang .h4 { left: 58%; width: 26%; top: -6%; }
+.gc-cv-hang .h5 { right: -5%; width: 24%; }
+/* kartu kaca bergelombang di tengah */
+.gc-cv-mid { z-index: 3; display: flex; justify-content: center; align-items: flex-start; padding-top: 15svh; }
+.gc-cloud { --sheen: -40%; position: relative; pointer-events: auto; width: min(82vw, 340px); padding: 34px 26px 30px; text-align: center; clip-path: url(#gcCloud);
+  background: linear-gradient(105deg, rgba(255,255,255,0) calc(var(--sheen) - 12%), rgba(255,255,255,.55) var(--sheen), rgba(255,255,255,0) calc(var(--sheen) + 12%)),
+              linear-gradient(165deg, rgba(240,246,250,.93), rgba(218,232,241,.9));
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.gc-the { font: 500 15px 'EB Garamond', serif; letter-spacing: .22em; text-transform: uppercase; color: #263040; }
+.gc-wed { font: 400 46px/1 'Pinyon Script', cursive; color: #263040; margin: 2px 0 0; }
+.gc-cloud .gc-cnames { margin-top: 10px; }
+.gc-cloud .gc-to { margin: 10px auto 16px; }
+/* rangkaian mawar menyentuh sudut kiri atas kartu (pengganti pita), di luar bidang teks */
+.gc-pl.cv-rose { z-index: 4; left: calc(50% - min(41vw, 170px) - 26px); top: calc(15svh - 42px); width: min(30vw, 128px); transform-origin: 70% 90%; }
+/* taman di depan: dua baris keladi, hortensia, dua guci emas */
+.gc-cv-garden { z-index: 4; top: auto; height: 34svh; bottom: 0; }
+.gc-cv-garden .gc-pl.g { bottom: 0; transform-origin: 50% 100%; }
+.gc-cv-garden .hb1 { left: -8%; width: 34%; bottom: 9svh; }
+.gc-cv-garden .hp1 { left: 20%; width: 30%; bottom: 11svh; }
+.gc-cv-garden .hp2 { left: 50%; width: 30%; bottom: 10svh; }
+.gc-cv-garden .hb2 { right: -8%; width: 34%; bottom: 9svh; }
+.gc-cv-garden .k1 { left: 8%; width: 17%; bottom: 5svh; rotate: -22deg; }
+.gc-cv-garden .k2 { left: 28%; width: 15%; bottom: 7svh; rotate: 6deg; }
+.gc-cv-garden .k3 { left: 43%; width: 16%; bottom: 4svh; rotate: -8deg; }
+.gc-cv-garden .k4 { left: 58%; width: 15%; bottom: 7svh; rotate: 16deg; }
+.gc-cv-garden .k5 { right: 8%; width: 17%; bottom: 5svh; rotate: 24deg; }
+.gc-urn { position: absolute; bottom: 0; width: 34%; max-width: 150px; }
+.gc-urn.l { left: -7%; }
+.gc-urn.r { right: -7%; }
+.gc-urn img { display: block; width: 100%; height: auto; }
+.gc-urn img.flip { transform: scaleX(-1); }
+.gc-cv-garden .hp3 { left: 24%; width: 26%; bottom: -3svh; }
+.gc-cv-garden .hb3 { right: 22%; width: 26%; bottom: -3svh; }
+.gc-cv-garden .k6 { left: 20%; width: 18%; bottom: -6svh; rotate: -14deg; }
+.gc-cv-garden .k7 { left: 34%; width: 16%; bottom: -7svh; rotate: -2deg; }
+.gc-cv-garden .k8 { left: 50%; width: 16%; bottom: -7svh; rotate: 8deg; }
+.gc-cv-garden .k9 { right: 20%; width: 18%; bottom: -6svh; rotate: 18deg; }
+/* tanggal & tamu di kartu sampul */
+.gc-cdate { font: 500 16px 'EB Garamond', serif; letter-spacing: .14em; color: #263040; margin-top: 4px; }
+.gc-cloud .gc-to { margin: 14px auto 4px; }
+.gc-cloud .gc-to .sg-guest { font-size: 19px; }
+/* petunjuk geser (sekaligus tombol buka) di atas taman */
+.gc-swipe { position: absolute; z-index: 7; left: 50%; bottom: max(18px, 3svh); translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 48px; min-width: 150px; padding: 8px 20px 10px; border: 1px solid rgba(184,149,76,.7); border-radius: 999px; background: rgba(248,243,234,.94); color: #263040; font: italic 500 16px 'EB Garamond', serif; cursor: pointer; }
+.gc-swipe i { display: block; width: 1px; height: 14px; background: linear-gradient(rgba(122,90,34,0), #7A5A22); }
+.gc-st-bf { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+/* kupu-kupu */
+.gc-cv-bf { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.gc-bf { position: absolute; left: 0; top: 0; pointer-events: none; }
+.gc-bf.fly { width: 44px; aspect-ratio: 209 / 119; margin: -12px 0 0 -22px; perspective: 300px; }
+.gc-bf.fly.s { width: 32px; }
+.gc-bf-bob, .gc-bf-in { position: absolute; inset: 0; }
+.gc-bf-in { transform-style: preserve-3d; transform: rotateX(30deg); }
+.gc-bf .w { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gc-bf .w.l { clip-path: inset(0 50% 0 0); transform-origin: 50% 50%; }
+.gc-bf .w.r { clip-path: inset(0 0 0 50%); transform-origin: 50% 50%; }
+.gc-bf.rest { width: 46px; }
+.gc-bf.rest img { display: block; width: 100%; height: auto; transform-origin: 40% 50%; }
+.gc-bf.rest.l { left: 30%; top: auto; bottom: 26svh; rotate: -20deg; }
+.gc-bf.rest.r { left: auto; right: 22%; top: auto; bottom: 22svh; rotate: 16deg; }
+.gc-pre { font: italic 400 17px 'EB Garamond', serif; letter-spacing: .02em; color: #7A5A22; }
+.gc-cnames, .gc-names { font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 50px; line-height: 1.15; color: #263040; margin: 4px 0; padding: .08em 0; }
+.gc-cnames span, .gc-names span { display: block; font-size: .62em; color: #9A7B45; }
+.gc-to { margin: 14px auto 18px; }
+.gc-to .sg-to { font: 400 15px 'EB Garamond', serif; color: #4E5668; opacity: 1; }
+.gc-to .sg-guest { margin-top: 2px; font: 600 21px/1.3 'EB Garamond', serif; color: #263040; }
+.gc-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 28px; border: 1px solid #B8954C; border-radius: 999px; background: #9C4560; color: #FFF8F6; font: 500 16px 'EB Garamond', serif; letter-spacing: .03em; text-decoration: none; box-shadow: 0 0 0 4px rgba(248,243,234,.9), 0 0 0 5px rgba(184,149,76,.6); }
+.gc-btn:hover { background: #853A52; }
+.gc-btn.sm { min-height: 44px; padding: 0 20px; font-size: 15px; margin-top: 12px; }
+
+/* wisteria menjuntai dari atas: tiga tangkai bergoyang dari pangkalnya */
+.gc-wis { position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: 0; pointer-events: none; }
+.gc-pl { position: absolute; pointer-events: none; }
+.gc-pl img { display: block; width: 100%; height: auto; }
+.gc-pl img.flip { transform: scaleX(-1); }
+.gc-wis .gc-pl { top: -4%; transform-origin: 50% 0; }
+.gc-wis .wa { left: -6px; width: 26%; max-width: 130px; }
+.gc-wis .wb { left: 14%; width: 22%; max-width: 110px; top: -10px; }
+.gc-wis .wc { right: -6px; width: 22%; max-width: 110px; }
+.gc-wis.st .gc-pl { width: 17%; max-width: 92px; }
+.gc-wis.st .wb { left: 12%; }
+
+/* kelopak wisteria berguguran */
+.gc-petals { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; perspective: 600px; }
+.gc-petals i { position: absolute; top: 0; width: 10px; height: 13px; opacity: 0; border-radius: 60% 60% 50% 50% / 70% 70% 30% 30%; background: radial-gradient(circle at 40% 30%, #FBEFEF, #E3AFB9 75%); }
+
+/* ---------- panggung kamera ---------- */
+.gc { font-family: 'EB Garamond', serif; background: #F8F3EA; color: #263040; }
+.gc .gc-stage { position: relative; height: 100svh; padding: 0; background: #F8F3EA; touch-action: none; }
+.gc-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.gc-layer { position: absolute; inset: 0; overflow: hidden; }
+.gc-world { position: absolute; left: 0; top: 0; height: 100svh; will-change: transform; }
+.gc-wall .gc-world { aspect-ratio: 2000 / 1522; }
+.gc-sofa .gc-world { aspect-ratio: 1281 / 1800; }
+.gc-bg { display: block; width: 100%; height: 100%; }
+/* foto di panel dinding: diletakkan di bidang kosong panel, berjarak dari ukiran */
+.gc-slot { position: absolute; background-size: cover; background-position: 50% 30%; box-shadow: 0 0 0 2px #F8F3EA, 0 0 0 3px #B8954C; }
+.gc-slot.a { left: 9%; top: 31.5%; width: 15.6%; height: 36.5%; }
+.gc-slot.b { left: 74.6%; top: 31%; width: 19%; height: 21.5%; }
+/* kilau di kaca cermin tengah */
+.gc-shine { position: absolute; left: 37.4%; top: 21%; width: 23.7%; height: 56%; overflow: hidden; pointer-events: none; }
+.gc-shine b { position: absolute; top: -20%; bottom: -20%; left: 0; width: 40%; background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)); }
+.gc-photo { background: #263040; }
+.gc-photo-in { position: absolute; left: 0; top: 0; background-size: cover; background-position: 50% 50%; will-change: transform; }
+
+.gc-stops { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.gc-stop { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 0 16px; }
+.gc:not(.still) .gc-stop { visibility: hidden; opacity: 0; }
+.gc-stop > * { pointer-events: auto; }
+/* 0: nama di kaca cermin */
+.gc-title { width: min(64vw, 270px); padding: 26px 12px; text-align: center; background: radial-gradient(ellipse at center, rgba(248,243,234,.95) 55%, rgba(248,243,234,0) 100%); }
+.gc-date { font: 500 17px 'EB Garamond', serif; letter-spacing: .08em; color: #263040; }
+.gc-hint { position: absolute; left: 50%; bottom: max(20px, 3svh); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 16px 8px; border-radius: 999px; background: rgba(248,243,234,.92); font: italic 400 15px 'EB Garamond', serif; color: #263040; text-align: center; white-space: nowrap; }
+.gc-hint i { width: 1px; height: 26px; background: linear-gradient(rgba(122,90,34,0), #7A5A22); }
+/* keterangan foto dinding: di kaki layar */
+.gc-stop.s0, .gc-stop.s1 { justify-content: flex-end; padding-bottom: 86px; }
+.gc-cap { margin: 0 auto; padding: 8px 18px; border-radius: 999px; background: rgba(248,243,234,.92); font: italic 400 17px 'EB Garamond', serif; color: #263040; text-align: center; }
+/* doa di kaca cermin */
+.gc-stop.s2 { justify-content: center; align-items: center; }
+.gc-verse-box { width: min(60vw, 260px); padding: 22px 16px; background: rgba(248,243,234,.88); text-align: center; }
+.gc-verse { font: italic 400 16px/1.6 'EB Garamond', serif; color: #263040; }
+.gc-src { margin-top: 10px; font: 600 14px 'EB Garamond', serif; color: #7A5A22; }
+/* kartu di atas foto berdua */
+.gc-stop.on-photo { justify-content: flex-end; padding-bottom: 86px; }
+.gc-card { width: 100%; max-width: 380px; margin: 0 auto; padding: 18px 20px; background: rgba(248,243,234,.94); border: 1px solid rgba(184,149,76,.7); border-radius: 4px; text-align: center; box-shadow: 0 18px 40px -24px rgba(20,26,40,.6); }
+.gc-k { font: italic 400 15px/1.5 'EB Garamond', serif; color: #4E5668; }
+.gc-who h3 { font: 400 36px/1.2 'Pinyon Script', cursive; color: #263040; margin: 2px 0; }
+.gc-par { font-size: 15px; line-height: 1.5; color: #263040; }
+/* dinding sofa: tanggal & tempat di kaca cermin tinggi */
+.gc-stop.on-sofa { justify-content: center; align-items: center; padding-bottom: 60px; }
+.gc-glass-txt { width: min(78vw, 320px); padding: 22px 14px; background: rgba(248,243,234,.92); border: 1px solid rgba(184,149,76,.6); text-align: center; }
+.gc-long { font: 600 19px 'EB Garamond', serif; color: #263040; margin: 4px 0 12px; }
+.gc-cd .cd div { background: #FFFCF6; border: 1px solid rgba(184,149,76,.6); border-radius: 4px; }
+.gc-cd .cd b { font: 600 26px 'EB Garamond', serif; color: #263040; }
+.gc-cd .cd span { font-family: 'EB Garamond', serif; color: #4E5668; }
+.gc-place { margin-top: 12px; font-size: 15px; line-height: 1.5; color: #263040; }
+
+/* ---------- bagian isi ---------- */
+.gc .gc-sec, .gc .gc-end { position: relative; overflow: hidden; padding: 84px 22px; }
+.gc .gc-sec.ivory { background: #F8F3EA; color: #263040; }
+.gc .gc-sec.lilac { background: #F6ECE6; color: #263040; }
+.gc .gc-sec.dusk { background: #26334A; color: #F7F3E8; }
+.gc-sec > *, .gc-end > * { position: relative; z-index: 4; }
+.gc-sec > .gc-wis, .gc-sec > .gc-petals, .gc-sec > .gc-pl, .gc-end > .gc-wis, .gc-end > .gc-petals, .gc-end > .gc-pl { position: absolute; }
+.gc-sec > .gc-wis, .gc-end > .gc-wis { z-index: 2; }
+.gc-h { font: 400 46px/1.15 'Pinyon Script', cursive; color: #263040; margin-bottom: 10px; }
+.dusk .gc-h, .gc-end .gc-h { color: #F7F3E8; }
+.gc-lead { font-size: 17px; line-height: 1.7; }
+
+/* mawar Redouté di sudut bawah, bergoyang dari tangkai */
+.gc-pl.rose { z-index: 1; bottom: -14px; width: 30%; max-width: 150px; transform-origin: 50% 100%; }
+.gc-pl.rose.bl { left: -6%; }
+.gc-pl.rose.br { right: -6%; }
+.gc-pl.rose.sm { width: 24%; }
+
+/* kisah kami: garis waktu di malam lilac, judul turun di bawah wisteria */
+.gc-story .gc-h { margin-top: 70px; }
+/* rangkaian sudut atas di bagian gelap: diputar terbalik supaya bunga menjuntai ke bawah, bergoyang dari sudut */
+.gc-sec > .gc-pl.cr, .gc-end > .gc-pl.cr { position: absolute; z-index: 1; top: -12px; pointer-events: none; }
+.gc-pl.cr.m { width: 40%; max-width: 190px; top: -22px; }
+.gc-pl.cr.h { width: 30%; max-width: 140px; top: -14px; }
+.gc-pl.cr.m.l { left: -12%; transform-origin: 20% 0; }
+.gc-pl.cr.m.r { right: -12%; transform-origin: 80% 0; }
+.gc-pl.cr.h.l { left: 18%; transform-origin: 50% 0; }
+.gc-pl.cr.h.r { right: 18%; transform-origin: 50% 0; }
+/* dibalik vertikal di gambar dalam (bukan pembungkus yang diputar GSAP): kuntum di bawah, pangkal yang memudar di tepi atas */
+.gc-pl.cr img { transform: scaleY(-1); }
+.gc-pl.cr img.flip { transform: scale(-1, -1); }
+.gc-stories { list-style: none; max-width: 360px; margin: 26px auto 0; padding: 0 0 0 26px; border-left: 1px solid rgba(240,232,210,.45); text-align: left; }
+.gc-st { position: relative; margin-bottom: 40px; }
+.gc-st:last-child { margin-bottom: 0; }
+.gc-st::before { content: ''; position: absolute; left: -31px; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: #F0E6C8; box-shadow: 0 0 0 4px #26334A, 0 0 0 5px rgba(240,232,210,.5); }
+.gc-st-ph { aspect-ratio: 4 / 3; margin-bottom: 14px; background-size: cover; background-position: 50% 35%; border-radius: 120px 120px 4px 4px; }
+.gc-st-y { font: italic 400 15px 'EB Garamond', serif; color: #E4D9B8; }
+.gc-st h3 { font: 400 32px/1.2 'Pinyon Script', cursive; color: #F7F3E8; margin: 2px 0 4px; }
+.gc-st p { font-size: 16px; line-height: 1.6; color: #EEE8DA; }
+
+/* acara: daftar bernomor romawi-tanpa-kotak */
+.gc-evs { max-width: 360px; margin: 20px auto 14px; text-align: left; }
+.gc-ev { display: flex; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid rgba(184,149,76,.5); }
+.gc-ev-no { flex: none; width: 34px; font: 400 34px/1 'Pinyon Script', cursive; color: #9C4560; }
+.gc-ev h3 { font: 600 20px 'EB Garamond', serif; color: #263040; }
+.gc-ev p { font-size: 16px; color: #4E5668; }
+.gc-place2 { max-width: 320px; margin: 10px auto 18px; font: italic 400 17px/1.55 'EB Garamond', serif; }
+
+/* momen kami: satu foto besar dalam bingkai ukir emas, kisi di bawahnya */
+.gc-gal-main { max-width: 320px; margin: 22px auto 0; }
+.gc-fr { position: relative; aspect-ratio: 746 / 1100; }
+.gc-fr-img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* foto di lubang bingkai, mundur 12 px dari ukiran */
+.gc-fr-ph { position: absolute; left: calc(25.7% + 12px); top: calc(32.2% + 12px); right: calc(25.2% + 12px); bottom: calc(17.1% + 12px); background-size: cover; background-position: 50% 30%; }
+.gc-gal { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 420px; margin: 26px auto 0; }
+.gc-g { margin: 0; aspect-ratio: 3 / 4; background-size: cover; background-position: 50% 30%; border-radius: 90px 90px 4px 4px; }
+.gc-g.g2 { grid-column: span 2; aspect-ratio: 4 / 3; border-radius: 4px; }
+
+/* tanda kasih & ucapan */
+.gc-rek { max-width: 400px; margin: 16px auto 0; }
+.gc-rek .rek { background: #FFFCF6; border: 1px solid rgba(184,149,76,.6); border-radius: 4px; color: #263040; }
+.gc-rsvp .form, .gc-rsvp .wishes { max-width: 420px; margin-left: auto; margin-right: auto; text-align: left; }
+.gc-rsvp .pbtn { background: #9C4560; color: #FFF8F6; border-radius: 999px; }
+
+/* penutup */
+.gc .gc-end { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-bottom: 110px; background: #26334A; color: #F7F3E8; text-align: center; }
+.gc-end-in { max-width: 360px; margin: 120px auto 0; }
+.gc-end .gc-pre { margin-top: 18px; color: #E4D9B8; }
+.gc-end .gc-names { color: #F7F3E8; }
+.gc-end .gc-names span { color: #E4D9B8; }
+.gc-names.sm { font-size: 44px; }
+.gc-end .sg-credit { position: absolute; z-index: 6; left: 50%; bottom: 12px; transform: translateX(-50%); white-space: nowrap; padding: 4px 12px; border-radius: 99px; background: rgba(38,51,74,.9); color: #F7F3E8; opacity: 1; }
+
+/* ---------- tanpa gerak: ruang ditampilkan bertumpuk ---------- */
+.gc.still .gc-stage { height: auto; padding-bottom: 30px; }
+.gc.still .gc-pin { position: relative; height: auto; overflow: visible; display: flex; flex-direction: column; gap: 16px; }
+.gc.still .gc-layer { position: relative; inset: auto; }
+.gc.still .gc-world { position: relative; width: 100%; height: auto; }
+.gc.still .gc-photo-in { position: relative; width: 100%; aspect-ratio: 799 / 1200; }
+.gc.still .gc-hint, .gc.still .gc-shine, .gc.still .gc-petals { display: none; }
+.gc.still .gc-stops { position: relative; display: flex; flex-direction: column; gap: 14px; }
+.gc.still .gc-stop { position: relative; inset: auto; padding-bottom: 0; }
+
+html:has(body[data-layout="galeri"]), body[data-layout="galeri"] { background: #F8F3EA; }
+/* latar samping undangan di layar lebar: gading polos, tanpa motif & warna tema */
+body[data-layout="galeri"] .backdrop { display: none; }
+
+
+/* kawanan kupu-kupu Morpho: lapisan tetap di atas sampul & isi, tidak bisa diketuk */
+.gc-flock { position: fixed; inset: 0; z-index: 45; pointer-events: none; overflow: hidden; }
+.gc-flock .gc-bf.fly { width: 50px; margin: -20px 0 0 -25px; }
+.gc-flock .gc-bf.fly.s { width: 40px; }
+.gc-flock .k-morpho { aspect-ratio: 220 / 183; }
+.gc-flock .k-putih { aspect-ratio: 220 / 138; }
+.gc-flock .k-emas { aspect-ratio: 220 / 108; }
+.gc-cv-bf .gc-bf.rest { width: 50px; }
