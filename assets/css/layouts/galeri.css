@@ -12,7 +12,7 @@
 .gc-cv-world { position: absolute; left: 50%; top: 17svh; height: 66svh; aspect-ratio: 2000 / 1522; transform-origin: 50% 45%; translate: -50% 0; }
 .gc-cv-world img { display: block; width: 100%; height: 100%; filter: blur(.6px); }
 /* sampul: lampu gantung di tengah atas, berayun dari kaitnya; cincin kaitnya tersembunyi di atas layar */
-.gc-pl.lampu { left: 0; right: 0; width: max-content; margin-inline: auto; top: -6px; height: calc(24svh - 20px); transform-origin: 50% 0; }
+.gc-pl.lampu { left: 0; right: 0; width: max-content; margin-inline: auto; top: -6px; height: calc(var(--lamp) - 20px); transform-origin: 50% 0; }
 /* tinggi lampu mengikuti ruang di atas kartu, jadi seluruhnya tampak dan berjarak dari kartu */
 .gc-pl.lampu img { position: relative; z-index: 1; width: auto; height: 100%; }
 /* lampu menyala: pendar hangat di dinding di belakang, dan cahaya terang di dua baris lilin */
@@ -26,7 +26,11 @@
   radial-gradient(48% 8% at 50% 57%, rgba(255, 236, 180, .95), rgba(255, 214, 140, 0) 100%),
   radial-gradient(40% 30% at 50% 50%, rgba(255, 220, 150, .45), rgba(255, 220, 150, 0) 100%); }
 /* kartu kaca bergelombang di tengah */
-.gc-cv-mid { z-index: 3; display: flex; justify-content: center; align-items: flex-start; padding-top: 24svh; }
+/* ruang lampu di atas kartu; di layar pendek (HP dengan bilah browser) lebih rendah supaya kartu tidak turun ke taman */
+.gc-cover { --lamp: 24svh; }
+@media (max-height: 760px) { .gc-cover { --lamp: 19svh; } }
+/* kartu di atas taman (z 5) supaya teks tidak pernah tertutup daun atau guci */
+.gc-cv-mid { z-index: 5; display: flex; justify-content: center; align-items: flex-start; padding-top: var(--lamp); }
 .gc-cloud { --sheen: -40%; position: relative; pointer-events: auto; width: min(82vw, 340px); padding: 34px 26px 30px; text-align: center; clip-path: url(#gcCloud);
   background: linear-gradient(105deg, rgba(255,255,255,0) calc(var(--sheen) - 12%), rgba(255,255,255,.55) var(--sheen), rgba(255,255,255,0) calc(var(--sheen) + 12%)),
               linear-gradient(165deg, rgba(240,246,250,.93), rgba(218,232,241,.9));
@@ -36,7 +40,7 @@
 .gc-cloud .gc-cnames { margin-top: 10px; }
 .gc-cloud .gc-to { margin: 10px auto 16px; }
 /* rangkaian mawar menyentuh sudut kiri atas kartu (pengganti pita), di luar bidang teks */
-.gc-pl.cv-rose { z-index: 4; left: calc(50% - min(41vw, 170px) - 26px); top: calc(24svh - 42px); width: min(30vw, 128px); transform-origin: 70% 90%; }
+.gc-pl.cv-rose { z-index: 4; left: calc(50% - min(41vw, 170px) - 26px); top: calc(var(--lamp) - 42px); width: min(30vw, 128px); transform-origin: 70% 90%; }
 /* taman di depan: dua baris keladi, hortensia, dua guci emas */
 .gc-cv-garden { z-index: 4; top: auto; height: 34svh; bottom: 0; }
 .gc-cv-garden .gc-pl.g { bottom: 0; transform-origin: 50% 100%; }
@@ -64,12 +68,26 @@
 .gc-cdate { font: 500 16px 'EB Garamond', serif; letter-spacing: .14em; color: #263040; margin-top: 4px; }
 .gc-cloud .gc-to { margin: 14px auto 4px; }
 .gc-cloud .gc-to .sg-guest { font-size: 19px; }
+@media (max-height: 760px) {
+  .gc-cloud { padding: 24px 22px 20px; }
+  .gc-wed { font-size: 40px; }
+  .gc-cloud .gc-cnames { font-size: 42px; margin-top: 4px; }
+  .gc-cloud .gc-to { margin-top: 8px; }
+  .gc-cv-garden { height: 30svh; }
+}
+@media (max-height: 640px) {
+  .gc-the { font-size: 13px; }
+  .gc-wed { font-size: 34px; }
+  .gc-cloud .gc-cnames { font-size: 36px; line-height: 1.05; }
+  .gc-cdate { font-size: 14px; }
+  .gc-cloud .gc-to .sg-guest { font-size: 17px; }
+}
 /* petunjuk geser (sekaligus tombol buka) di atas taman */
 .gc-swipe { position: absolute; z-index: 7; left: 50%; bottom: max(18px, 3svh); translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 48px; min-width: 150px; padding: 8px 20px 10px; border: 1px solid rgba(184,149,76,.7); border-radius: 999px; background: rgba(248,243,234,.94); color: #263040; font: italic 500 16px 'EB Garamond', serif; cursor: pointer; }
 .gc-swipe i { display: block; width: 1px; height: 14px; background: linear-gradient(rgba(122,90,34,0), #7A5A22); }
 .gc-st-bf { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
 /* kupu-kupu */
-.gc-cv-bf { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.gc-cv-bf { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
 .gc-bf { position: absolute; left: 0; top: 0; pointer-events: none; }
 .gc-bf.fly { width: 44px; aspect-ratio: 209 / 119; margin: -12px 0 0 -22px; perspective: 300px; }
 .gc-bf.fly.s { width: 32px; }
