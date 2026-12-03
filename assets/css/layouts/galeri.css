@@ -1,7 +1,7 @@
 /* =========================================================
    GALERI CERMIN
    Palet: gading dinding #F8F3EA, tinta ungu tua #263040, emas ukiran #7A5A22 / #B8954C,
-          wisteria #9A7B45, senja lilac #26334A, lilac muda #F6ECE6, mawar #9C4560
+          emas lampu #E0B54A, senja lilac #26334A, lilac muda #F6ECE6, mawar #9C4560
    Huruf: Pinyon Script (nama & judul) + EB Garamond (teks)
    ========================================================= */
 
@@ -11,15 +11,22 @@
 .gc-dp { position: absolute; inset: 0; pointer-events: none; }
 .gc-cv-world { position: absolute; left: 50%; top: 17svh; height: 66svh; aspect-ratio: 2000 / 1522; transform-origin: 50% 45%; translate: -50% 0; }
 .gc-cv-world img { display: block; width: 100%; height: 100%; filter: blur(.6px); }
-/* untaian wisteria menjuntai di depan dinding */
-.gc-cv-hang .gc-pl { top: -3%; transform-origin: 50% 0; }
-.gc-cv-hang .h1 { left: -4%; width: 30%; }
-.gc-cv-hang .h2 { left: 18%; width: 22%; top: -7%; }
-.gc-cv-hang .h3 { left: 40%; width: 20%; top: -12%; }
-.gc-cv-hang .h4 { left: 58%; width: 26%; top: -6%; }
-.gc-cv-hang .h5 { right: -5%; width: 24%; }
+/* sampul: lampu gantung di tengah atas, berayun dari kaitnya; cincin kaitnya tersembunyi di atas layar */
+.gc-pl.lampu { left: 0; right: 0; width: max-content; margin-inline: auto; top: -6px; height: calc(24svh - 20px); transform-origin: 50% 0; }
+/* tinggi lampu mengikuti ruang di atas kartu, jadi seluruhnya tampak dan berjarak dari kartu */
+.gc-pl.lampu img { position: relative; z-index: 1; width: auto; height: 100%; }
+/* lampu menyala: pendar hangat di dinding di belakang, dan cahaya terang di dua baris lilin */
+.gc-pl.lampu .gc-halo, .gc-pl.lampu .gc-glow { position: absolute; pointer-events: none; }
+.gc-pl.lampu .gc-halo { inset: 0 -90% -25%; z-index: 0; }
+.gc-pl.lampu .gc-glow { inset: 0 -12%; z-index: 2; mix-blend-mode: screen; }
+.gc-pl.lampu i b { position: absolute; inset: 0; }
+.gc-pl.lampu .gc-halo b { background: radial-gradient(50% 46% at 50% 52%, rgba(255, 196, 110, .55), rgba(255, 206, 130, .22) 55%, rgba(255, 206, 130, 0) 100%); }
+.gc-pl.lampu .gc-glow b { background:
+  radial-gradient(34% 7% at 50% 35%, rgba(255, 236, 180, .95), rgba(255, 214, 140, 0) 100%),
+  radial-gradient(48% 8% at 50% 57%, rgba(255, 236, 180, .95), rgba(255, 214, 140, 0) 100%),
+  radial-gradient(40% 30% at 50% 50%, rgba(255, 220, 150, .45), rgba(255, 220, 150, 0) 100%); }
 /* kartu kaca bergelombang di tengah */
-.gc-cv-mid { z-index: 3; display: flex; justify-content: center; align-items: flex-start; padding-top: 15svh; }
+.gc-cv-mid { z-index: 3; display: flex; justify-content: center; align-items: flex-start; padding-top: 24svh; }
 .gc-cloud { --sheen: -40%; position: relative; pointer-events: auto; width: min(82vw, 340px); padding: 34px 26px 30px; text-align: center; clip-path: url(#gcCloud);
   background: linear-gradient(105deg, rgba(255,255,255,0) calc(var(--sheen) - 12%), rgba(255,255,255,.55) var(--sheen), rgba(255,255,255,0) calc(var(--sheen) + 12%)),
               linear-gradient(165deg, rgba(240,246,250,.93), rgba(218,232,241,.9));
@@ -29,7 +36,7 @@
 .gc-cloud .gc-cnames { margin-top: 10px; }
 .gc-cloud .gc-to { margin: 10px auto 16px; }
 /* rangkaian mawar menyentuh sudut kiri atas kartu (pengganti pita), di luar bidang teks */
-.gc-pl.cv-rose { z-index: 4; left: calc(50% - min(41vw, 170px) - 26px); top: calc(15svh - 42px); width: min(30vw, 128px); transform-origin: 70% 90%; }
+.gc-pl.cv-rose { z-index: 4; left: calc(50% - min(41vw, 170px) - 26px); top: calc(24svh - 42px); width: min(30vw, 128px); transform-origin: 70% 90%; }
 /* taman di depan: dua baris keladi, hortensia, dua guci emas */
 .gc-cv-garden { z-index: 4; top: auto; height: 34svh; bottom: 0; }
 .gc-cv-garden .gc-pl.g { bottom: 0; transform-origin: 50% 100%; }
@@ -85,19 +92,13 @@
 .gc-btn:hover { background: #853A52; }
 .gc-btn.sm { min-height: 44px; padding: 0 20px; font-size: 15px; margin-top: 12px; }
 
-/* wisteria menjuntai dari atas: tiga tangkai bergoyang dari pangkalnya */
+/* hiasan menjuntai dari atas, bergoyang dari pangkalnya */
 .gc-wis { position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: 0; pointer-events: none; }
 .gc-pl { position: absolute; pointer-events: none; }
 .gc-pl img { display: block; width: 100%; height: auto; }
 .gc-pl img.flip { transform: scaleX(-1); }
-.gc-wis .gc-pl { top: -4%; transform-origin: 50% 0; }
-.gc-wis .wa { left: -6px; width: 26%; max-width: 130px; }
-.gc-wis .wb { left: 14%; width: 22%; max-width: 110px; top: -10px; }
-.gc-wis .wc { right: -6px; width: 22%; max-width: 110px; }
-.gc-wis.st .gc-pl { width: 17%; max-width: 92px; }
-.gc-wis.st .wb { left: 12%; }
 
-/* kelopak wisteria berguguran */
+/* kelopak berguguran */
 .gc-petals { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; perspective: 600px; }
 .gc-petals i { position: absolute; top: 0; width: 10px; height: 13px; opacity: 0; border-radius: 60% 60% 50% 50% / 70% 70% 30% 30%; background: radial-gradient(circle at 40% 30%, #FBEFEF, #E3AFB9 75%); }
 
@@ -117,6 +118,10 @@
 /* kilau di kaca cermin tengah */
 .gc-shine { position: absolute; left: 37.4%; top: 21%; width: 23.7%; height: 56%; overflow: hidden; pointer-events: none; }
 .gc-shine b { position: absolute; top: -20%; bottom: -20%; left: 0; width: 40%; background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)); }
+/* foto panel di balik kaca: pantulan miring tetap + kilau yang sesekali melintas */
+.gc-glass { position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  background: linear-gradient(125deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.06) 32%, rgba(255,255,255,0) 48%, rgba(255,255,255,.08) 70%, rgba(255,255,255,0) 100%); }
+.gc-glass b { position: absolute; top: -20%; bottom: -20%; left: 0; width: 45%; background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.6), rgba(255,255,255,0)); }
 .gc-photo { background: #263040; }
 .gc-photo-in { position: absolute; left: 0; top: 0; background-size: cover; background-position: 50% 50%; will-change: transform; }
 
@@ -170,7 +175,7 @@
 .gc-pl.rose.br { right: -6%; }
 .gc-pl.rose.sm { width: 24%; }
 
-/* kisah kami: garis waktu di malam lilac, judul turun di bawah wisteria */
+/* kisah kami: garis waktu di malam lilac, judul turun di bawah rangkaian bunga */
 .gc-story .gc-h { margin-top: 70px; }
 /* rangkaian sudut atas di bagian gelap: diputar terbalik supaya bunga menjuntai ke bawah, bergoyang dari sudut */
 .gc-sec > .gc-pl.cr, .gc-end > .gc-pl.cr { position: absolute; z-index: 1; top: -12px; pointer-events: none; }
@@ -231,7 +236,7 @@
 .gc.still .gc-layer { position: relative; inset: auto; }
 .gc.still .gc-world { position: relative; width: 100%; height: auto; }
 .gc.still .gc-photo-in { position: relative; width: 100%; aspect-ratio: 799 / 1200; }
-.gc.still .gc-hint, .gc.still .gc-shine, .gc.still .gc-petals { display: none; }
+.gc.still .gc-hint, .gc.still .gc-shine, .gc.still .gc-glass b, .gc.still .gc-petals { display: none; }
 .gc.still .gc-stops { position: relative; display: flex; flex-direction: column; gap: 14px; }
 .gc.still .gc-stop { position: relative; inset: auto; padding-bottom: 0; }
 

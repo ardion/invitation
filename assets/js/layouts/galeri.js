@@ -2,15 +2,15 @@
    GALERI CERMIN: kamera menyusuri ruang istana Prancis abad ke-18.
    Aset (domain publik, lihat assets/img/CREDITS.md): ukiran dinding berpanel & dinding sofa
    dari Desseins de Lambris (Cooper Hewitt) diwarnai tinta emas, bingkai Premier Livre de Cadres,
-   wisteria Botanical Magazine vol. 47, mawar Redouté.
+   lampu gantung Cooper Hewitt, mawar Redouté.
 
    Konsep: satu ruang diam, kameranya yang bergerak. Tiap geseran = satu pemberhentian:
    cermin (nama) -> foto di panel kiri -> foto di panel kanan -> doa di cermin ->
    kamera menembus cermin ke foto berdua -> wajah mempelai wanita -> mempelai pria ->
    dinding sofa (tanggal, tempat, hitung mundur).
    Momen pembuka: dua daun kain tirai lilac tersibak, ruang terang dari cermin.
-   Hiasan hidup: wisteria menjuntai bergoyang dari pangkal (dua tangkai, waktu berbeda),
-   kelopak wisteria berguguran, mawar Redouté bergoyang di sudut bagian.
+   Hiasan hidup: lampu gantung berayun dengan nyala lilin berkedip,
+   kelopak berguguran, mawar Redouté bergoyang di sudut bagian.
    ========================================================= */
 (function (UK) {
   var S = UK.sg, run = S.run, motion = S.motion, instant = S.instant, namesOf = S.namesOf;
@@ -21,8 +21,7 @@
 
   new Image().src = A + 'dinding.jpg';
   function plant(f, cls, flip) { return '<div class="gc-pl ' + cls + '" aria-hidden="true"><img class="' + (flip ? 'flip' : '') + '" src="' + A + f + '.png" alt="" loading="lazy"></div>'; }
-  function wisteria(cls) { return '<div class="gc-wis ' + (cls || '') + '" aria-hidden="true">' + plant('wisteria-b', 'wb') + plant('wisteria-a', 'wa') + plant('wisteria-a', 'wc', 1) + '</div>'; }
-  /* bagian gelap: rangkaian mawar & hortensia biru menjuntai dari dua sudut atas (pengganti wisteria) */
+  /* bagian gelap: rangkaian mawar & hortensia biru menjuntai dari dua sudut atas */
   function corners() {
     return plant('hortensia-biru', 'cr h l') + plant('mawar', 'cr m l') + plant('hortensia-biru', 'cr h r', 1) + plant('mawar', 'cr m r', 1);
   }
@@ -31,9 +30,9 @@
     for (var i = 0; i < n; i++) s += '<i style="left:' + ((i * 37 + 11) % 92) + '%"></i>';
     return s + '</div>';
   }
-  /* sampul: untaian wisteria di atas, taman di bawah, kupu-kupu */
+  /* sampul: satu lampu gantung kristal (Cooper Hewitt) berayun pelan di tengah atas, lilinnya menyala saat dibuka */
   function hang() {
-    return plant('wisteria-b', 'h1') + plant('wisteria-a', 'h2') + plant('wisteria-a', 'h3', 1) + plant('wisteria-b', 'h4', 1) + plant('wisteria-a', 'h5');
+    return '<div class="gc-pl lampu"><i class="gc-halo"><b></b></i><img src="' + A + 'lampu.png" alt=""><i class="gc-glow"><b></b></i></div>';
   }
   function garden() {
     var s = '';
@@ -92,7 +91,7 @@
     for (var i = 2; i <= 6; i++) gal += '<figure class="gc-g g' + i + '" style="background-image:url(' + P + 'momen-' + i + '.jpg)"></figure>';
 
     return '' +
-      /* sampul berlapis (kesan 3D): dinding galeri di belakang, wisteria menjuntai, kartu kaca di tengah,
+      /* sampul berlapis (kesan 3D): dinding galeri di belakang, lampu gantung, kartu kaca di tengah,
          taman keladi + hortensia + guci emas di depan, kupu-kupu. Tiap lapis bergeser dengan kedalaman berbeda. */
       ('<div class="sg-cover gc-cover" id="cover"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="gcCloud" clipPathUnits="objectBoundingBox">' +
         '<path d="M.08,.05C.2,-.01 .36,.04 .5,.025C.64,.01 .8,-.01 .91,.05C1,.11 .975,.3 .985,.46C.995,.62 1.01,.8 .94,.91C.86,1 .66,.97 .5,.98C.34,.99 .15,1.005 .07,.93C0,.85 .03,.66 .02,.5C.01,.33 -.01,.12 .08,.05Z"/></clipPath></svg>' +
@@ -118,14 +117,14 @@
         '<section class="gc-stage" style="--n:' + STOPS.length + '"><div class="gc-pin">' +
           '<div class="gc-layer gc-wall"><div class="gc-world">' +
             '<img class="gc-bg" src="' + A + 'dinding.jpg" alt="Dinding berpanel bergaya istana Prancis dengan cermin di tengah" fetchpriority="high">' +
-            '<div class="gc-slot a" role="img" aria-label="Foto momen" style="background-image:url(' + P + 'momen-1.jpg)"></div>' +
-            '<div class="gc-slot b" role="img" aria-label="Foto momen" style="background-image:url(' + P + 'berdua-2.jpg)"></div>' +
+            '<div class="gc-slot a" role="img" aria-label="Foto momen" style="background-image:url(' + P + 'momen-1.jpg)"><i class="gc-glass" aria-hidden="true"><b></b></i></div>' +
+            '<div class="gc-slot b" role="img" aria-label="Foto momen" style="background-image:url(' + P + 'berdua-2.jpg)"><i class="gc-glass" aria-hidden="true"><b></b></i></div>' +
             '<i class="gc-shine" aria-hidden="true"><b></b></i>' +
           '</div></div>' +
           '<div class="gc-layer gc-photo"><div class="gc-photo-in" role="img" aria-label="Foto berdua" style="background-image:url(' + P + 'berdua.jpg)"></div></div>' +
           '<div class="gc-layer gc-sofa"><div class="gc-world">' +
             '<img class="gc-bg" src="' + A + 'sofa.jpg" alt="Dinding berpanel dengan cermin tinggi dan sofa" loading="lazy"></div></div>' +
-          wisteria('st') + petals(7) +
+          petals(7) +
           '<div class="gc-stops">' + stops + '</div>' +
         '</div></section>' +
         /* kisah kami: biru tinta, garis waktu */
@@ -200,6 +199,10 @@
     /* kilau pelan menyapu kaca cermin */
     /* pita cahaya bergerak di dalam kaca (pembungkus tetap & memotong), keluar penuh di tepi kanan lalu jeda */
     gsap.fromTo('.gc-shine b', { xPercent: -110 }, { xPercent: 360, duration: 2.6, ease: 'sine.inOut', repeat: -1, repeatDelay: 3.5 });
+    /* kilau kaca melintas di foto panel, bergantian dengan cermin */
+    gsap.utils.toArray('.gc-stage .gc-glass b').forEach(function (b, i) {
+      gsap.fromTo(b, { xPercent: -120 }, { xPercent: 320, duration: 1.8, ease: 'sine.inOut', repeat: -1, repeatDelay: 4.2, delay: 1.2 + i * 1.6 });
+    });
   }
 
   /* kawanan kupu-kupu: selalu tampak dari sampul sampai penutup (permintaan pengguna, tidak dipudarkan).
@@ -276,13 +279,16 @@
     run(function () {
       lock(true);
       sway('.gc-cover'); drift(); coverButterflies();
+      /* cahaya lilin berkedip pelan */
+      gsap.fromTo('.gc-glow b, .gc-halo b', { opacity: 0.7 }, { opacity: 1, duration: 'random(0.25, 0.6)', ease: 'sine.inOut', yoyo: true, repeat: -1, repeatRefresh: true });
       var stopFlock = flock();
       gsap.fromTo('.gc-cloud', { '--sheen': '-40%' }, { '--sheen': '140%', duration: 3, ease: 'sine.inOut', repeat: -1, repeatDelay: 2.5 });
-      /* masuk: taman naik dari bawah, wisteria turun, kartu muncul */
+      /* masuk: taman naik dari bawah, lampu turun lalu menyala, kartu muncul */
       gsap.timeline({ defaults: { ease: 'power3.out' } })
         .from('.gc-cv-world', { scale: 1.12, duration: 2.4, ease: 'power2.out' }, 0)
         .from('.gc-cv-garden .gc-pl, .gc-urn', { yPercent: 40, autoAlpha: 0, duration: 1.4, stagger: 0.05 }, 0.1)
         .from('.gc-cv-hang .gc-pl', { yPercent: -50, autoAlpha: 0, duration: 1.4, stagger: 0.08 }, 0.2)
+        .from('.gc-glow, .gc-halo', { autoAlpha: 0, duration: 1.2, ease: 'sine.in' }, 1.3)
         .from('.gc-cloud', { scale: 0.9, autoAlpha: 0, duration: 1.1 }, 0.6)
         .from('.gc-cloud > *', { y: 14, autoAlpha: 0, duration: 0.8, stagger: 0.08 }, 0.9)
         .from('.cv-rose', { scale: 0.6, autoAlpha: 0, duration: 1, ease: 'back.out(1.6)' }, 1.2)
@@ -409,15 +415,13 @@
           /* menembus cermin: kamera terus mendekat ke kaca, foto berdua tumbuh dari kaca */
           var deep = { l: 'wall', fx: 0.492, fy: 0.49, z: 5, sx: 0.5, sy: 0.5 };
           tl.to('.gc-wall .gc-world', { x: function () { return camAt(deep).x; }, y: function () { return camAt(deep).y; }, scale: 5, duration: 0.7, ease: 'power2.in' }, t + 0.1)
-            .to('.gc-stage > .gc-pin > .gc-wis', { autoAlpha: 0, duration: 0.3 }, t + 0.1)
             .fromTo('.gc-photo', { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out', immediateRender: false }, t + 0.42);
         } else {
           /* dari foto ke dinding sofa: foto memudar, kamera turun di dinding sofa */
           tl.to('.gc-photo', { autoAlpha: 0, duration: 0.4 }, t + 0.15)
             .fromTo('.gc-sofa', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, immediateRender: false }, t + 0.2)
             .fromTo('.gc-sofa .gc-world', { x: function () { return camAt(s).x; }, y: function () { return camAt(s).y - pinBox().H * 0.25; }, scale: s.z * 1.1 },
-              { x: function () { return camAt(s).x; }, y: function () { return camAt(s).y; }, scale: s.z, duration: 0.7, immediateRender: false }, t + 0.2)
-            .to('.gc-stage > .gc-pin > .gc-wis', { autoAlpha: 1, duration: 0.3 }, t + 0.5);
+              { x: function () { return camAt(s).x; }, y: function () { return camAt(s).y; }, scale: s.z, duration: 0.7, immediateRender: false }, t + 0.2);
         }
         tl.fromTo('.gc-stop.s' + i, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.2, ease: 'power1.out', immediateRender: false }, t + 0.78)
           .addLabel('s' + i, i);
