@@ -157,6 +157,7 @@
      supaya bisa memudar ke sampul. Slug yang bukan dua nama: hanya garis. */
   var veil = null, veilAt = 0;
   function loading() {
+    if (veil) return;
     var parts = slug().split('-'), names = parts.length === 2 && /^[a-z]{2,}$/.test(parts[0]) && /^[a-z]{2,}$/.test(parts[1]);
     var cap = function (w) { return w.charAt(0).toUpperCase() + w.slice(1); };
     var serif = "font-family:'Cormorant Infant',Georgia,serif;opacity:0";
@@ -202,6 +203,7 @@
   /* Pudarkan layar muat. Tahan minimal 0,9 detik supaya monogram sempat terbaca. */
   function done() {
     var v = veil; if (!v) return; veil = null;
+    document.documentElement.classList.remove('uk-wait');
     if (!v.classList.contains('on')) veilAt = 0;
     setTimeout(function () {
       v.style.opacity = '0';
