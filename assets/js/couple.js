@@ -152,7 +152,12 @@
       '<div style="max-width:320px"><h1 style="font:600 26px/1.25 \'Playfair Display\',Georgia,serif;margin-bottom:12px">' + UK.esc(msg[0]) + '</h1><p style="color:#e9dcd5">' + UK.esc(msg[1]) + '</p></div></div>';
   }
   function loading(app) {
-    app.innerHTML = '<div role="status" style="min-height:100svh;display:flex;align-items:center;justify-content:center;background:#2b1810;color:#c59b5f;font:600 13px Raleway,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase">Memuat undangan</div>';
+    /* Tanpa tulisan: hanya garis tipis yang berdenyut. Teks tetap ada untuk pembaca layar. */
+    app.innerHTML = '<style>@keyframes ukLd{0%,100%{transform:scaleX(.25);opacity:.35}50%{transform:scaleX(1);opacity:1}}' +
+      '@media (prefers-reduced-motion:reduce){.uk-ld i{animation:none!important}}</style>' +
+      '<div class="uk-ld" role="status" style="min-height:100svh;display:flex;align-items:center;justify-content:center;background:#2b1810">' +
+      '<i style="display:block;width:56px;height:1px;background:#c59b5f;animation:ukLd 1.6s ease-in-out infinite"></i>' +
+      '<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Memuat undangan</span></div>';
   }
 
   UK.couple = { slug: slug, load: load, fail: fail, loading: loading, parseCSV: parseCSV, photoUrl: photoUrl, swapPhotos: swapPhotos };

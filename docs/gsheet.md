@@ -95,8 +95,9 @@ aplikasi web. URL `/exec`-nya ada di `UK.config.guestApi`.
 ### Lebih mudah: halaman Buat link tamu
 
 Kirim ke pelanggan `domainanda.com/buat-link-tamu.html?u=https://domainanda.com/diky-yuni`. Pelanggan cukup
-menempel daftar nama (boleh dengan nomor WhatsApp setelah koma), lalu menekan **Kirim** per tamu. Daftar tamu
-hanya tersimpan di perangkat pelanggan (localStorage), tidak masuk ke sheet atau server.
+menempel daftar nama (boleh dengan nomor WhatsApp setelah koma), lalu menekan **Kirim** per tamu. Tanpa `&k=`
+daftar tamu hanya tersimpan di perangkat pelanggan (localStorage). Dengan `link_klien` dari tab Klien
+(berisi `&k=<kunci>`) daftar juga tersimpan ke tab Tamu. Panduan lengkap: `docs/panduan-pemilik.md`.
 
 ## 4. Alamat di Vercel
 
