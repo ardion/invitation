@@ -121,6 +121,7 @@
 
     if (layout) {
       app.innerHTML = bar + layout.html({ tpl: tpl, t: t, e: e, q: q, guest: UK.esc(guest()), mapUrl: mapUrl, parts: parts }) + musicBtn;
+      if (couple && e.photos) UK.couple.swapPhotos(app, e.photos);
       bind(tpl, e);
       window.scrollTo(0, 0);
       if (layout.intro) layout.intro();

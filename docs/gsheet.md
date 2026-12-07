@@ -34,6 +34,18 @@ Baris pertama adalah nama kolom (persis seperti di bawah). Contoh lengkap: `docs
 | `rek1_bank`, `rek1_logo`, `rek1_no`, `rek1_nama` | Rekening 1 (sampai `rek4_`). Kosong semua = bagian Tanda kasih tidak tampil. | `BCA`, `bca`, `0000 0000 00`, `Diky Pratama` |
 | `kisah1_tahun`, `kisah1_judul`, `kisah1_isi` | Babak Kisah Kami (sampai `kisah5_`). Kosong = bagian Kisah Kami tidak tampil. | `2019`, `Pertama bertemu`, `...` |
 
+| `foto_pria`, `foto_wanita` | Foto tiap mempelai | link Google Drive |
+| `foto_berdua`, `foto_berdua2` | Foto berdua (sampul dan bagian tengah) | link Google Drive |
+| `foto_kisah1` … `foto_kisah3` | Foto tiap babak Kisah Kami | link Google Drive |
+| `foto_momen1` … `foto_momen6` | Foto galeri Momen Kami | link Google Drive |
+
+**Foto.** Isi dengan link berbagi Google Drive (`https://drive.google.com/file/d/.../view?usp=sharing`) atau URL
+`https://` langsung ke gambar. File di Drive harus dibagikan **Siapa saja yang memiliki link: Pelihat**.
+Kecilkan foto dulu (sisi panjang sekitar 1600 px) supaya undangan cepat dibuka. Slot yang kosong diisi
+bergiliran dari foto yang ada, jadi satu foto pun sudah cukup. Bila semua kolom foto kosong, foto contoh tetap tampil.
+Foto pelanggan baru dipakai di template yang sudah memakai foto: Pawiwahan Prada, Lukis Delima, Taman Istana,
+Galeri Cermin. Template lain masih berupa bingkai foto kosong.
+
 Kode logo bank (`rek1_logo`): `bca`, `mandiri`, `bni`, `bri`. Kosong = nama bank ditulis sebagai teks.
 
 **Tips:**
@@ -65,6 +77,27 @@ membuat link dan tombol kirim:
 Seret rumus ke bawah untuk semua tamu. Menekan link di kolom D membuka WhatsApp dengan pesan yang sudah terisi.
 Ganti `domainanda.com` dan `diky-yuni` sesuai milik pelanggan.
 
+### Daftar tamu tersimpan di sheet (tab Klien dan Tamu)
+
+Skrip `docs/apps-script/tamu.gs` terpasang di sheet ini (Ekstensi > Apps Script) dan di-deploy sebagai
+aplikasi web. URL `/exec`-nya ada di `UK.config.guestApi`.
+
+- Tab **Klien**: satu baris per pelanggan berisi `kunci` rahasia dan `link_klien`. Baris dibuat otomatis
+  saat slug baru diisi di tab Pasangan, atau lewat menu **Undangan Kita > Siapkan link klien**.
+  Kirim `link_klien` ke pelanggan.
+- Tab **Tamu**: daftar tamu semua pelanggan, ditulis oleh halaman link tamu.
+- Kedua tab ini **jangan diterbitkan ke web**. Yang diterbitkan hanya tab Pasangan.
+- Ganti domain: ubah `SITE` di skrip, simpan, lalu jalankan menu **Undangan Kita > Perbarui link klien**.
+  Kunci tidak berubah, jadi link lama yang domainnya sama tetap jalan.
+- Mengubah `doGet`/`doPost` perlu **Deploy > Kelola deployment > Edit > Versi baru** supaya URL `/exec`
+  tetap sama. Mengubah `SITE` atau fungsi menu tidak perlu deploy ulang.
+
+### Lebih mudah: halaman Buat link tamu
+
+Kirim ke pelanggan `domainanda.com/buat-link-tamu.html?u=https://domainanda.com/diky-yuni`. Pelanggan cukup
+menempel daftar nama (boleh dengan nomor WhatsApp setelah koma), lalu menekan **Kirim** per tamu. Daftar tamu
+hanya tersimpan di perangkat pelanggan (localStorage), tidak masuk ke sheet atau server.
+
 ## 4. Alamat di Vercel
 
 `vercel.json` mengalihkan `/<slug>` ke `demo.html`. Tidak perlu membuat folder per pelanggan. Untuk
@@ -73,7 +106,7 @@ itu bisa menyusul tanpa mengubah isi sheet.
 
 ## Yang belum per pasangan
 
-- **Foto.** Template masih memakai foto contoh. Foto asli tiap pelanggan perlu cara unggah tersendiri.
+- **Foto di template lain.** Selain Pawiwahan Prada, Lukis Delima, Taman Istana, dan Galeri Cermin, template masih berupa bingkai foto kosong.
 - **Template selain Pawiwahan Prada.** Kolom `template` sudah dibaca, tapi belum diuji di template lain.
   Template lain yang belum menangani daftar rekening kosong akan menampilkan judul Tanda kasih tanpa isi.
 - **Jenis acara.** Baru pernikahan (dua mempelai). Khitanan dan aqiqah menyusul.

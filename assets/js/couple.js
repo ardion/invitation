@@ -7,6 +7,7 @@
    UK.couple.slug()      -> slug dari alamat, atau '' (mode demo biasa)
    UK.couple.load(slug, cb) -> cb(null, {tpl, e}) atau cb({kind, miss}) bila gagal
    UK.couple.fail(app, err) -> tampilkan pesan ramah untuk pengunjung
+   UK.couple.swapPhotos(root, e.photos) -> ganti foto contoh dengan foto pelanggan
    ========================================================= */
 (function (UK) {
   var DAYS = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
@@ -88,7 +89,37 @@
       people: [{ n: c('pria'), d: c('ortu_pria') }, { n: c('wanita'), d: c('ortu_wanita') }],
       events: events, place: c('tempat'), banks: banks, bank: banks[0] || null, story: story.length ? story : undefined
     };
+    e.photos = photos(c);
     return { tpl: tpl, e: e };
+  }
+
+  /* Foto pelanggan. Kolom foto_<nama> menggantikan assets/img/delima/<nama>.jpg (foto contoh).
+     Isi: link berbagi Google Drive (siapa saja yang punya link boleh melihat) atau URL https gambar.
+     Slot yang kosong diisi bergiliran dari foto yang ada, supaya foto contoh tidak tercampur. */
+  var SLOTS = ['pria', 'wanita', 'berdua', 'berdua-2', 'kisah-1', 'kisah-2', 'kisah-3',
+               'momen-1', 'momen-2', 'momen-3', 'momen-4', 'momen-5', 'momen-6'];
+  function photoUrl(v) {
+    var m = /drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/.exec(v);
+    if (m) return 'https://lh3.googleusercontent.com/d/' + m[1] + '=w1600';
+    /* masuk ke url(...) tanpa kutip, jadi tolak spasi, kutip, kurung, dan garis miring terbalik */
+    return /^https:\/\/[^\s'"”()<>\\]+$/.test(v) ? v : '';
+  }
+  function photos(c) {
+    var got = {}, list = [];
+    SLOTS.forEach(function (k) {
+      var u = photoUrl(c('foto_' + k.replace('-', '')));
+      if (u) { got[k] = u; list.push(u); }
+    });
+    if (!list.length) return null;
+    SLOTS.forEach(function (k, i) { if (!got[k]) got[k] = list[i % list.length]; });
+    return got;
+  }
+  /* ganti foto contoh di undangan yang sudah dirender */
+  function swapPhotos(root, map) {
+    var re = /assets\/img\/delima\/([a-z0-9-]+)\.jpg/g;
+    var to = function (all, k) { return map[k] || all; };
+    [].forEach.call(root.querySelectorAll('[src*="img/delima/"]'), function (el) { el.setAttribute('src', el.getAttribute('src').replace(re, to)); });
+    [].forEach.call(root.querySelectorAll('[style*="img/delima/"]'), function (el) { el.setAttribute('style', el.getAttribute('style').replace(re, to)); });
   }
 
   function load(s, cb) {
@@ -124,5 +155,5 @@
     app.innerHTML = '<div role="status" style="min-height:100svh;display:flex;align-items:center;justify-content:center;background:#2b1810;color:#c59b5f;font:600 13px Raleway,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase">Memuat undangan</div>';
   }
 
-  UK.couple = { slug: slug, load: load, fail: fail, loading: loading, parseCSV: parseCSV };
+  UK.couple = { slug: slug, load: load, fail: fail, loading: loading, parseCSV: parseCSV, photoUrl: photoUrl, swapPhotos: swapPhotos };
 })(window.UK);

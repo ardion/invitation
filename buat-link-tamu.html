@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buat Link Tamu · Undangan Kita</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbf7f0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=117">
+<style>
+  .lt { max-width: 720px; margin: 0 auto; padding: 32px 20px 80px; }
+  .lt h1 { font-size: clamp(32px, 7vw, 44px); margin-bottom: 8px; }
+  .lt-lead { color: var(--color-muted-foreground); margin-bottom: 28px; }
+  .lt-step { background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
+  .lt-step h2 { font-size: 24px; margin-bottom: 4px; }
+  .lt-step > p { color: var(--color-muted-foreground); font-size: 14px; margin-bottom: 12px; }
+  .lt label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .lt input, .lt textarea { width: 100%; font: inherit; font-size: 16px; color: inherit; background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 12px 14px; }
+  .lt textarea { min-height: 160px; resize: vertical; line-height: 1.5; }
+  .lt-err { color: #a3261b; font-size: 14px; margin-top: 6px; }
+  .lt-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin: 24px 0 12px; }
+  .lt-bar h2 { font-size: 24px; }
+  .lt-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .lt-row { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 12px 14px; }
+  .lt-row.sent { background: var(--cream-100); }
+  .lt-name { font-weight: 600; }
+  .lt-name small { display: block; font-weight: 400; color: var(--color-muted-foreground); word-break: break-all; }
+  .lt-act { display: flex; gap: 8px; }
+  .lt-act .btn { padding: 0 12px; }
+  .lt-done { font-size: 13px; color: #3f6b2f; font-weight: 600; grid-column: 1 / -1; }
+  .lt-save { font-size: 13px; margin-top: 8px; color: var(--color-muted-foreground); }
+  .lt-save.bad { color: #a3261b; }
+  .lt input[readonly] { background: var(--cream-100); }
+  .lt-empty { color: var(--color-muted-foreground); font-size: 14px; }
+  @media (max-width: 480px) { .lt-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="lt">
+  <h1>Buat link tamu</h1>
+  <p class="lt-lead" id="lt-lead">Setiap tamu mendapat link undangan dengan namanya sendiri di sampul. Daftar tamu hanya tersimpan di HP atau laptop ini, tidak dikirim ke mana pun.</p>
+
+  <section class="lt-step">
+    <h2>Alamat undangan</h2>
+    <p>Link undangan yang Anda terima dari kami.</p>
+    <label for="lt-url">Link undangan</label>
+    <input id="lt-url" type="url" inputmode="url" autocomplete="off" placeholder="https://undangankita.id/diky-yuni">
+    <div class="lt-err" id="lt-url-err" hidden>Tulis link lengkap yang diawali https://</div>
+  </section>
+
+  <section class="lt-step">
+    <h2>Daftar tamu</h2>
+    <p>Satu tamu per baris. Nomor WhatsApp boleh ditambahkan setelah koma, misalnya <b>Pak Budi, 081234567890</b>.</p>
+    <label for="lt-names">Nama tamu</label>
+    <textarea id="lt-names" autocomplete="off" placeholder="Pak Budi, 081234567890&#10;Ibu Sari&#10;Keluarga Bapak Hadi"></textarea>
+    <p class="lt-save" id="lt-save" role="status" aria-live="polite" hidden></p>
+  </section>
+
+  <section class="lt-step">
+    <h2>Pesan WhatsApp</h2>
+    <p><b>{nama}</b> diganti nama tamu, <b>{link}</b> diganti link undangannya.</p>
+    <label for="lt-msg">Isi pesan</label>
+    <textarea id="lt-msg"></textarea>
+  </section>
+
+  <div class="lt-bar">
+    <h2 id="lt-count">Link tamu</h2>
+    <button class="btn btn-outline btn-sm" type="button" id="lt-all">Salin semua link</button>
+  </div>
+  <p class="lt-done" id="lt-copied" role="status" hidden></p>
+  <ul class="lt-list" id="lt-list"></ul>
+</main>
+
+<script src="assets/js/data.js?v=117"></script>
+<script src="assets/js/ornaments.js?v=117"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var url = $('lt-url'), names = $('lt-names'), msg = $('lt-msg'), list = $('lt-list');
+  var KEY = 'uk-link-tamu';
+  var DEF_MSG = 'Kepada Yth.\n{nama}\n\nTanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami. Undangan lengkap:\n{link}\n\nMerupakan kebahagiaan bagi kami apabila Anda berkenan hadir dan memberikan doa restu. Terima kasih.';
+
+  /* simpan di perangkat ini saja (localStorage), terpisah per undangan supaya daftar klien lain tidak tertimpa.
+     KEY menyimpan undangan terakhir; KEY + ':' + alamat menyimpan daftar tamu undangan itu. */
+  var sent = {}, cur = '';
+  function read(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }
+  function load() {
+    cur = base();
+    var d = cur ? read(KEY + ':' + cur) : {};
+    names.value = d.names || '';
+    msg.value = d.msg || DEF_MSG;
+    sent = d.sent || {};
+  }
+  function save() {
+    if (!cur) return;
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ url: url.value }));
+      localStorage.setItem(KEY + ':' + cur, JSON.stringify({ names: names.value, msg: msg.value, sent: sent }));
+    } catch (e) {}
+    if (cloud) push();
+  }
+
+  /* Mode tersimpan: link dari kami membawa &k=<kunci>. Daftar dibaca dan disimpan ke tab Tamu
+     di sheet lewat Apps Script (UK.config.guestApi, docs/apps-script/tamu.gs). Salinan di perangkat
+     tetap disimpan sebagai cadangan bila internet putus. */
+  var Q = new URLSearchParams(location.search), API = UK.config.guestApi;
+  var cloud = API && Q.get('k') && Q.get('u') ? { k: Q.get('k'), t: 0 } : null;
+  function slugOf(b) { return b.replace(/\/+$/, '').split('/').pop().toLowerCase(); }
+  function status(text, bad) { var el = $('lt-save'); el.textContent = text; el.className = 'lt-save' + (bad ? ' bad' : ''); el.hidden = !text; }
+  function push() {
+    clearTimeout(cloud.t);
+    status('Menyimpan…');
+    cloud.t = setTimeout(function () {
+      var body = { slug: slugOf(cur), k: cloud.k, msg: msg.value, guests: guests().map(function (g) { return { n: g.n, p: g.p, s: !!sent[g.n] }; }) };
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { status(d.ok ? 'Tersimpan. Daftar ini bisa dibuka lagi dari HP mana pun lewat link yang sama.' : 'Link ini tidak dikenali. Minta link baru ke Undangan Kita.', !d.ok); })
+        .catch(function () { status('Belum tersimpan, periksa internet. Daftar tetap aman di perangkat ini dan disimpan lagi saat Anda mengubahnya.', true); });
+    }, 1200);
+  }
+  function pull() {
+    status('Memuat daftar tamu…');
+    names.disabled = msg.disabled = true;
+    fetch(API + '?slug=' + encodeURIComponent(slugOf(cur)) + '&k=' + encodeURIComponent(cloud.k))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        names.disabled = msg.disabled = false;
+        if (!d.ok) { cloud = null; return status('Link ini tidak dikenali, jadi daftar hanya tersimpan di perangkat ini. Minta link baru ke Undangan Kita.', true); }
+        if (d.guests.length || d.msg) {
+          names.value = d.guests.map(function (g) { return g.p ? g.n + ', ' + g.p : g.n; }).join('\n');
+          if (d.msg) msg.value = d.msg;
+          sent = {}; d.guests.forEach(function (g) { if (g.s) sent[g.n] = 1; });
+        }
+        status(d.guests.length ? 'Daftar dimuat dari penyimpanan Undangan Kita.' : '');
+        draw();
+      })
+      .catch(function () {
+        names.disabled = msg.disabled = false;
+        status('Daftar belum bisa dimuat, periksa internet. Yang tampil adalah salinan di perangkat ini.', true);
+      });
+  }
+  function base() {
+    var u = url.value.trim();
+    if (!/^https?:\/\/\S+$/i.test(u)) return '';
+    return u.replace(/[?#].*$/, '');
+  }
+  /* 0812... / +62 812... / 62812... -> 62812... */
+  function phone(s) {
+    var d = (s || '').replace(/\D/g, '');
+    if (d.charAt(0) === '0') d = '62' + d.slice(1);
+    return d.length >= 9 ? d : '';
+  }
+  function guests() {
+    return names.value.split('\n').map(function (line) {
+      var m = /^(.*?)[,;\t]\s*([+\d][\d\s-]{7,})\s*$/.exec(line.trim());
+      return m ? { n: m[1].trim(), p: phone(m[2]) } : { n: line.trim(), p: '' };
+    }).filter(function (g) { return g.n; });
+  }
+  function link(b, n) { return b + '?to=' + encodeURIComponent(n).replace(/%20/g, '+'); }
+
+  function draw() {
+    var b = base(), gs = guests();
+    $('lt-url-err').hidden = !url.value.trim() || !!b;
+    $('lt-count').textContent = gs.length ? gs.length + ' link tamu' : 'Link tamu';
+    $('lt-all').disabled = !b || !gs.length;
+    if (!b || !gs.length) {
+      list.innerHTML = '<li class="lt-empty">' + (!b ? 'Isi link undangan dulu.' : 'Tulis nama tamu, satu per baris.') + '</li>';
+      return;
+    }
+    list.innerHTML = gs.map(function (g, i) {
+      var l = link(b, g.n), text = msg.value.split('{nama}').join(g.n).split('{link}').join(l);
+      var wa = 'https://wa.me/' + g.p + '?text=' + encodeURIComponent(text);
+      var done = sent[g.n];
+      return '<li class="lt-row' + (done ? ' sent' : '') + '">' +
+        '<div class="lt-name">' + UK.esc(g.n) + '<small>' + UK.esc(l) + '</small></div>' +
+        '<div class="lt-act">' +
+          '<button class="btn btn-outline btn-sm" type="button" data-copy="' + i + '" aria-label="Salin link untuk ' + UK.esc(g.n) + '">' + UK.icon('copy', 18) + 'Salin</button>' +
+          '<a class="btn btn-primary btn-sm" data-sent="' + i + '" href="' + UK.esc(wa) + '" target="_blank" rel="noopener">' + UK.icon('whatsapp', 18) + 'Kirim</a>' +
+        '</div>' +
+        (done ? '<span class="lt-done">Sudah dibuka di WhatsApp</span>' : '') +
+      '</li>';
+    }).join('');
+  }
+
+  function copy(text, note) {
+    var ok = function () { var c = $('lt-copied'); c.textContent = note; c.hidden = false; clearTimeout(copy.t); copy.t = setTimeout(function () { c.hidden = true; }, 2500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, function () { prompt('Salin teks ini:', text); });
+    else prompt('Salin teks ini:', text);
+  }
+
+  list.addEventListener('click', function (ev) {
+    var t = ev.target.closest('[data-copy],[data-sent]');
+    if (!t) return;
+    var g = guests()[+(t.getAttribute('data-copy') || t.getAttribute('data-sent'))];
+    if (!g) return;
+    if (t.hasAttribute('data-copy')) return copy(link(base(), g.n), 'Link untuk ' + g.n + ' disalin.');
+    sent[g.n] = 1; save(); setTimeout(draw, 300);
+  });
+  $('lt-all').addEventListener('click', function () {
+    var b = base();
+    copy(guests().map(function (g) { return g.n + ': ' + link(b, g.n); }).join('\n'), 'Semua link disalin.');
+  });
+  [names, msg].forEach(function (el) { el.addEventListener('input', function () { save(); draw(); }); });
+  url.addEventListener('input', function () { if (base() !== cur) load(); save(); draw(); });
+  url.value = Q.get('u') || read(KEY).url || '';
+  load();
+  if (cloud && cur) {
+    url.readOnly = true;
+    $('lt-lead').textContent = 'Setiap tamu mendapat link undangan dengan namanya sendiri di sampul. Daftar tamu tersimpan otomatis, jadi bisa dilanjutkan dari HP atau laptop lain lewat link halaman ini. Jangan bagikan link halaman ini ke tamu.';
+    pull();
+  } else cloud = null;
+  draw();
+})();
+</script>
+</body>
+</html>

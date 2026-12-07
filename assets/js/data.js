@@ -5,7 +5,7 @@ window.UK = window.UK || {};
 
 /* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
    Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
-UK.version = '115';
+UK.version = '117';
 
 /* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
    Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
@@ -269,7 +269,10 @@ UK.config = {
   /* Data pasangan untuk undangan /<slug>. Isi dengan URL "Publikasikan ke web" Google Sheets
      (Berkas > Bagikan > Publikasikan ke web > pilih sheet Pasangan > format CSV). Panduan: docs/gsheet.md.
      Sheet "Undangan Kita - Data", tab Pasangan. Untuk mencoba tanpa internet: 'docs/contoh-pasangan.csv'. */
-  sheetUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vT2mEl8URmSvKmMbEtVqq69tAxskVYdtKEBFLMFWK5wm8_sI1mpzHN_UR7UcJSYJZ9pQwivsu1LVbkB/pub?gid=0&single=true&output=csv'
+  sheetUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vT2mEl8URmSvKmMbEtVqq69tAxskVYdtKEBFLMFWK5wm8_sI1mpzHN_UR7UcJSYJZ9pQwivsu1LVbkB/pub?gid=0&single=true&output=csv',
+  /* Web app Apps Script (docs/apps-script/tamu.gs) untuk menyimpan daftar tamu klien ke tab Tamu.
+     Kosong = halaman buat-link-tamu.html hanya menyimpan di perangkat klien. */
+  guestApi: 'https://script.google.com/macros/s/AKfycbx9F16LKruDAd7KWyfXepehrStgmGmqptTCfXCDKffVVkEmVQfFB4kSX211uiULTrKrDw/exec'
 };
 
 UK.wa = function (msg) {
