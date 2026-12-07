@@ -11,6 +11,8 @@
 
    Halaman buat-link-tamu.html?u=<link undangan>&k=<kunci> membaca (GET) dan menyimpan (POST)
    lewat web app ini. Tanpa kunci yang cocok, tidak ada data yang dibaca atau diubah.
+   Undangan /<slug> membaca datanya lewat ?a=pasangan&slug= (satu baris tab Pasangan, tanpa kunci).
+   Tab Pasangan tidak perlu dan jangan diterbitkan ke web.
    Form ucapan & kehadiran di undangan memakai ?a=ucapan (GET daftar ucapan, POST kiriman baru)
    tanpa kunci, karena tamu tidak punya kunci; slug harus terdaftar di tab Klien.
 
@@ -33,7 +35,14 @@ function onOpen() {
 
 /* slug baru di tab Pasangan otomatis mendapat baris di tab Klien */
 function onEdit(e) {
-  if (e && e.range.getSheet().getName() === 'Pasangan') siapkanKlien();
+  if (!e || e.range.getSheet().getName() !== 'Pasangan') return;
+  /* perubahan langsung tampil di undangan: buang cache baris yang diedit */
+  try {
+    var sh = e.range.getSheet(), r = e.range.getRow();
+    var slugs = sh.getRange(r, 1, e.range.getNumRows(), 1).getDisplayValues().map(function (x) { return 'p:' + String(x[0]).trim().toLowerCase(); });
+    CacheService.getScriptCache().removeAll(slugs);
+  } catch (x) {}
+  siapkanKlien();
 }
 
 function tab_(name, head) {
@@ -142,6 +151,30 @@ function kirimUcapan_(d) {
   return json_({ ok: true });
 }
 
+/* satu baris tab Pasangan untuk undangan /<slug>, sebagai {kolom: isi}. Menggantikan CSV terbit ke web,
+   supaya pengunjung hanya bisa mengambil data undangan yang link-nya mereka pegang. Cache 60 detik. */
+function pasangan_(slug) {
+  slug = String(slug || '').toLowerCase();
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug)) return null;
+  var cache = CacheService.getScriptCache(), hit = cache.get('p:' + slug);
+  if (hit) return JSON.parse(hit);
+  var sh = SpreadsheetApp.getActive().getSheetByName('Pasangan');
+  if (!sh || sh.getLastRow() < 2) return null;
+  /* getDisplayValues: tanggal dan angka dikirim persis seperti tampil di sheet, sama seperti CSV dulu */
+  var v = sh.getRange(1, 1, sh.getLastRow(), sh.getLastColumn()).getDisplayValues();
+  var head = v[0].map(function (h) { return String(h).trim().toLowerCase().replace(/\s+/g, '_'); });
+  var col = head.indexOf('slug'), row = null;
+  if (col < 0) return null;
+  for (var i = 1; i < v.length; i++) {
+    if (String(v[i][col]).trim().toLowerCase() !== slug) continue;
+    row = {};
+    head.forEach(function (h, j) { if (h) row[h] = v[i][j]; });
+    break;
+  }
+  if (row) try { cache.put('p:' + slug, JSON.stringify(row), 60); } catch (x) {}
+  return row;
+}
+
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
 /* isi dari klien tidak dipercaya: jangan sampai dibaca Sheets sebagai rumus */
@@ -153,6 +186,7 @@ function teks_(v, max, lines) {
 
 function doGet(e) {
   var p = e.parameter;
+  if (p.a === 'pasangan') { var row = pasangan_(p.slug); return json_(row ? { ok: true, row: row } : { ok: false, error: 'slug' }); }
   if (p.a === 'ucapan') return slugAda_(p.slug) ? json_({ ok: true, wishes: daftarUcapan_(p.slug) }) : json_({ ok: false, error: 'slug' });
   var c = cari_(p.slug, p.k);
   if (!c) return json_({ ok: false, error: 'kunci' });

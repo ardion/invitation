@@ -5,7 +5,7 @@ window.UK = window.UK || {};
 
 /* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
    Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
-UK.version = '125';
+UK.version = '126';
 
 /* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
    Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
@@ -264,14 +264,13 @@ UK.version = '125';
 
 UK.config = {
   brand: 'Undangan Kita',
-  whatsapp: '6281234567890', // GANTI: nomor WhatsApp bisnis, format 62...
+  whatsapp: '62895410873276', // nomor WhatsApp bisnis, format 62...
   instagram: 'undangankita.id', // GANTI
-  /* Data pasangan untuk undangan /<slug>. Isi dengan URL "Publikasikan ke web" Google Sheets
-     (Berkas > Bagikan > Publikasikan ke web > pilih sheet Pasangan > format CSV). Panduan: docs/gsheet.md.
-     Sheet "Undangan Kita - Data", tab Pasangan. Untuk mencoba tanpa internet: 'docs/contoh-pasangan.csv'. */
-  sheetUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vT2mEl8URmSvKmMbEtVqq69tAxskVYdtKEBFLMFWK5wm8_sI1mpzHN_UR7UcJSYJZ9pQwivsu1LVbkB/pub?gid=0&single=true&output=csv',
-  /* Web app Apps Script (docs/apps-script/tamu.gs) untuk menyimpan daftar tamu klien ke tab Tamu.
-     Kosong = halaman buat-link-tamu.html hanya menyimpan di perangkat klien. */
+  /* Data pasangan dibaca per slug lewat guestApi (?a=pasangan), bukan CSV publik, supaya data klien lain
+     tidak bisa diunduh. sheetUrl hanya cadangan untuk uji lokal: 'docs/contoh-pasangan.csv'. */
+  sheetUrl: '',
+  /* Web app Apps Script (docs/apps-script/tamu.gs): data pasangan, daftar tamu klien, ucapan & kehadiran.
+     Kosong = undangan /<slug> memakai sheetUrl, dan buat-link-tamu.html hanya menyimpan di perangkat klien. */
   guestApi: 'https://script.google.com/macros/s/AKfycbx9F16LKruDAd7KWyfXepehrStgmGmqptTCfXCDKffVVkEmVQfFB4kSX211uiULTrKrDw/exec'
 };
 

@@ -17,7 +17,7 @@ ada di satu Google Sheet.
 
 | Tab | Siapa yang mengisi | Isinya | Boleh dibagikan? |
 |---|---|---|---|
-| **Pasangan** | Kamu | Satu baris per pelanggan: nama, tanggal, acara, rekening, foto | Tab ini diterbitkan ke web supaya situs bisa membacanya |
+| **Pasangan** | Kamu | Satu baris per pelanggan: nama, tanggal, acara, rekening, foto | **Tidak.** Situs membaca satu baris per undangan lewat Apps Script |
 | **Klien** | Otomatis | Satu baris per pelanggan: `slug`, `kunci`, `link_klien`, `pesan` | **Tidak.** Jangan diterbitkan |
 | **Tamu** | Otomatis, dari halaman daftar tamu | Satu baris per tamu: `slug`, `nama`, `whatsapp`, `terkirim`, `diubah` | **Tidak.** Jangan diterbitkan |
 
@@ -119,10 +119,9 @@ Kalau barisnya tidak muncul (misalnya karena kamu menempel banyak baris sekaligu
 
 ### Langkah 5. Cek undangan
 
-1. Tunggu sekitar 5 menit. Google butuh waktu untuk menerbitkan isi sheet ke situs.
-2. Buka `https://invitation-tawny-beta.vercel.app/rizki-ana?to=Tes` di HP.
-3. Periksa dari sampul sampai penutup: nama, tanggal, jam, tempat, rekening, dan foto.
-4. Salah? Perbaiki di tab Pasangan, tunggu 5 menit, lalu muat ulang halaman.
+1. Buka `https://invitation-tawny-beta.vercel.app/rizki-ana?to=Tes` di HP.
+2. Periksa dari sampul sampai penutup: nama, tanggal, jam, tempat, rekening, dan foto.
+3. Salah? Perbaiki di tab Pasangan, lalu muat ulang halaman.
 
 ### Langkah 6. Kirim dua link ke pelanggan
 
@@ -181,10 +180,11 @@ Setiap kali tamu menekan **Kirim ucapan** di undangan, satu baris masuk ke tab *
 - **`link_klien` hanya untuk pelanggan.** Tamu cukup menerima link undangan biasa.
 - **Link klien bocor?** Ganti isi kolom `kunci` pelanggan itu di tab Klien dengan 12 huruf/angka acak baru,
   lalu jalankan **Undangan Kita > Perbarui link klien**. Link lama langsung tidak berlaku. Kirim link baru ke pelanggan.
-- **Tab Pasangan bisa dibaca publik** lewat URL CSV-nya, termasuk nomor rekening semua pelanggan. Jangan menaruh
-  data yang lebih sensitif (nomor HP, alamat rumah, NIK) di tab ini.
-- **Jangan terbitkan tab Klien dan Tamu ke web.** Cek di **File > Bagikan > Publikasikan ke web**: yang tercentang
-  hanya tab Pasangan.
+- **Data satu pelanggan terbaca oleh siapa pun yang memegang link undangannya**, termasuk nomor rekening.
+  Data pelanggan lain tidak ikut terkirim. Jangan menaruh data yang lebih sensitif (nomor HP, alamat rumah, NIK)
+  di tab Pasangan.
+- **Jangan terbitkan tab apa pun ke web.** Cek di **File > Bagikan > Publikasikan ke web**: tidak boleh ada yang
+  sedang diterbitkan.
 
 ## Pertanyaan yang sering muncul
 
@@ -192,7 +192,7 @@ Setiap kali tamu menekan **Kirim ucapan** di undangan, satu baris masuk ke tab *
 `musik` di baris mereka. Klien lain yang memakai template yang sama tidak ikut berubah. Pastikan lagu yang
 dipakai milik pelanggan atau berlisensi. Kecilkan file lagu (sekitar 3–5 MB) supaya cepat diputar.
 
-**Undangan masih menampilkan data lama.** Tunggu 5 menit setelah mengubah sheet, lalu muat ulang.
+**Undangan masih menampilkan data lama.** Muat ulang halaman. Kalau masih lama, tunggu 1 menit lalu muat ulang.
 
 **Foto tidak muncul atau muncul foto contoh.** Pastikan file di Drive dibagikan "Siapa saja yang memiliki link",
 dan linknya berbentuk `drive.google.com/file/d/...`. Link folder tidak bisa dipakai.

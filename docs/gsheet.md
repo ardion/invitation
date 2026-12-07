@@ -7,13 +7,13 @@ Ada dua sheet yang berbeda fungsi:
 
 | Sheet | Isi | Dibaca situs? | Publik? |
 |---|---|---|---|
-| **Pasangan** (satu untuk semua pelanggan) | Satu baris per pelanggan: nama, tanggal, acara, rekening | Ya | Ya (terbit ke web) |
+| **Pasangan** (satu untuk semua pelanggan) | Satu baris per pelanggan: nama, tanggal, acara, rekening | Ya, per slug lewat Apps Script | Tidak |
 | **Tamu** (satu per pelanggan) | Nama tamu dan nomor WhatsApp | Tidak | Tidak |
 
-> **Peringatan.** Sheet Pasangan yang diterbitkan ke web bisa dibaca siapa pun yang tahu URL CSV-nya,
-> **termasuk semua baris pelanggan dan nomor rekeningnya**. Pakai ini untuk tahap awal. Untuk pelanggan
-> sungguhan dalam jumlah banyak, bacalah lewat fungsi server kecil supaya rekening tidak terbuka.
-> Jangan menaruh data yang tidak boleh terbuka (misalnya nomor WhatsApp tamu) di sheet Pasangan.
+> Undangan `/<slug>` meminta datanya ke Apps Script (`?a=pasangan&slug=`), dan yang dikirim hanya baris
+> slug itu. Pengunjung tidak bisa mengunduh baris pelanggan lain. Tab Pasangan **jangan diterbitkan ke web**.
+> Tetap saja, isi baris satu pelanggan terbaca oleh siapa pun yang memegang link undangannya, jadi jangan
+> menaruh data yang lebih sensitif (nomor HP, alamat rumah, NIK) di tab ini.
 
 ## 1. Sheet Pasangan
 
@@ -78,15 +78,15 @@ Kode logo bank (`rek1_logo`): `bca`, `mandiri`, `bni`, `bri`. Kosong = nama bank
 - Beri kolom `tanggal` format **Teks biasa** (Format > Angka > Teks biasa), kalau tidak Sheets mengubahnya menjadi tanggal lokal.
 - Tanda `<` dan `>` otomatis dibuang dari semua isi, dan `"` diganti `”`.
 
-## 2. Menerbitkan sheet Pasangan
+## 2. Cara situs membaca sheet Pasangan
 
-1. Buka sheet Pasangan, **Berkas > Bagikan > Publikasikan ke web**.
-2. Pilih tab **Pasangan** dan format **Nilai yang dipisahkan koma (.csv)**, lalu **Publikasikan**.
-3. Salin URL-nya (berbentuk `https://docs.google.com/spreadsheets/d/e/.../pub?output=csv`).
-4. Tempel di `assets/js/data.js`, pada `UK.config.sheetUrl`.
-5. Naikkan `UK.version`, commit, dan push.
+Situs membaca tab Pasangan lewat web app Apps Script yang sama dengan daftar tamu (`UK.config.guestApi`,
+bagian 3). Tidak ada yang perlu diterbitkan ke web, dan `UK.config.sheetUrl` dibiarkan kosong.
 
-Perubahan di sheet baru terlihat di undangan setelah sekitar 5 menit (jeda Google).
+- Perubahan di sheet langsung terlihat setelah halaman dimuat ulang. Baris yang diedit lewat sheet langsung
+  dibuang dari cache; perubahan lain (misalnya lewat skrip) paling lambat 1 menit.
+- Untuk uji di komputer tanpa internet, isi sementara `sheetUrl: 'docs/contoh-pasangan.csv'` dan
+  kosongkan `guestApi`. Jangan di-commit.
 
 ## 3. Sheet Tamu (milik tiap pelanggan)
 
@@ -114,7 +114,7 @@ aplikasi web. URL `/exec`-nya ada di `UK.config.guestApi`.
 - Tab **Tamu**: daftar tamu semua pelanggan, ditulis oleh halaman link tamu.
 - Tab **Ucapan**: ucapan dan konfirmasi hadir dari form di undangan pelanggan (`?a=ucapan`, tanpa kunci; slug
   harus ada di tab Klien). Isi kolom `sembunyikan` dengan `ya` untuk menyembunyikan satu ucapan.
-- Ketiga tab ini **jangan diterbitkan ke web**. Yang diterbitkan hanya tab Pasangan.
+- Tidak ada tab yang perlu diterbitkan ke web, termasuk tab Pasangan.
 - Ganti domain: ubah `SITE` di skrip, simpan, lalu jalankan menu **Undangan Kita > Perbarui link klien**.
   Kunci tidak berubah, jadi link lama yang domainnya sama tetap jalan.
 - Mengubah `doGet`/`doPost` perlu **Deploy > Kelola deployment > Edit > Versi baru** supaya URL `/exec`

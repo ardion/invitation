@@ -1,8 +1,8 @@
 /* =========================================================
    UNDANGAN PER PASANGAN
    demo.html dibuka lewat /<slug> (mis. /diky-yuni). Data pasangan dibaca dari satu
-   Google Sheets (terbit ke web sebagai CSV, URL-nya di UK.config.sheetUrl), satu baris
-   per pelanggan. Nama tamu tetap dari ?to=. Panduan kolom: docs/gsheet.md.
+   Google Sheets (tab Pasangan, dibaca per slug lewat Apps Script di UK.config.guestApi),
+   satu baris per pelanggan. Nama tamu tetap dari ?to=. Panduan kolom: docs/gsheet.md.
 
    UK.couple.slug()      -> slug dari alamat, atau '' (mode demo biasa)
    UK.couple.load(slug, cb) -> cb(null, {tpl, e}) atau cb({kind, miss}) bila gagal
@@ -134,9 +134,30 @@
     [].forEach.call(root.querySelectorAll('[style*="img/delima/"]'), function (el) { el.setAttribute('style', el.getAttribute('style').replace(re, to)); });
   }
 
+  function done_(hit, cb) {
+    if (!hit) return cb({ kind: 'notfound' });
+    var res = build(hit);
+    if (res.kind) return cb(res);
+    cb(null, res);
+  }
+
+  /* Data diminta per slug lewat Apps Script (UK.config.guestApi, ?a=pasangan), jadi pengunjung hanya
+     menerima satu baris. UK.config.sheetUrl (CSV) hanya cadangan untuk uji lokal, misalnya
+     'docs/contoh-pasangan.csv'; jangan isi dengan CSV tab Pasangan yang terbit ke web. */
   function load(s, cb) {
+    var api = UK.config.guestApi;
+    if (!window.fetch) return cb({ kind: 'offline' });
+    if (!api) return loadCSV(s, cb);
+    fetch(api + '?a=pasangan&slug=' + encodeURIComponent(s)).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+      if (d && d.ok && d.row) return done_(d.row, cb);
+      if (d && d.error === 'slug') return cb({ kind: 'notfound' });
+      throw 0;
+    }).catch(function () { UK.config.sheetUrl ? loadCSV(s, cb) : cb({ kind: 'offline' }); });
+  }
+
+  function loadCSV(s, cb) {
     var url = UK.config.sheetUrl;
-    if (!url || !window.fetch) return cb({ kind: 'offline' });
+    if (!url) return cb({ kind: 'offline' });
     fetch(url).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (txt) {
       var rows = parseCSV(txt).filter(function (r) { return r.some(function (x) { return x.trim(); }); });
       if (!rows.length) return cb({ kind: 'notfound' });
@@ -145,10 +166,7 @@
         var o = {}; head.forEach(function (h, i) { o[h] = r[i]; });
         if (clean(o.slug).toLowerCase() === s) { hit = o; return true; }
       });
-      if (!hit) return cb({ kind: 'notfound' });
-      var res = build(hit);
-      if (res.kind) return cb(res);
-      cb(null, res);
+      done_(hit, cb);
     }).catch(function () { cb({ kind: 'offline' }); });
   }
 
