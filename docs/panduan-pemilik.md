@@ -53,7 +53,7 @@ Tambahkan baris baru di bawah baris terakhir. Kolom wajib: `slug`, `pria`, `wani
 | Kolom | Isi | Contoh |
 |---|---|---|
 | `slug` | Alamat undangan. Huruf kecil, angka, dan tanda minus saja. Tidak boleh sama dengan pelanggan lain. **Isi kolom ini terakhir** (lihat Langkah 4). | `rizki-ana` |
-| `template` | Id template, lihat daftar di bawah. Kosong berarti `pawiwahan-prada`. | `galeri-cermin` |
+| `template` | Id template, pilih dari dropdown di sel. Kosong berarti `pawiwahan-prada`. | `galeri-cermin` |
 | `pria`, `wanita` | Nama lengkap dengan gelar | `Rizki Ramadhan, S.Kom.` |
 | `panggilan_pria`, `panggilan_wanita` | Nama di sampul. Kosong berarti kata pertama nama lengkap. | `Rizki` |
 | `ortu_pria`, `ortu_wanita` | Keterangan orang tua | `Putra Bapak Slamet & Ibu Sri` |
@@ -66,7 +66,7 @@ Tambahkan baris baru di bawah baris terakhir. Kolom wajib: `slug`, `pria`, `wani
 | `foto_berdua`, `foto_berdua2` | Foto berdua (sampul dan bagian tengah) | link Drive |
 | `foto_kisah1` … `foto_kisah3` | Foto tiap babak kisah | link Drive |
 | `foto_momen1` … `foto_momen6` | Galeri Momen Kami | link Drive |
-| `sembunyikan` | Bagian yang tidak mau tampil, pisah koma: `kisah`, `amplop`. Kosong berarti semua tampil. | `amplop` |
+| `sembunyikan` | Bagian yang tidak mau tampil, pisah koma: `kisah`, `amplop`, `ucapan`. Kosong berarti semua tampil. | `amplop` |
 | `salam` | Salam pembuka sesuai agama atau adat. Kosong berarti salam bawaan template. | `Om Swastyastu` |
 | `musik` | Lagu latar: link Drive file MP3 (dibagikan "Siapa saja yang memiliki link"). Kosong berarti denting bawaan. | link Drive |
 
@@ -77,8 +77,11 @@ Kode logo bank (`rek1_logo`): `bca`, `mandiri`, `bni`, `bri`. Kosong berarti nam
 - `sembunyikan`: pilih dari dropdown di sel (boleh lebih dari satu). Bila diketik manual, pisahkan dengan koma.
   - `kisah`: bagian Kisah Kami tidak tampil.
   - `amplop`: bagian Tanda kasih (nomor rekening) tidak tampil.
-  - Contoh: `kisah, amplop`. Kata lain diabaikan.
+  - `ucapan`: form Ucapan & doa (konfirmasi hadir) dan daftar ucapan tamu tidak tampil.
+  - Contoh: `kisah, ucapan`. Kata lain diabaikan.
   - Bila nanti ada pilihan baru, tambahkan juga di Data > Validasi data untuk kolom AQ.
+- `template`: dropdown di B2:B200 berisi template siap jual. Saat template baru diberi `ready: 1`,
+  tambahkan id-nya di Data > Validasi data untuk kolom B.
   - Tanda kasih juga otomatis tidak tampil bila semua kolom rekening kosong.
 - `salam`: kalimat pembuka bebas, ditulis persis seperti yang mau tampil. Kosong berarti salam bawaan template
   (`Assalamualaikum Warahmatullahi Wabarakatuh`). Contoh sesuai agama atau adat:

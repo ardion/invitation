@@ -33,6 +33,7 @@ Bila ragu, buka salah satu file itu dan tiru polanya, bukan gambarnya.
    - Template di `UK.templates`: `id` (dipakai di kolom `template` di sheet), `name`, `sec`, `cat`, `events`, `price`,
      `theme`, `quote`, dan `badge: 'Baru'` bila perlu. Tambahkan `ready: 1` setelah pengguna menyetujui hasilnya;
      tanpa itu template tidak tampil di katalog dan beranda, tapi tetap bisa dibuka lewat `demo.html#<id>`.
+     Setelah `ready: 1`, tambahkan id-nya ke dropdown kolom `template` di sheet (Data > Validasi data, kolom B).
 6. **Uji mode demo** di `demo.html#<id>` pada ukuran 375x812, dari sampul sampai penutup.
 7. **Uji mode pasangan** lewat `/<slug>` dengan baris sheet yang `template`-nya diisi id baru. Daftar periksanya ada di bawah.
 8. **Buat sampul katalog.**
@@ -106,7 +107,7 @@ Elemen ini wajib ada, karena `invitation.js` mencarinya:
 | `#guest-name` | Nama tamu dari `?to=`: `<div class="sg-guest" id="guest-name">' + c.guest + '</div>`. |
 | `#inv` | Isi undangan, kelas `sg <prefix>`. |
 | `c.parts.countdown` | Hitung mundur (`#cd`). |
-| `c.parts.rsvp` | Form ucapan dan konfirmasi hadir (`#rsvp`, `#wishes`). Tersambung ke sheet di mode pasangan. |
+| `c.parts.rsvp` | Form ucapan dan konfirmasi hadir (`#rsvp`, `#wishes`). Tersambung ke sheet di mode pasangan. Taruh di `<section>` sendiri: `sembunyikan: ucapan` menghapus section itu. |
 | `c.parts.gift` | Kartu rekening (`.rek > .rek-no + .copy`). Boleh digambar sendiri seperti Prada dan Istana, asal tetap memakai `.rek-no` dan `.copy`. |
 
 Aturan bagian:

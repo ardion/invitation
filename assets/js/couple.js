@@ -79,7 +79,7 @@
       if (c('kisah' + k + '_judul') || c('kisah' + k + '_isi')) story.push({ y: c('kisah' + k + '_tahun'), t: c('kisah' + k + '_judul'), d: c('kisah' + k + '_isi') });
     }
 
-    /* sembunyikan: "kisah, amplop" (pisah koma) untuk klien yang tidak mau bagian itu tampil */
+    /* sembunyikan: "kisah, amplop, ucapan" (pisah koma) untuk klien yang tidak mau bagian itu tampil */
     var hide = c('sembunyikan').toLowerCase().split(/[,;]/).map(function (x) { return x.trim(); });
     if (hide.indexOf('kisah') > -1) story = [];
 
@@ -92,7 +92,7 @@
       intro: 'untuk menghadiri acara pernikahan putra-putri kami:',
       people: [{ n: c('pria'), d: c('ortu_pria') }, { n: c('wanita'), d: c('ortu_wanita') }],
       events: events, place: c('tempat'), banks: banks, bank: banks[0] || null, story: story.length ? story : undefined,
-      noGift: hide.indexOf('amplop') > -1 || !banks.length,
+      noGift: hide.indexOf('amplop') > -1 || !banks.length, noWishes: hide.indexOf('ucapan') > -1,
       salam: c('salam'), musik: audioUrl(c('musik'))
     };
     e.photos = photos(c);

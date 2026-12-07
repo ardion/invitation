@@ -213,7 +213,7 @@
 
     /* Ucapan & kehadiran. Demo: contoh, disimpan di halaman saja. Undangan pelanggan (/<slug>):
        dibaca dan dikirim ke tab Ucapan lewat Apps Script (UK.config.guestApi, docs/apps-script/tamu.gs). */
-    var api = couple && UK.config.guestApi, slug = api && UK.couple.slug();
+    var api = $('rsvp') && couple && UK.config.guestApi, slug = api && UK.couple.slug();
     var wishes = api ? [] : [{ n: 'Bu Sari', h: 'Hadir', u: 'Selamat berbahagia, semoga menjadi keluarga yang sakinah, mawaddah, warahmah.' }, { n: 'Mas Andi', h: 'Hadir', u: 'Lancar sampai hari H!' }];
     var draw = function () { var el = $('wishes'); if (el) el.innerHTML = wishes.map(function (w) { return '<div class="wish"><b>' + UK.esc(w.n) + ' <em>· ' + UK.esc(w.h) + '</em></b>' + UK.esc(w.u) + '</div>'; }).join(''); };
     draw();
@@ -223,7 +223,7 @@
         .then(function (d) { if (d.ok) { wishes = wishes.filter(function (w) { return w.mine; }).concat(d.wishes); draw(); } })
         .catch(function () {});
     }
-    $('rsvp').addEventListener('submit', function (ev) {
+    if ($('rsvp')) $('rsvp').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var form = this, n = $('rn').value.trim(), h = $('rh').value, u = $('ru').value.trim(), ok = $('rsvp-ok'), btn = form.querySelector('button[type=submit]');
       $('rn-err').hidden = !!n; $('rn').setAttribute('aria-invalid', n ? 'false' : 'true');
@@ -258,10 +258,11 @@
     $('music').addEventListener('click', function () { audio ? stopMusic() : startMusic(); });
   }
 
-  /* Bagian tanda kasih dibuang bila klien menyembunyikannya atau belum mengisi rekening */
+  /* Bagian yang disembunyikan klien dibuang utuh: tanda kasih (juga bila rekening kosong) dan ucapan & kehadiran */
   function trim(e) {
-    if (!e.noGift) return;
-    Array.prototype.forEach.call(app.querySelectorAll('.rek-no'), function (n) {
+    var sel = [e.noGift && '.rek-no', e.noWishes && '#rsvp'].filter(Boolean).join(',');
+    if (!sel) return;
+    Array.prototype.forEach.call(app.querySelectorAll(sel), function (n) {
       var s = n.closest('section'); if (s && s.parentNode) s.parentNode.removeChild(s);
     });
   }

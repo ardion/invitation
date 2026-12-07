@@ -24,7 +24,7 @@ Baris pertama adalah nama kolom (persis seperti di bawah). Contoh lengkap: `docs
 | Kolom | Isi | Contoh |
 |---|---|---|
 | `slug` | Alamat undangan. Huruf kecil, angka, tanda minus. Harus unik. | `diky-yuni` |
-| `template` | Id template. Kosong = `pawiwahan-prada`. | `pawiwahan-prada` |
+| `template` | Id template, pilih dari dropdown di sel. Kosong = `pawiwahan-prada`. | `pawiwahan-prada` |
 | `pria`, `wanita` | Nama lengkap dengan gelar | `Diky Pratama, S.T.` |
 | `panggilan_pria`, `panggilan_wanita` | Nama di sampul. Kosong = kata pertama nama. | `Diky` |
 | `ortu_pria`, `ortu_wanita` | Keterangan di bawah nama | `Putra Bapak Slamet & Ibu Sri Wahyuni` |
@@ -38,7 +38,7 @@ Baris pertama adalah nama kolom (persis seperti di bawah). Contoh lengkap: `docs
 | `foto_berdua`, `foto_berdua2` | Foto berdua (sampul dan bagian tengah) | link Google Drive |
 | `foto_kisah1` … `foto_kisah3` | Foto tiap babak Kisah Kami | link Google Drive |
 | `foto_momen1` … `foto_momen6` | Foto galeri Momen Kami | link Google Drive |
-| `sembunyikan` | Bagian yang tidak mau ditampilkan, pisah koma: `kisah`, `amplop`. Kosong = semua tampil. | `kisah, amplop` |
+| `sembunyikan` | Bagian yang tidak mau ditampilkan, pisah koma: `kisah`, `amplop`, `ucapan`. Kosong = semua tampil. | `kisah, amplop` |
 | `salam` | Ganti salam pembuka bawaan template. Galeri Cermin tidak memakai salam. | `Om Swastyastu` |
 | `musik` | Lagu latar. Link berbagi Google Drive file MP3, atau URL `https://` ke file audio. Kosong = denting bawaan. | link Google Drive |
 
@@ -56,8 +56,11 @@ Kode logo bank (`rek1_logo`): `bca`, `mandiri`, `bni`, `bri`. Kosong = nama bank
 - `sembunyikan`: pilih dari dropdown di sel (boleh lebih dari satu). Bila diketik manual, pisahkan dengan koma.
   - `kisah`: bagian Kisah Kami tidak tampil.
   - `amplop`: bagian Tanda kasih (nomor rekening) tidak tampil.
-  - Contoh: `kisah, amplop`. Kata lain diabaikan.
+  - `ucapan`: form Ucapan & doa (konfirmasi hadir) dan daftar ucapan tamu tidak tampil.
+  - Contoh: `kisah, ucapan`. Kata lain diabaikan.
   - Bila nanti ada pilihan baru, tambahkan juga di Data > Validasi data untuk kolom AQ.
+- `template`: dropdown di B2:B200 berisi template siap jual. Saat template baru diberi `ready: 1`,
+  tambahkan id-nya di Data > Validasi data untuk kolom B.
   - Tanda kasih juga otomatis tidak tampil bila semua kolom rekening kosong.
 - `salam`: kalimat pembuka bebas, ditulis persis seperti yang mau tampil. Kosong berarti salam bawaan template
   (`Assalamualaikum Warahmatullahi Wabarakatuh`). Contoh sesuai agama atau adat:
