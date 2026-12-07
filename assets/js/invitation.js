@@ -122,6 +122,7 @@
     if (layout) {
       app.innerHTML = bar + layout.html({ tpl: tpl, t: t, e: e, q: q, guest: UK.esc(guest()), mapUrl: mapUrl, parts: parts }) + musicBtn;
       if (couple && e.photos) UK.couple.swapPhotos(app, e.photos);
+      if (couple) UK.couple.done();
       bind(tpl, e);
       window.scrollTo(0, 0);
       if (layout.intro) layout.intro();
@@ -186,6 +187,7 @@
         '<footer class="thanks"><h2 class="rv">Terima kasih</h2><p class="rv">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p><small>Dibuat dengan ' + UK.config.brand + '</small></footer>' +
       '</main>' + musicBtn;
 
+    if (couple) UK.couple.done();
     bind(tpl, e);
     window.scrollTo(0, 0);
   }
