@@ -86,7 +86,9 @@ aplikasi web. URL `/exec`-nya ada di `UK.config.guestApi`.
   saat slug baru diisi di tab Pasangan, atau lewat menu **Undangan Kita > Siapkan link klien**.
   Kirim `link_klien` ke pelanggan.
 - Tab **Tamu**: daftar tamu semua pelanggan, ditulis oleh halaman link tamu.
-- Kedua tab ini **jangan diterbitkan ke web**. Yang diterbitkan hanya tab Pasangan.
+- Tab **Ucapan**: ucapan dan konfirmasi hadir dari form di undangan pelanggan (`?a=ucapan`, tanpa kunci; slug
+  harus ada di tab Klien). Isi kolom `sembunyikan` dengan `ya` untuk menyembunyikan satu ucapan.
+- Ketiga tab ini **jangan diterbitkan ke web**. Yang diterbitkan hanya tab Pasangan.
 - Ganti domain: ubah `SITE` di skrip, simpan, lalu jalankan menu **Undangan Kita > Perbarui link klien**.
   Kunci tidak berubah, jadi link lama yang domainnya sama tetap jalan.
 - Mengubah `doGet`/`doPost` perlu **Deploy > Kelola deployment > Edit > Versi baru** supaya URL `/exec`

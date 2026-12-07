@@ -135,6 +135,19 @@ buka `link_klien` miliknya dan ubah dari sana.
 
 ---
 
+## Ucapan dan konfirmasi hadir (tab Ucapan)
+
+Setiap kali tamu menekan **Kirim ucapan** di undangan, satu baris masuk ke tab **Ucapan**:
+`slug | nama | kehadiran | ucapan | waktu | sembunyikan`.
+
+- **Rekap kehadiran.** Saring kolom `slug`, lalu lihat kolom `kehadiran`: Hadir, Berhalangan hadir, atau Masih ragu.
+- **Ucapan yang tampil.** Hanya baris yang kolom `ucapan`-nya berisi yang tampil di undangan, terbaru di atas,
+  paling banyak 200. Tamu yang hanya mengisi kehadiran tidak muncul di daftar ucapan.
+- **Menyembunyikan ucapan.** Isi kolom `sembunyikan` dengan `ya`. Ucapan itu hilang dari undangan paling lambat 1 menit kemudian.
+  Jangan menghapus atau mengubah baris lain.
+- Kiriman yang sama persis dari tamu yang sama dalam 10 menit dicatat sekali saja.
+- Undangan demo di katalog tetap memakai ucapan contoh dan tidak mengirim apa pun.
+
 ## Keamanan
 
 - **Kunci adalah password daftar tamu satu pelanggan.** Tanpa kunci yang cocok, halaman daftar tamu tidak
@@ -163,7 +176,5 @@ Semua `link_klien` berubah, jadi kirim ulang ke pelanggan yang masih aktif.
 
 ## Yang belum ada
 
-- **RSVP dan ucapan tamu belum tersimpan.** Isian kehadiran dan ucapan di undangan hanya tampil di layar tamu itu.
-  Ucapan contoh juga masih muncul di undangan pelanggan.
 - **Acara selain pernikahan** (khitanan, aqiqah, ulang tahun) belum bisa dibuat dari sheet.
 - **Template lain** selain empat yang disebut di Langkah 3 belum menampilkan foto pelanggan.

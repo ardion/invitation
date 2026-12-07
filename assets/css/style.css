@@ -325,3 +325,9 @@ p { text-wrap: pretty; }
 
 /* gambar sampul dari aset asli (template dengan foto/ilustrasi) */
 .thumb-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* kartu template: sampul asli di layar HP, latar = sampul yang sama diburamkan */
+.tpl-thumb .frame.shot { position: relative; display: flex; justify-content: center; align-items: flex-end; background: var(--sogan-900); }
+.shot-bg { position: absolute; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px); object-fit: cover; filter: blur(16px) brightness(.8); }
+.shot-ph { position: relative; height: 92%; width: auto; aspect-ratio: 375 / 812; object-fit: cover; object-position: top; border-radius: 16px 16px 0 0; box-shadow: 0 -4px 24px -6px rgba(0,0,0,.45); transition: transform .6s var(--ease); }
+.tpl-card:hover .shot-ph { transform: translateY(-6px); }

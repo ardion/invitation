@@ -55,10 +55,12 @@
   UK.card = function (t) {
     var th = UK.themes[t.theme];
     var demo = 'demo.html#' + t.id;
+    var shot = 'assets/img/sampul/' + t.id + '.jpg?v=' + UK.version; /* tangkapan sampul asli 375x812 */
     return '<article class="tpl-card reveal">' +
       '<a class="tpl-thumb" href="' + demo + '" aria-label="Lihat demo ' + UK.esc(t.name) + '">' +
         (t.badge ? '<span class="tpl-badge">' + t.badge + '</span>' : '') +
-        '<div class="frame">' + UK.cover(th, false) + '</div>' +
+        (t.shot ? '<div class="frame shot"><img class="shot-bg" src="' + shot + '" alt="" loading="lazy"><img class="shot-ph" src="' + shot + '" alt="" loading="lazy"></div>'
+                : '<div class="frame">' + UK.cover(th, false) + '</div>') +
         '<div class="overlay"><span>' + UK.icon('eye', 18) + 'Lihat demo</span></div>' +
       '</a>' +
       '<div class="tpl-body">' +

@@ -6,9 +6,13 @@
      Klien : slug | kunci | link_klien      satu baris per pelanggan, kunci = kode rahasia link klien
      Tamu  : slug | nama | whatsapp | terkirim | diubah    satu baris per tamu
      (pesan WhatsApp tiap klien disimpan di kolom D tab Klien)
+     Ucapan: slug | nama | kehadiran | ucapan | waktu | sembunyikan    satu baris per kiriman form
+             tamu di undangan. Isi kolom sembunyikan dengan "ya" untuk menyembunyikan ucapan itu.
 
    Halaman buat-link-tamu.html?u=<link undangan>&k=<kunci> membaca (GET) dan menyimpan (POST)
    lewat web app ini. Tanpa kunci yang cocok, tidak ada data yang dibaca atau diubah.
+   Form ucapan & kehadiran di undangan memakai ?a=ucapan (GET daftar ucapan, POST kiriman baru)
+   tanpa kunci, karena tamu tidak punya kunci; slug harus terdaftar di tab Klien.
 
    Pasang: Ekstensi > Apps Script, tempel file ini, simpan, lalu Terapkan > Deployment baru >
    Aplikasi web, Jalankan sebagai: Saya, Yang memiliki akses: Siapa saja. Salin URL /exec ke
@@ -17,6 +21,8 @@
 
 var SITE = 'https://invitation-tawny-beta.vercel.app';   // alamat situs, tanpa garis miring di akhir
 var MAX_GUESTS = 3000;
+var MAX_WISHES = 5000;          // per undangan
+var HADIR = ['Hadir', 'Berhalangan hadir', 'Masih ragu'];
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Undangan Kita')
@@ -40,6 +46,7 @@ function tab_(name, head) {
 }
 function klien_() { return tab_('Klien', ['slug', 'kunci', 'link_klien', 'pesan']); }
 function tamu_() { return tab_('Tamu', ['slug', 'nama', 'whatsapp', 'terkirim', 'diubah']); }
+function ucapan_() { return tab_('Ucapan', ['slug', 'nama', 'kehadiran', 'ucapan', 'waktu', 'sembunyikan']); }
 
 function kunciBaru_() {
   var abc = 'abcdefghjkmnpqrstuvwxyz23456789', s = '';
@@ -89,6 +96,52 @@ function cari_(slug, key) {
   return null;
 }
 
+/* slug terdaftar di tab Klien? (form ucapan tidak memakai kunci) */
+function slugAda_(slug) {
+  var k = klien_();
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug || '') || k.getLastRow() < 2) return false;
+  return k.getRange(2, 1, k.getLastRow() - 1, 1).getValues().some(function (r) { return String(r[0]) === slug; });
+}
+
+/* daftar ucapan yang tampil, terbaru dulu; disimpan di cache 60 detik supaya banyak tamu sekaligus tetap ringan */
+function daftarUcapan_(slug) {
+  var cache = CacheService.getScriptCache(), hit = cache.get('w:' + slug);
+  if (hit) return JSON.parse(hit);
+  var u = ucapan_(), list = [];
+  if (u.getLastRow() > 1) {
+    u.getRange(2, 1, u.getLastRow() - 1, 6).getValues().forEach(function (r) {
+      if (String(r[0]) !== slug || !String(r[3]).trim() || /^ya$/i.test(String(r[5]).trim())) return;
+      list.push({ n: String(r[1]).replace(/^'/, ''), h: String(r[2]), u: String(r[3]).replace(/^'/, '') });
+    });
+  }
+  list = list.reverse().slice(0, 200);
+  try { cache.put('w:' + slug, JSON.stringify(list), 60); } catch (x) {}
+  return list;
+}
+
+function kirimUcapan_(d) {
+  var slug = String(d.slug || ''), n = teks_(d.n, 60), u = teks_(d.u, 500, true);
+  var h = HADIR.indexOf(d.h) > -1 ? d.h : HADIR[0];
+  if (!n) return json_({ ok: false, error: 'nama' });
+  if (!slugAda_(slug)) return json_({ ok: false, error: 'slug' });
+  /* kiriman ganda (tombol ditekan dua kali, kirim ulang) diabaikan selama 10 menit */
+  var cache = CacheService.getScriptCache(), dup = 'd:' + slug + ':' + Utilities.base64EncodeWebSafe(
+    Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, n + '|' + h + '|' + u, Utilities.Charset.UTF_8));
+  if (cache.get(dup)) return json_({ ok: true, dup: true });
+  var lock = LockService.getDocumentLock(); lock.waitLock(20000);
+  try {
+    var sh = ucapan_();
+    if (sh.getLastRow() > 1) {
+      var count = sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues().filter(function (r) { return String(r[0]) === slug; }).length;
+      if (count >= MAX_WISHES) return json_({ ok: false, error: 'penuh' });
+    }
+    sh.appendRow([slug, n, h, u, new Date(), '']);
+  } finally { lock.releaseLock(); }
+  cache.put(dup, '1', 600);
+  cache.remove('w:' + slug);
+  return json_({ ok: true });
+}
+
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
 /* isi dari klien tidak dipercaya: jangan sampai dibaca Sheets sebagai rumus */
@@ -99,7 +152,9 @@ function teks_(v, max, lines) {
 }
 
 function doGet(e) {
-  var p = e.parameter, c = cari_(p.slug, p.k);
+  var p = e.parameter;
+  if (p.a === 'ucapan') return slugAda_(p.slug) ? json_({ ok: true, wishes: daftarUcapan_(p.slug) }) : json_({ ok: false, error: 'slug' });
+  var c = cari_(p.slug, p.k);
   if (!c) return json_({ ok: false, error: 'kunci' });
   var t = tamu_(), guests = [];
   if (t.getLastRow() > 1) {
@@ -114,6 +169,7 @@ function doGet(e) {
 function doPost(e) {
   var d;
   try { d = JSON.parse(e.postData.contents); } catch (x) { return json_({ ok: false, error: 'format' }); }
+  if (d.a === 'ucapan') return kirimUcapan_(d);
   var lock = LockService.getDocumentLock(); lock.waitLock(20000);
   try {
     var c = cari_(d.slug, d.k);

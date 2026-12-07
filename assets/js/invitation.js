@@ -209,18 +209,39 @@
       inp.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' || ev.key === 'Enter') { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); } });
     }
 
-    /* RSVP demo: disimpan di halaman saja. Di produksi, kirim ke backend / Google Sheet. */
-    var wishes = [{ n: 'Bu Sari', h: 'Hadir', u: 'Selamat berbahagia, semoga menjadi keluarga yang sakinah, mawaddah, warahmah.' }, { n: 'Mas Andi', h: 'Hadir', u: 'Lancar sampai hari H!' }];
-    var draw = function () { $('wishes').innerHTML = wishes.map(function (w) { return '<div class="wish"><b>' + UK.esc(w.n) + ' <em>· ' + UK.esc(w.h) + '</em></b>' + UK.esc(w.u) + '</div>'; }).join(''); };
+    /* Ucapan & kehadiran. Demo: contoh, disimpan di halaman saja. Undangan pelanggan (/<slug>):
+       dibaca dan dikirim ke tab Ucapan lewat Apps Script (UK.config.guestApi, docs/apps-script/tamu.gs). */
+    var api = couple && UK.config.guestApi, slug = api && UK.couple.slug();
+    var wishes = api ? [] : [{ n: 'Bu Sari', h: 'Hadir', u: 'Selamat berbahagia, semoga menjadi keluarga yang sakinah, mawaddah, warahmah.' }, { n: 'Mas Andi', h: 'Hadir', u: 'Lancar sampai hari H!' }];
+    var draw = function () { var el = $('wishes'); if (el) el.innerHTML = wishes.map(function (w) { return '<div class="wish"><b>' + UK.esc(w.n) + ' <em>· ' + UK.esc(w.h) + '</em></b>' + UK.esc(w.u) + '</div>'; }).join(''); };
     draw();
+    if (api) {
+      fetch(api + '?a=ucapan&slug=' + encodeURIComponent(slug))
+        .then(function (r) { return r.json(); })
+        .then(function (d) { if (d.ok) { wishes = wishes.filter(function (w) { return w.mine; }).concat(d.wishes); draw(); } })
+        .catch(function () {});
+    }
     $('rsvp').addEventListener('submit', function (ev) {
       ev.preventDefault();
-      var n = $('rn').value.trim();
+      var form = this, n = $('rn').value.trim(), h = $('rh').value, u = $('ru').value.trim(), ok = $('rsvp-ok'), btn = form.querySelector('button[type=submit]');
       $('rn-err').hidden = !!n; $('rn').setAttribute('aria-invalid', n ? 'false' : 'true');
       if (!n) { $('rn').focus(); return; }
-      wishes.unshift({ n: n, h: $('rh').value, u: $('ru').value.trim() || '—' });
-      draw(); this.reset(); $('rsvp-ok').hidden = false;
-      setTimeout(function () { var ok = $('rsvp-ok'); if (ok) ok.hidden = true; }, 4000);
+      var thanks = function (msg) { ok.textContent = msg; ok.hidden = false; setTimeout(function () { var o = $('rsvp-ok'); if (o) o.hidden = true; }, 5000); };
+      if (!api) {
+        wishes.unshift({ n: n, h: h, u: u || '—' }); draw(); form.reset();
+        return thanks('Terima kasih, ucapanmu sudah tampil di bawah.');
+      }
+      btn.disabled = true;
+      fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: 'ucapan', slug: slug, n: n, h: h, u: u }) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d.ok) throw d;
+          if (u) { wishes.unshift({ n: n, h: h, u: u, mine: true }); draw(); }
+          form.reset();
+          thanks(u ? 'Terima kasih, ucapanmu sudah tampil di bawah.' : 'Terima kasih, konfirmasi kehadiranmu sudah kami terima.');
+        })
+        .catch(function () { thanks('Belum terkirim. Periksa koneksi internet, lalu tekan Kirim ucapan lagi.'); })
+        .then(function () { btn.disabled = false; });
     });
 
     /* tombol salin di tiap kartu rekening (kelas .copy, nomor di .rek-no pada kartu yang sama) */
