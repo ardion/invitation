@@ -52,6 +52,7 @@
 
   function render() {
     var tpl = pick(), t = UK.themes[tpl.theme];
+    if (couple) UK.couple.tint(t);
     if (t.layout && !(UK.layouts && UK.layouts[t.layout]) && !failed[t.layout]) {
       UK.loadLayout(t.layout, function (ok) { if (!ok) failed[t.layout] = true; render(); });
       return;

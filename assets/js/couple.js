@@ -152,36 +152,62 @@
     app.innerHTML = '<div style="min-height:100svh;display:flex;align-items:center;justify-content:center;padding:32px;text-align:center;background:#2b1810;color:#fff8f6;font:16px/1.6 Raleway,system-ui,sans-serif">' +
       '<div style="max-width:320px"><h1 style="font:600 26px/1.25 \'Playfair Display\',Georgia,serif;margin-bottom:12px">' + UK.esc(msg[0]) + '</h1><p style="color:#e9dcd5">' + UK.esc(msg[1]) + '</p></div></div>';
   }
-  /* Layar muat: monogram dari slug ("danu-dewi" -> D & D, Danu & Dewi), di lapisan tetap di atas #app
-     supaya bisa memudar ke sampul setelah render. Slug yang bukan dua nama: hanya garis. */
+  /* Layar muat: latar netral + garis dulu. Begitu template diketahui (tint), latar berganti ke warna
+     tema dan monogram dari slug ("danu-dewi" -> D & D, Danu & Dewi) muncul. Lapisan tetap di atas #app
+     supaya bisa memudar ke sampul. Slug yang bukan dua nama: hanya garis. */
   var veil = null, veilAt = 0;
   function loading() {
     var parts = slug().split('-'), names = parts.length === 2 && /^[a-z]{2,}$/.test(parts[0]) && /^[a-z]{2,}$/.test(parts[1]);
     var cap = function (w) { return w.charAt(0).toUpperCase() + w.slice(1); };
-    var serif = "font-family:'Cormorant Infant',Georgia,serif;color:#e7cf9f;animation:ukUp 1.2s ease-out both";
+    var serif = "font-family:'Cormorant Infant',Georgia,serif;opacity:0";
     veil = document.createElement('div');
     veil.className = 'uk-ld';
     veil.setAttribute('role', 'status');
-    veil.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#2b1810;transition:opacity .7s ease';
+    veil.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#1d1b19;color:#d8cdb8;transition:opacity .7s ease,background-color .6s ease,color .6s ease';
     veil.innerHTML = '<style>@keyframes ukLd{0%,100%{transform:scaleX(.25);opacity:.35}50%{transform:scaleX(1);opacity:1}}' +
       '@keyframes ukUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}' +
-      '@media (prefers-reduced-motion:reduce){.uk-ld *{animation:none!important}.uk-ld{transition:none!important}}</style>' +
-      (names ? '<div aria-hidden="true" style="' + serif + ';font-size:60px;line-height:1;font-style:italic">' + parts[0].charAt(0).toUpperCase() +
-        ' <span style="font-size:34px;color:#c59b5f">&amp;</span> ' + parts[1].charAt(0).toUpperCase() + '</div>' +
-        '<div aria-hidden="true" style="' + serif + ';font-size:21px;letter-spacing:.06em;animation-delay:.25s">' + cap(parts[0]) + ' &amp; ' + cap(parts[1]) + '</div>' : '') +
-      '<i style="display:block;width:56px;height:1px;background:#c59b5f;animation:ukLd 1.6s ease-in-out infinite"></i>' +
+      '.uk-ld.on .uk-mg{animation:ukUp 1.2s ease-out both}.uk-ld.on .uk-mg+.uk-mg{animation-delay:.25s}' +
+      '@media (prefers-reduced-motion:reduce){.uk-ld *{animation:none!important}.uk-ld.on .uk-mg{opacity:1!important}.uk-ld{transition:none!important}}</style>' +
+      (names ? '<div class="uk-mg" aria-hidden="true" style="' + serif + ';font-size:60px;line-height:1;font-style:italic">' + parts[0].charAt(0).toUpperCase() +
+        ' <span style="font-size:34px;opacity:.75">&amp;</span> ' + parts[1].charAt(0).toUpperCase() + '</div>' +
+        '<div class="uk-mg" aria-hidden="true" style="' + serif + ';font-size:21px;letter-spacing:.06em">' + cap(parts[0]) + ' &amp; ' + cap(parts[1]) + '</div>' : '') +
+      '<i style="display:block;width:56px;height:1px;background:currentColor;animation:ukLd 1.6s ease-in-out infinite"></i>' +
       '<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Memuat undangan</span>';
     document.body.appendChild(veil);
+    veilAt = Date.now();
+  }
+  /* Kontras WCAG dua warna #rrggbb */
+  function contrast(a, b) {
+    var L = function (h) {
+      var c = [1, 3, 5].map(function (i) { var v = parseInt(h.substr(i, 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+      return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    };
+    var x = L(a), y = L(b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  }
+  /* Warnai layar muat dengan tema: latar = bg, nama = paper, inisial dan garis = accent
+     (inisial 60px termasuk teks besar, cukup kontras 3:1; kalau kurang, ikut paper). */
+  function tint(t) {
+    if (!veil || veil.classList.contains('on')) return;
+    var hex = /^#[0-9a-f]{6}$/i;
+    if (t && hex.test(t.bg) && hex.test(t.paper)) {
+      var gold = hex.test(t.accent) && contrast(t.accent, t.bg) >= 3 ? t.accent : t.paper;
+      veil.style.backgroundColor = t.bg;
+      veil.style.color = t.paper;
+      [].forEach.call(veil.querySelectorAll('.uk-mg:first-of-type, i'), function (el) { el.style.color = gold; el.style.background = el.tagName === 'I' ? gold : ''; });
+    }
+    veil.classList.add('on');
     veilAt = Date.now();
   }
   /* Pudarkan layar muat. Tahan minimal 0,9 detik supaya monogram sempat terbaca. */
   function done() {
     var v = veil; if (!v) return; veil = null;
+    if (!v.classList.contains('on')) veilAt = 0;
     setTimeout(function () {
       v.style.opacity = '0';
       setTimeout(function () { v.remove(); }, 750);
     }, Math.max(0, 900 - (Date.now() - veilAt)));
   }
 
-  UK.couple = { slug: slug, load: load, fail: fail, loading: loading, done: done, parseCSV: parseCSV, photoUrl: photoUrl, swapPhotos: swapPhotos };
+  UK.couple = { slug: slug, load: load, fail: fail, loading: loading, tint: tint, done: done, parseCSV: parseCSV, photoUrl: photoUrl, swapPhotos: swapPhotos };
 })(window.UK);
