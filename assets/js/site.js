@@ -64,7 +64,7 @@
         '<div class="overlay"><span>' + UK.icon('eye', 18) + 'Lihat demo</span></div>' +
       '</a>' +
       '<div class="tpl-body">' +
-        '<div class="tags"><span class="tag strong">' + t.cat + '</span>' + t.events.map(function (e) { return '<span class="tag">' + e + '</span>'; }).join('') + '</div>' +
+        '<div class="tags"><span class="tag strong">' + t.cat + '</span>' + t.events.filter(function (e) { return EVENTS.indexOf(e) > -1; }).map(function (e) { return '<span class="tag">' + e + '</span>'; }).join('') + '</div>' +
         '<h3>' + UK.esc(t.name) + '</h3>' +
         '<div class="tpl-price">mulai <b>Rp' + t.price + ' rb</b></div>' +
         '<div class="tpl-actions">' +
@@ -79,11 +79,16 @@
   var heroScreen = $('#hero-screen');
   if (heroScreen) heroScreen.insertAdjacentHTML('afterbegin', UK.cover(UK.themes.wana, false));
 
+  /* Hanya template ready: 1 yang dipajang; bagian tanpa template siap tidak tampil.
+     shortcut: undangan dari sheet baru mendukung pernikahan; tambah acara lain di EVENTS setelah couple.js mendukungnya. */
+  var EVENTS = ['Pernikahan'];
+  var shown = UK.templates.filter(function (t) { return t.ready; });
+  var sections = UK.sections.filter(function (c) { return shown.some(function (t) { return t.sec === c.slug; }); });
   /* Gambar sampul tiap bagian = template pertama di bagian itu */
-  var bySec = function (slug) { return UK.templates.filter(function (t) { return t.sec === slug; }); };
+  var bySec = function (slug) { return shown.filter(function (t) { return t.sec === slug; }); };
   var catGrid = $('#cat-grid');
   if (catGrid) {
-    catGrid.innerHTML = UK.sections.map(function (c) {
+    catGrid.innerHTML = sections.map(function (c) {
       var list = bySec(c.slug);
       return '<a class="cat-card reveal" href="katalog.html#' + c.slug + '"><div class="cat-art">' + UK.cover(UK.themes[list[0].theme], false) + '</div>' +
         '<span class="count">' + list.length + ' template</span><h3>' + c.name + '</h3><p>' + c.desc + '</p></a>';
@@ -91,23 +96,23 @@
   }
 
   var featured = $('#featured-grid');
-  if (featured) featured.innerHTML = ['kayon-wana', 'senja-pantai', 'nur-hidayah', 'grand-ballroom'].map(function (id) {
+  if (featured) featured.innerHTML = ['kayon-wana', 'taman-istana', 'galeri-cermin', 'pawiwahan-prada'].map(function (id) {
     return UK.card(UK.templates.filter(function (t) { return t.id === id; })[0]);
   }).join('');
 
-  var total = $('#tpl-total'); if (total) total.textContent = UK.templates.length;
-  var secTotal = $('#sec-total'); if (secTotal) secTotal.textContent = UK.sections.length;
+  var total = $('#tpl-total'); if (total) total.textContent = shown.length;
+  var secTotal = $('#sec-total'); if (secTotal) secTotal.textContent = sections.length;
 
   /* ---------- Katalog: dikelompokkan per bagian ---------- */
   var grid = $('#catalog-grid');
   if (grid) {
     var state = { event: 'Semua', sec: 'Semua' };
-    var events = ['Pernikahan', 'Khitanan', 'Aqiqah', 'Ulang Tahun'];
+    var events = EVENTS;
     var evSlug = function (e) { return e.toLowerCase().replace(/\s+/g, '-'); };
 
     var fromHash = function () {
       var h = decodeURIComponent(location.hash.slice(1));
-      var c = UK.sections.filter(function (x) { return x.slug === h; })[0];
+      var c = sections.filter(function (x) { return x.slug === h; })[0];
       if (c) state.sec = c.slug;
       var e = events.filter(function (x) { return evSlug(x) === h; })[0];
       if (e) state.event = e;
@@ -123,10 +128,11 @@
     };
 
     var render = function (fromUser) {
+      $('#f-event').parentNode.style.display = events.length < 2 ? 'none' : '';   /* satu jenis acara: filter acara tidak perlu */
       chipGroup($('#f-event'), events.map(function (e) { return { v: e, l: e }; }), 'event');
-      chipGroup($('#f-cat'), UK.sections.map(function (c) { return { v: c.slug, l: c.name }; }), 'sec');
+      chipGroup($('#f-cat'), sections.map(function (c) { return { v: c.slug, l: c.name }; }), 'sec');
       var match = function (t) { return state.event === 'Semua' || t.events.indexOf(state.event) > -1; };
-      var secs = UK.sections.filter(function (c) { return state.sec === 'Semua' || c.slug === state.sec; });
+      var secs = sections.filter(function (c) { return state.sec === 'Semua' || c.slug === state.sec; });
       var n = 0;
       var html = secs.map(function (c) {
         var list = bySec(c.slug).filter(match);

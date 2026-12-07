@@ -3,7 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Demo Undangan · Undangan Kita</title>
+<title>Undangan Pernikahan</title>
+<!-- Pratinjau saat link dikirim lewat WhatsApp: netral, tanpa nama pasangan (judul halaman diganti JS setelah dimuat).
+     Ganti alamat og:image bila pindah domain. -->
+<meta name="description" content="Dengan penuh sukacita, kami mengundang Anda. Ketuk untuk membuka undangan.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Undangan Pernikahan">
+<meta property="og:description" content="Dengan penuh sukacita, kami mengundang Anda. Ketuk untuk membuka undangan.">
+<meta property="og:image" content="https://invitation-tawny-beta.vercel.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <!-- Link pelanggan (/<slug>): latar gelap sejak awal, supaya tidak ada layar putih sebelum layar muat -->
 <style>html.uk-wait, html.uk-wait body { background: #1d1b19; }</style>
@@ -11,15 +21,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/invitation.css?v=126">
-<link rel="stylesheet" href="assets/css/signature.css?v=126">
+<link rel="stylesheet" href="assets/css/invitation.css?v=127">
+<link rel="stylesheet" href="assets/css/signature.css?v=127">
 </head>
 <body class="locked">
 <div class="backdrop" aria-hidden="true"></div>
 <div id="app"></div>
 
-<script src="assets/js/data.js?v=126"></script>
-<script src="assets/js/couple.js?v=126"></script>
+<script src="assets/js/data.js?v=127"></script>
+<script src="assets/js/couple.js?v=127"></script>
 <script>if (UK.couple.slug()) UK.couple.loading();</script>
 
 <!-- GSAP (semua plugin gratis, termasuk SplitText & DrawSVG) untuk template signature -->
@@ -27,8 +37,8 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
-<script src="assets/js/ornaments.js?v=126"></script>
-<script src="assets/js/signature.js?v=126"></script>
-<script src="assets/js/invitation.js?v=126"></script>
+<script src="assets/js/ornaments.js?v=127"></script>
+<script src="assets/js/signature.js?v=127"></script>
+<script src="assets/js/invitation.js?v=127"></script>
 </body>
 </html>

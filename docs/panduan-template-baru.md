@@ -31,7 +31,8 @@ Bila ragu, buka salah satu file itu dan tiru polanya, bukan gambarnya.
    - Tema di `UK.themes`: `layout`, `thumb`, warna `bg`, `paper`, `ink`, `accent`, `deep`, `sky`, lalu `greet: SALAM`.
      Warna `bg`, `paper`, dan `accent` juga dipakai layar muat, jadi pilih yang benar-benar mewakili template.
    - Template di `UK.templates`: `id` (dipakai di kolom `template` di sheet), `name`, `sec`, `cat`, `events`, `price`,
-     `theme`, `quote`, dan `badge: 'Baru'` bila perlu.
+     `theme`, `quote`, dan `badge: 'Baru'` bila perlu. Tambahkan `ready: 1` setelah pengguna menyetujui hasilnya;
+     tanpa itu template tidak tampil di katalog dan beranda, tapi tetap bisa dibuka lewat `demo.html#<id>`.
 6. **Uji mode demo** di `demo.html#<id>` pada ukuran 375x812, dari sampul sampai penutup.
 7. **Uji mode pasangan** lewat `/<slug>` dengan baris sheet yang `template`-nya diisi id baru. Daftar periksanya ada di bawah.
 8. **Buat sampul katalog.**
@@ -182,5 +183,6 @@ Teknis:
   - [ ] Kolom `musik` berputar saat undangan dibuka.
 - [ ] Aset tercatat di `CREDITS.md`. Ukuran total di bawah sekitar 3 MB.
 - [ ] Sampul katalog di `assets/img/sampul/<id>.jpg` dengan `shot: 1`.
+- [ ] `ready: 1` di entri template, setelah disetujui pengguna.
 - [ ] `UK.version` dan `?v=` sudah dinaikkan.
 - [ ] Tidak ada file template lain yang berubah (`git status`).

@@ -119,3 +119,7 @@ Ukiran diwarnai ulang menjadi tinta emas di atas gading; huruf penanda panel ("A
 | kupu-putih.png | Hewitson, *Illustrations of new species of exotic butterflies*, *Morpho sulkowskyi*. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Illustrations_of_new_species_of_exotic_butterflies_-_Morpho_sulkowskyi_(page_22).jpg). Latar & nomor dihapus. | Domain publik |
 | kupu-emas.png | Hewitson, *Morpho cypris*, betina. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Illustrations_of_new_species_of_exotic_butterflies_-_Morpho_cypris,_Female_(page_22).jpg). Latar & nomor dihapus. | Domain publik |
 | kupu-morpho.png | Seitz, *Macrolepidoptera* V, *Fauna Americana* pl. 66, *Morpho aega*. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Seitz5FaunaAmericanaPlate066_-_Morpho_I.jpg). Dipotong satu kupu-kupu, tanpa nama spesies. | Domain publik |
+
+## og.jpg (gambar pratinjau link di WhatsApp)
+
+Potongan 1200x630 dari `galeri/dinding.jpg` (lihat bagian galeri/ di atas untuk sumber dan lisensinya). Dipakai di `og:image` demo.html.
