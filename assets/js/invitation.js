@@ -8,7 +8,7 @@
   var app = document.getElementById('app');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var params = (function () { try { return new URLSearchParams(location.search); } catch (e) { return { get: function () { return null; } }; } })();
-  var cdTimer = null, audio = null, io = null, layout = null;
+  var cdTimer = null, audio = null, song = null, io = null, layout = null;
   var couple = null;   /* {tpl, e} bila dibuka lewat /<slug>, selain itu mode demo */
 
   function pick() {
@@ -52,6 +52,7 @@
 
   function render() {
     var tpl = pick(), t = UK.themes[tpl.theme];
+    if (couple && couple.e.salam) t = Object.assign({}, t, { greet: UK.esc(couple.e.salam) });
     if (couple) UK.couple.tint(t);
     if (t.layout && !(UK.layouts && UK.layouts[t.layout]) && !failed[t.layout]) {
       UK.loadLayout(t.layout, function (ok) { if (!ok) failed[t.layout] = true; render(); });
@@ -123,6 +124,7 @@
     if (layout) {
       app.innerHTML = bar + layout.html({ tpl: tpl, t: t, e: e, q: q, guest: UK.esc(guest()), mapUrl: mapUrl, parts: parts }) + musicBtn;
       if (couple && e.photos) UK.couple.swapPhotos(app, e.photos);
+      if (couple) trim(e);
       if (couple) UK.couple.done();
       bind(tpl, e);
       window.scrollTo(0, 0);
@@ -188,7 +190,7 @@
         '<footer class="thanks"><h2 class="rv">Terima kasih</h2><p class="rv">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p><small>Dibuat dengan ' + UK.config.brand + '</small></footer>' +
       '</main>' + musicBtn;
 
-    if (couple) UK.couple.done();
+    if (couple) { trim(e); UK.couple.done(); }
     bind(tpl, e);
     window.scrollTo(0, 0);
   }
@@ -256,6 +258,14 @@
     $('music').addEventListener('click', function () { audio ? stopMusic() : startMusic(); });
   }
 
+  /* Bagian tanda kasih dibuang bila klien menyembunyikannya atau belum mengisi rekening */
+  function trim(e) {
+    if (!e.noGift) return;
+    Array.prototype.forEach.call(app.querySelectorAll('.rek-no'), function (n) {
+      var s = n.closest('section'); if (s && s.parentNode) s.parentNode.removeChild(s);
+    });
+  }
+
   function openInvitation(e) {
     var cover = document.getElementById('cover'), inv = document.getElementById('inv');
     if (cover.classList.contains('opening')) return;
@@ -294,8 +304,20 @@
 
   /* Musik contoh: denting pentatonik lembut via WebAudio (bukan lagu berhak cipta).
      Di produksi, ganti dengan <audio> berisi musik berlisensi. */
+  function musicOn(btn) {
+    if (btn) { btn.classList.add('on'); btn.setAttribute('aria-pressed', 'true'); btn.setAttribute('aria-label', 'Matikan musik'); btn.innerHTML = UK.icon('music', 20); }
+  }
   function startMusic() {
-    var btn = document.getElementById('music');
+    var btn = document.getElementById('music'), src = couple && couple.e.musik;
+    if (src) {
+      /* lagu klien dari kolom musik; elemen disimpan supaya lanjut dari posisi terakhir */
+      stopMusic();
+      if (!song) { song = new Audio(src); song.loop = true; song.preload = 'none'; }
+      audio = { el: song };
+      var pl = song.play(); if (pl && pl.catch) pl.catch(function () { stopMusic(); });
+      musicOn(btn);
+      return;
+    }
     try {
       stopMusic();
       var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
@@ -310,10 +332,11 @@
         o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 1.9);
       };
       ping(); audio = { ctx: ctx, timer: setInterval(ping, 700) };
-      if (btn) { btn.classList.add('on'); btn.setAttribute('aria-pressed', 'true'); btn.setAttribute('aria-label', 'Matikan musik'); btn.innerHTML = UK.icon('music', 20); }
+      musicOn(btn);
     } catch (er) { audio = null; }
   }
   function stopMusic() {
+    if (audio && audio.el) { audio.el.pause(); audio = null; }
     if (audio) { clearInterval(audio.timer); try { audio.ctx.close(); } catch (e) {} audio = null; }
     var btn = document.getElementById('music');
     if (btn) { btn.classList.remove('on'); btn.setAttribute('aria-pressed', 'false'); btn.setAttribute('aria-label', 'Nyalakan musik'); btn.innerHTML = UK.icon('musicOff', 20); }

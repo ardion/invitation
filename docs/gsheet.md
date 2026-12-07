@@ -38,6 +38,9 @@ Baris pertama adalah nama kolom (persis seperti di bawah). Contoh lengkap: `docs
 | `foto_berdua`, `foto_berdua2` | Foto berdua (sampul dan bagian tengah) | link Google Drive |
 | `foto_kisah1` … `foto_kisah3` | Foto tiap babak Kisah Kami | link Google Drive |
 | `foto_momen1` … `foto_momen6` | Foto galeri Momen Kami | link Google Drive |
+| `sembunyikan` | Bagian yang tidak mau ditampilkan, pisah koma: `kisah`, `amplop`. Kosong = semua tampil. | `kisah, amplop` |
+| `salam` | Ganti salam pembuka bawaan template. Galeri Cermin tidak memakai salam. | `Om Swastyastu` |
+| `musik` | Lagu latar. Link berbagi Google Drive file MP3, atau URL `https://` ke file audio. Kosong = denting bawaan. | link Google Drive |
 
 **Foto.** Isi dengan link berbagi Google Drive (`https://drive.google.com/file/d/.../view?usp=sharing`) atau URL
 `https://` langsung ke gambar. File di Drive harus dibagikan **Siapa saja yang memiliki link: Pelihat**.
@@ -47,6 +50,29 @@ Foto pelanggan baru dipakai di template yang sudah memakai foto: Pawiwahan Prada
 Galeri Cermin. Template lain masih berupa bingkai foto kosong.
 
 Kode logo bank (`rek1_logo`): `bca`, `mandiri`, `bni`, `bri`. Kosong = nama bank ditulis sebagai teks.
+
+**Kolom pilihan (`sembunyikan`, `salam`, `musik`).** Semuanya boleh kosong. Isi hanya bila pelanggan meminta.
+
+- `sembunyikan`: pilih dari dropdown di sel (boleh lebih dari satu). Bila diketik manual, pisahkan dengan koma.
+  - `kisah`: bagian Kisah Kami tidak tampil.
+  - `amplop`: bagian Tanda kasih (nomor rekening) tidak tampil.
+  - Contoh: `kisah, amplop`. Kata lain diabaikan.
+  - Bila nanti ada pilihan baru, tambahkan juga di Data > Validasi data untuk kolom AQ.
+  - Tanda kasih juga otomatis tidak tampil bila semua kolom rekening kosong.
+- `salam`: kalimat pembuka bebas, ditulis persis seperti yang mau tampil. Kosong berarti salam bawaan template
+  (`Assalamualaikum Warahmatullahi Wabarakatuh`). Contoh sesuai agama atau adat:
+  - Islam: `Assalamualaikum Warahmatullahi Wabarakatuh` atau `Bismillahirrahmanirrahim`
+  - Kristen dan Katolik: `Salam sejahtera dalam kasih Tuhan` atau `Shalom`
+  - Hindu: `Om Swastyastu`
+  - Buddha: `Namo Buddhaya`
+  - Konghucu: `Wei De Dong Tian`
+  - Umum: `Salam bahagia`
+  - Galeri Cermin tidak menampilkan salam, jadi kolom ini tidak berpengaruh di template itu.
+- `musik`: link lagu. Pakai file **MP3** (berkas lain belum tentu bisa diputar di iPhone).
+  - Google Drive: unggah MP3, Bagikan > "Siapa saja yang memiliki link", salin linknya.
+  - Atau URL `https://` langsung ke file MP3.
+  - Kosong berarti denting bawaan. Ukuran ideal 3–6 MB.
+  - Contoh di sheet (baris diky-yuni): Chopin, Nocturne Op. 9 No. 2, domain publik dari Wikimedia Commons.
 
 **Tips:**
 - Beri kolom `tanggal` format **Teks biasa** (Format > Angka > Teks biasa), kalau tidak Sheets mengubahnya menjadi tanggal lokal.
@@ -111,5 +137,4 @@ itu bisa menyusul tanpa mengubah isi sheet.
 
 - **Foto di template lain.** Selain Pawiwahan Prada, Lukis Delima, Taman Istana, dan Galeri Cermin, template masih berupa bingkai foto kosong.
 - **Template selain Pawiwahan Prada.** Kolom `template` sudah dibaca, tapi belum diuji di template lain.
-  Template lain yang belum menangani daftar rekening kosong akan menampilkan judul Tanda kasih tanpa isi.
 - **Jenis acara.** Baru pernikahan (dua mempelai). Khitanan dan aqiqah menyusul.

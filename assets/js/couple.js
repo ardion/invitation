@@ -79,6 +79,10 @@
       if (c('kisah' + k + '_judul') || c('kisah' + k + '_isi')) story.push({ y: c('kisah' + k + '_tahun'), t: c('kisah' + k + '_judul'), d: c('kisah' + k + '_isi') });
     }
 
+    /* sembunyikan: "kisah, amplop" (pisah koma) untuk klien yang tidak mau bagian itu tampil */
+    var hide = c('sembunyikan').toLowerCase().split(/[,;]/).map(function (x) { return x.trim(); });
+    if (hide.indexOf('kisah') > -1) story = [];
+
     var e = {
       real: true,
       pre: 'The Wedding of', names: [pp, pw], hash: '#' + pp + pw,
@@ -87,7 +91,9 @@
       target: d.y + '-' + two(d.mo) + '-' + two(d.d) + 'T' + firstTime(c('akad') || c('resepsi')) + ':00+07:00',
       intro: 'untuk menghadiri acara pernikahan putra-putri kami:',
       people: [{ n: c('pria'), d: c('ortu_pria') }, { n: c('wanita'), d: c('ortu_wanita') }],
-      events: events, place: c('tempat'), banks: banks, bank: banks[0] || null, story: story.length ? story : undefined
+      events: events, place: c('tempat'), banks: banks, bank: banks[0] || null, story: story.length ? story : undefined,
+      noGift: hide.indexOf('amplop') > -1 || !banks.length,
+      salam: c('salam'), musik: audioUrl(c('musik'))
     };
     e.photos = photos(c);
     return { tpl: tpl, e: e };
@@ -103,6 +109,12 @@
     if (m) return 'https://lh3.googleusercontent.com/d/' + m[1] + '=w1600';
     /* masuk ke url(...) tanpa kutip, jadi tolak spasi, kutip, kurung, dan garis miring terbalik */
     return /^https:\/\/[^\s'"”()<>\\]+$/.test(v) ? v : '';
+  }
+  /* Lagu latar: link berbagi Google Drive (siapa saja yang punya link boleh melihat) atau URL https file audio */
+  function audioUrl(v) {
+    var m = /drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/.exec(v);
+    if (m) return 'https://drive.google.com/uc?export=download&id=' + m[1];
+    return /^https:\/\/\S+$/.test(v) ? v : '';
   }
   function photos(c) {
     var got = {}, list = [];

@@ -29,6 +29,7 @@ Berlaku untuk setiap template baru dan setiap perombakan template lama.
 
 ## Cara kerja
 
+- Urutan kerja, kerangka kode, dan daftar periksa template baru ada di `docs/panduan-template-baru.md`. Ikuti itu.
 - Kerjakan 1–2 template sekaligus, lalu minta review pengguna sebelum lanjut ke template berikutnya.
 - Sebelum mengunduh aset, minta izin dengan menyebut nama berkas, sumber, dan perkiraan ukuran.
 - Bila memakai skill desain (misalnya ui-ux-pro-max), saringlah hasilnya. Saran warna atau huruf yang generik tidak dipakai bila bertentangan dengan aturan di atas.

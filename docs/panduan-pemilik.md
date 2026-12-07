@@ -66,8 +66,34 @@ Tambahkan baris baru di bawah baris terakhir. Kolom wajib: `slug`, `pria`, `wani
 | `foto_berdua`, `foto_berdua2` | Foto berdua (sampul dan bagian tengah) | link Drive |
 | `foto_kisah1` … `foto_kisah3` | Foto tiap babak kisah | link Drive |
 | `foto_momen1` … `foto_momen6` | Galeri Momen Kami | link Drive |
+| `sembunyikan` | Bagian yang tidak mau tampil, pisah koma: `kisah`, `amplop`. Kosong berarti semua tampil. | `amplop` |
+| `salam` | Salam pembuka sesuai agama atau adat. Kosong berarti salam bawaan template. | `Om Swastyastu` |
+| `musik` | Lagu latar: link Drive file MP3 (dibagikan "Siapa saja yang memiliki link"). Kosong berarti denting bawaan. | link Drive |
 
 Kode logo bank (`rek1_logo`): `bca`, `mandiri`, `bni`, `bri`. Kosong berarti nama bank ditulis sebagai teks.
+
+**Kolom pilihan (`sembunyikan`, `salam`, `musik`).** Semuanya boleh kosong. Isi hanya bila pelanggan meminta.
+
+- `sembunyikan`: pilih dari dropdown di sel (boleh lebih dari satu). Bila diketik manual, pisahkan dengan koma.
+  - `kisah`: bagian Kisah Kami tidak tampil.
+  - `amplop`: bagian Tanda kasih (nomor rekening) tidak tampil.
+  - Contoh: `kisah, amplop`. Kata lain diabaikan.
+  - Bila nanti ada pilihan baru, tambahkan juga di Data > Validasi data untuk kolom AQ.
+  - Tanda kasih juga otomatis tidak tampil bila semua kolom rekening kosong.
+- `salam`: kalimat pembuka bebas, ditulis persis seperti yang mau tampil. Kosong berarti salam bawaan template
+  (`Assalamualaikum Warahmatullahi Wabarakatuh`). Contoh sesuai agama atau adat:
+  - Islam: `Assalamualaikum Warahmatullahi Wabarakatuh` atau `Bismillahirrahmanirrahim`
+  - Kristen dan Katolik: `Salam sejahtera dalam kasih Tuhan` atau `Shalom`
+  - Hindu: `Om Swastyastu`
+  - Buddha: `Namo Buddhaya`
+  - Konghucu: `Wei De Dong Tian`
+  - Umum: `Salam bahagia`
+  - Galeri Cermin tidak menampilkan salam, jadi kolom ini tidak berpengaruh di template itu.
+- `musik`: link lagu. Pakai file **MP3** (berkas lain belum tentu bisa diputar di iPhone).
+  - Google Drive: unggah MP3, Bagikan > "Siapa saja yang memiliki link", salin linknya.
+  - Atau URL `https://` langsung ke file MP3.
+  - Kosong berarti denting bawaan. Ukuran ideal 3–6 MB.
+  - Contoh di sheet (baris diky-yuni): Chopin, Nocturne Op. 9 No. 2, domain publik dari Wikimedia Commons.
 
 Kolom foto yang kosong diisi bergiliran dari foto lain yang ada. Kalau semua kolom foto kosong, undangan
 menampilkan foto contoh, jadi pastikan minimal satu terisi.
@@ -161,6 +187,10 @@ Setiap kali tamu menekan **Kirim ucapan** di undangan, satu baris masuk ke tab *
   hanya tab Pasangan.
 
 ## Pertanyaan yang sering muncul
+
+**Pelanggan minta bagian dihapus, salam diganti, atau lagu sendiri.** Isi kolom `sembunyikan`, `salam`, atau
+`musik` di baris mereka. Klien lain yang memakai template yang sama tidak ikut berubah. Pastikan lagu yang
+dipakai milik pelanggan atau berlisensi. Kecilkan file lagu (sekitar 3–5 MB) supaya cepat diputar.
 
 **Undangan masih menampilkan data lama.** Tunggu 5 menit setelah mengubah sheet, lalu muat ulang.
 
