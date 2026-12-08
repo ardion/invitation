@@ -40,6 +40,8 @@ Bila ragu, buka salah satu file itu dan tiru polanya, bukan gambarnya.
    - Ambil tangkapan layar sampul di ukuran 375x812.
    - Simpan sebagai JPG di `assets/img/sampul/<id>.jpg`.
    - Beri `shot: 1` pada entri template.
+   - Buat gambar pratinjau link `assets/img/og/<id>.jpg` (1200x630, dari ilustrasi tema, tanpa teks atau nama),
+     lalu tambahkan id-nya ke daftar `OG` di `middleware.js`. Tanpa itu link WhatsApp memakai `assets/img/og.jpg`.
 9. **Naikkan versi:** `UK.version` di `data.js`, dan `?v=` di `demo.html`, `index.html`, `katalog.html`,
    `buat-link-tamu.html`.
 10. **Minta review pengguna** sebelum lanjut ke template berikutnya.
@@ -184,6 +186,7 @@ Teknis:
   - [ ] Kolom `musik` berputar saat undangan dibuka.
 - [ ] Aset tercatat di `CREDITS.md`. Ukuran total di bawah sekitar 3 MB.
 - [ ] Sampul katalog di `assets/img/sampul/<id>.jpg` dengan `shot: 1`.
+- [ ] Pratinjau link di `assets/img/og/<id>.jpg` dan id masuk daftar `OG` di `middleware.js`.
 - [ ] `ready: 1` di entri template, setelah disetujui pengguna.
 - [ ] `UK.version` dan `?v=` sudah dinaikkan.
 - [ ] Tidak ada file template lain yang berubah (`git status`).
