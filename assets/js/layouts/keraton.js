@@ -265,38 +265,65 @@
     });
   }
 
-  /* urutan panggung: kamera mundur dari pendopo, janur, bunga, wayang, gunungan, lalu nama */
+  /* Kamera mundur sungguhan: tiap lapisan punya jarak z dari kamera akhir (pendopo z = 1).
+     Kamera berada di jarak c di depan posisi akhirnya; skala lapisan = z / (z - c), berpusat di pintu pendopo (60% tinggi panggung).
+     Lapisan yang lebih dekat (z kecil) mula-mula ada di belakang kamera, lalu "terlewati": masuk sangat besar dari tepi
+     dan mengecil ke tempatnya. Satu nilai c menggerakkan semuanya, jadi tidak ada dua tween pada elemen yang sama. */
+  var C0 = 1 - 1 / 3, cam = { p: 0, s: 0 }, layers = [], world = null;
+  var DEPTH = [['.kr-cam', 1], ['.janur .kr-m', 0.78], ['.an .kr-m', 0.62], ['.gun .kr-m', 0.5], ['.sb .kr-m', 0.46], ['.fcn .kr-m', 0.4]];
+  function measure() {
+    world = document.querySelector('#kr-stage .kr-world');
+    if (!world) return;
+    var fx = world.offsetWidth * 0.5, fy = world.offsetHeight * 0.6;
+    layers = [];
+    DEPTH.forEach(function (d) {
+      gsap.utils.toArray('#kr-stage ' + d[0]).forEach(function (el) {
+        var x = 0, y = 0, n = el;
+        while (n && n !== world) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+        layers.push({ el: el, z: d[1], o: (fx - x) + 'px ' + (fy - y) + 'px' });
+      });
+    });
+  }
+  function shoot() {
+    var c = C0 * (1 - cam.p) + 0.3 * cam.s;
+    layers.forEach(function (l) {
+      var k = l.z - c, sc = k > 0 ? l.z / k : 99;
+      /* masih di belakang kamera atau terlalu dekat: belum tampak, lalu muncul pelan saat skala turun dari 5 ke 2.5 */
+      var a = l.z === 1 ? 1 : gsap.utils.clamp(0, 1, (5 - sc) / 2.5);
+      gsap.set(l.el, { scale: Math.min(sc, 8), autoAlpha: a, transformOrigin: l.o, force3D: true });
+    });
+  }
   function stageTl() {
     var st = '#kr-stage ';
     return gsap.timeline({ defaults: { ease: 'power2.out' } })
-      .fromTo(st + '.kr-cam', { scale: 2.6, yPercent: -10 }, { scale: 1, yPercent: 0, duration: 5.2, ease: 'power2.inOut' }, 0)
-      .fromTo(st + '.janur .kr-m', { scale: 2.6, yPercent: -10, autoAlpha: 0 }, { scale: 1, yPercent: 0, autoAlpha: 1, duration: 3.4, ease: 'power2.inOut' }, 1.6)
-      .fromTo(st + '.an.l .kr-m, ' + st + '.fcn.l .kr-m, ' + st + '.sb.l .kr-m', { xPercent: -38, yPercent: 28, scale: 2.2, autoAlpha: 0 }, { xPercent: 0, yPercent: 0, scale: 1, autoAlpha: 1, duration: 2.6, stagger: 0.15 }, 2.4)
-      .fromTo(st + '.an.r .kr-m, ' + st + '.fcn.r .kr-m, ' + st + '.sb.r .kr-m', { xPercent: 38, yPercent: 28, scale: 2.2, autoAlpha: 0 }, { xPercent: 0, yPercent: 0, scale: 1, autoAlpha: 1, duration: 2.6, stagger: 0.15 }, 2.55)
-      .fromTo(st + '.wy.l .kr-m', { xPercent: -115, rotation: -6, autoAlpha: 0 }, { xPercent: 0, rotation: 0, autoAlpha: 1, duration: 2.2 }, 3.2)
-      .fromTo(st + '.wy.r .kr-m', { xPercent: 115, rotation: 6, autoAlpha: 0 }, { xPercent: 0, rotation: 0, autoAlpha: 1, duration: 2.2 }, 3.45)
-      .fromTo(st + '.gun .kr-m', { y: 90, scale: 2, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 2.2 }, 3.9)
-      .fromTo(st + '.kr-title > *', { y: 18, scale: 0.96, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 1.1, stagger: 0.15, ease: 'power3.out' }, 4.9)
-      .fromTo(st + '.kr-veil', { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.2 }, 4.4)
+      .fromTo(cam, { p: 0 }, { p: 1, duration: 5.4, ease: 'power2.inOut', onUpdate: shoot }, 0)
+      /* wayang tidak ikut kamera: masuk dari kiri dan kanan seperti dalang memasukkan wayang ke kelir */
+      .fromTo(st + '.kr-d.wy.l', { xPercent: -120, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, duration: 1.8, ease: 'power3.out' }, 3.3)
+      .fromTo(st + '.kr-d.wy.r', { xPercent: 120, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, duration: 1.8, ease: 'power3.out' }, 3.5)
+      .fromTo(st + '.kr-veil', { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.2 }, 4.3)
+      .fromTo(st + '.kr-title > *', { y: 18, scale: 0.96, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 1.1, stagger: 0.15, ease: 'power3.out' }, 4.8)
       .fromTo(st + '.kr-chev', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8 }, 5.6);
   }
   var heroDone = false, heroTl = null;
   function heroIn() {
     if (heroDone) return;
     heroDone = true;
+    measure(); shoot();
+    window.addEventListener('resize', function () { measure(); shoot(); });
     heroTl = stageTl();
-    /* hidup terus setelah masuk: tiap goyang di elemen .kr-sw sendiri, tidak bentrok dengan gerak masuk */
+    /* hidup terus setelah masuk: tiap goyang di elemen .kr-sw sendiri, tidak bentrok dengan kamera di .kr-m */
     sway('#kr-stage .janur .kr-sw', 1.6, 4.4);
     sway('#kr-stage .an .kr-sw, #kr-stage .sb .kr-sw, #kr-stage .fcn .kr-sw', 3, 3.4);
     sway('#kr-stage .wy .kr-sw', 1.4, 3.8);
     twirl('#kr-stage .gun .kr-sw');
     gsap.to('#kr-stage .kr-chev svg', { y: 6, duration: 1, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-    /* paralaks saat digulir keluar panggung (di pembungkus .kr-d, tidak bentrok dengan gerak lain) */
-    var sc = { trigger: '#kr-stage', start: 'top top', end: 'bottom top', scrub: true };
-    gsap.to('#kr-stage .kr-pendopo', { y: 90, ease: 'none', scrollTrigger: sc });
-    gsap.to('#kr-stage .kr-d.gun', { y: -50, ease: 'none', scrollTrigger: sc });
-    gsap.to('#kr-stage .kr-d.wy.l', { x: -40, ease: 'none', scrollTrigger: sc });
-    gsap.to('#kr-stage .kr-d.wy.r', { x: 40, ease: 'none', scrollTrigger: sc });
+    /* digulir keluar panggung: kamera maju lagi ke arah pendopo, hiasan terdekat melintas keluar layar */
+    ScrollTrigger.create({ trigger: '#kr-stage', start: 'top top', end: 'bottom top', scrub: 0.6,
+      onUpdate: function (self) { cam.s = self.progress; shoot(); } });
+    /* digulir: wayang bergeser keluar ke samping (di .kr-m, terpisah dari gerak masuk di .kr-d) */
+    var sc = { trigger: '#kr-stage', start: 'top top', end: 'bottom top', scrub: 0.6 };
+    gsap.to('#kr-stage .wy.l .kr-m', { xPercent: -60, ease: 'none', scrollTrigger: sc });
+    gsap.to('#kr-stage .wy.r .kr-m', { xPercent: 60, ease: 'none', scrollTrigger: sc });
   }
 
   L.intro = function () {
