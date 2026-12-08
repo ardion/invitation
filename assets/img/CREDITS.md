@@ -123,3 +123,18 @@ Ukiran diwarnai ulang menjadi tinta emas di atas gading; huruf penanda panel ("A
 ## og.jpg (gambar pratinjau link di WhatsApp)
 
 Potongan 1200x630 dari `galeri/dinding.jpg` (lihat bagian galeri/ di atas untuk sumber dan lisensinya). Dipakai di `og:image` demo.html.
+
+## keraton/ (template Tirai Keraton)
+
+Ilustrasi buatan pengguna sendiri lewat proyek Google Stitch "Hero Section Animation", layar "Royal Java Vintage — Animasi Pembuka" (milik pengguna, diambil 8 Desember 2026). Gambar diambil dalam ukuran yang diberikan Stitch (sisi terpanjang 512 px). Tepi bawah potongan transparan dipudarkan, lalu disimpan sebagai PNG palet 256 warna. Potret mempelai dari desain itu tidak dipakai karena tampak seperti foto asli; posisinya diisi foto pelanggan.
+
+| Berkas | Isi | Lisensi |
+|---|---|---|
+| pendopo.jpg | Lukisan pendopo keraton dan kanopi bunga | Milik pengguna (Stitch), diperbesar 4× dengan Real-ESRGAN (realesr-animevideov3) |
+| tirai.jpg | Tirai beludru marun berbordir emas, pinggir bawah yang putih dipotong | Milik pengguna (Stitch), diperbesar 4× dengan Real-ESRGAN (realesr-animevideov3) |
+| janur.png | Sepasang janur kuning | Milik pengguna (Stitch) |
+| arjuna.png, srikandi.png | Wayang kulit Arjuna dan Srikandi | Milik pengguna (Stitch) |
+| anthurium.png | Anthurium marun, melati, dan dedaunan | Milik pengguna (Stitch) |
+| sirih.png | Daun sirih dan bunga marigold | Milik pengguna (Stitch) |
+| bunga.png | Rangkaian bunga sudut (tertanam di kode Stitch) | Milik pengguna (Stitch) |
+| gunungan.png | Gunungan emas (tertanam di kode Stitch) | Milik pengguna (Stitch) |
