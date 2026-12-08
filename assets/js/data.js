@@ -5,7 +5,7 @@ window.UK = window.UK || {};
 
 /* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
    Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
-UK.version = '131';
+UK.version = '132';
 
 /* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
    Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
@@ -325,7 +325,7 @@ UK.templates = [
   { id: 'sekar-kedhaton',  name: 'Sekar Kedhaton',    sec: 'adat',     cat: 'Adat Jawa',   events: ['Pernikahan'],                price: 179, theme: 'canting',    quote: 'islam' },
   { id: 'layar-kelir', shot: 1,     name: 'Layar Kelir',       sec: 'adat',     cat: 'Adat Jawa',   events: ['Pernikahan'],                price: 189, theme: 'kelir',      quote: 'islam' },
   { id: 'pawiwahan-prada', ready: 1, shot: 1, name: 'Pawiwahan Prada',   sec: 'adat',     cat: 'Adat Jawa',   events: ['Pernikahan'],                price: 199, theme: 'prada',      quote: 'islam', badge: 'Baru' },
-  { id: 'tirai-keraton',   name: 'Tirai Keraton',     sec: 'adat',     cat: 'Adat Jawa',   events: ['Pernikahan'],                price: 199, theme: 'keraton',    quote: 'islam', badge: 'Baru' },
+  { id: 'tirai-keraton', ready: 1, shot: 1,   name: 'Tirai Keraton',     sec: 'adat',     cat: 'Adat Jawa',   events: ['Pernikahan'],                price: 199, theme: 'keraton',    quote: 'islam', badge: 'Baru' },
   { id: 'kembang-setaman', name: 'Kembang Setaman',   sec: 'adat',     cat: 'Adat Jawa',   events: ['Pernikahan', 'Khitanan'],    price: 159, theme: 'setaman',    quote: 'islam' },
   { id: 'parahyangan',     name: 'Hijau Parahyangan', sec: 'adat',     cat: 'Adat Sunda',  events: ['Pernikahan'],                price: 169, theme: 'terasering', quote: 'islam' },
   { id: 'rumah-gadang',    name: 'Rumah Gadang',      sec: 'adat',     cat: 'Adat Minang', events: ['Pernikahan'],                price: 169, theme: 'songket',    quote: 'islam' },

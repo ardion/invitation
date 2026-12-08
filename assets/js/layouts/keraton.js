@@ -230,7 +230,7 @@
         var wave = Math.sin(t * 7.2 - p * 10.5 + side * 0.5) * Math.sin(p * Math.PI) * 15 * (0.25 + 0.75 * t);
         var w = Math.max(0, W * 0.505 * (1 - ease) + wave);
         if (w <= 1) continue;
-        if (ready) g.drawImage(CURTAIN, 0, t * ih, iw, Math.max(1, ih / N + 1), 0, y, w, sh);
+        if (ready) g.drawImage(CURTAIN, 0, i / N * ih, iw, Math.max(1, Math.min(ih / N + 1, ih - i / N * ih)), 0, y, w, sh);
         else { g.fillStyle = '#4A0E17'; g.fillRect(0, y, w, sh); }
         /* bayangan lipatan di tepi dalam kain */
         var gr = g.createLinearGradient(Math.max(0, w - 22), 0, w, 0);
