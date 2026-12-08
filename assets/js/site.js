@@ -54,7 +54,7 @@
   /* Kartu template */
   UK.card = function (t) {
     var th = UK.themes[t.theme];
-    var demo = 'demo.html#' + t.id;
+    var demo = 'demo.html?t=' + t.id + '#' + t.id;
     var shot = 'assets/img/sampul/' + t.id + '.jpg?v=' + UK.version; /* tangkapan sampul asli 375x812 */
     return '<article class="tpl-card reveal">' +
       '<a class="tpl-thumb" href="' + demo + '" aria-label="Lihat demo ' + UK.esc(t.name) + '">' +

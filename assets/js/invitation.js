@@ -13,8 +13,11 @@
 
   function pick() {
     if (couple) return couple.tpl;
-    var id = decodeURIComponent(location.hash.slice(1));
-    return UK.templates.filter(function (t) { return t.id === id; })[0] || UK.templates[0];
+    var id = decodeURIComponent(location.hash.slice(1)) || params.get('t') || '';
+    var t = UK.templates.filter(function (x) { return x.id === id; })[0] || UK.templates[0];
+    /* ?t=<id> ikut di alamat supaya link demo yang disalin punya pratinjau WhatsApp sesuai template (middleware.js) */
+    try { var q = new URLSearchParams(location.search); q.set('t', t.id); history.replaceState(null, '', location.pathname + '?' + q + '#' + t.id); } catch (e) {}
+    return t;
   }
   function guest() { return (params.get('to') || '').trim() || 'Bapak/Ibu/Saudara/i'; }
 
