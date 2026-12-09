@@ -20,7 +20,8 @@ export default async function middleware(req) {
     const d = await r.json();
     tpl = (d && d.ok && d.row && String(d.row.template || '').trim().toLowerCase()) || '';
   } catch (e) { /* sheet lambat atau mati: pakai gambar umum */ }
-  const img = url.origin + (OG.includes(tpl) ? '/assets/img/og/' + tpl + '.jpg' : '/assets/img/og.jpg');
+  /* ?v= dinaikkan bila gambar og diganti, supaya WhatsApp tidak memakai gambar lama dari cache */
+  const img = url.origin + (OG.includes(tpl) ? '/assets/img/og/' + tpl + '.jpg' : '/assets/img/og.jpg') + '?v=2';
   const title = 'Undangan Pernikahan', desc = 'Dengan penuh sukacita, kami mengundang Anda. Ketuk untuk membuka undangan.';
   const html = '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>' + title + '</title>' +
     '<meta name="description" content="' + desc + '">' +
