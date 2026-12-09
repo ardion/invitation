@@ -63,7 +63,7 @@
       '<div class="tpl-body">' +
         '<div class="tags"><span class="tag strong">' + t.cat + '</span>' + t.events.filter(function (e) { return EVENTS.indexOf(e) > -1; }).map(function (e) { return '<span class="tag">' + e + '</span>'; }).join('') + '</div>' +
         '<h3>' + UK.esc(t.name) + '</h3>' +
-        '<div class="tpl-price">mulai <b>Rp' + t.price + ' rb</b></div>' +
+        '<div class="tpl-price"><b>Rp' + t.price + ' rb</b></div>' +
         '<div class="tpl-actions">' +
           '<a class="btn btn-outline btn-sm" href="' + demo + '">' + UK.icon('eye', 18) + 'Demo</a>' +
           '<a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="' + UK.wa('Halo ' + UK.config.brand + ', saya tertarik dengan template "' + t.name + '" (' + t.cat + ').') + '">' + UK.icon('whatsapp', 18) + 'Pesan</a>' +

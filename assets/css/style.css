@@ -207,7 +207,7 @@ p { text-wrap: pretty; }
 .step p { font-size: 15px; color: var(--color-muted-foreground); }
 
 /* ---------- Paket ---------- */
-.price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+.price-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; align-items: stretch; max-width: 820px; margin: 0 auto; }
 .plan { position: relative; display: flex; flex-direction: column; padding: 32px 28px; border-radius: var(--radius-lg); background: var(--color-card); border: 1px solid var(--color-border); }
 .plan.featured { background: var(--sogan-900); color: #f6efe6; border-color: var(--sogan-900); box-shadow: var(--shadow-lg); }
 .plan.featured .plan-desc, .plan.featured li { color: #d8c9b8; }
