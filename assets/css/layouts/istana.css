@@ -58,7 +58,6 @@
 /* ---------- isi ---------- */
 .ti { font-family: 'PT Sans', sans-serif; text-align: center; background: #FEF9F2; color: #1D1C18; }
 /* layar lebar: isi memenuhi layar (tanpa latar samping); teks & kartu tetap selebar kolom HP di tengah */
-.ti.sg { max-width: none; box-shadow: none; }
 .ti .form, .ti .wishes { max-width: 440px; margin-left: auto; margin-right: auto; }
 .ti .ti-sec, .ti .ti-dark { position: relative; overflow: hidden; padding: 72px 24px; }
 .ti .ti-sec { background: #FEF9F2; }
@@ -201,13 +200,5 @@
 /* HP dengan bilah navigasi menyatu: area di bawah viewport menampilkan latar halaman. Samakan dengan gading sampul supaya tidak ada pita merah */
 html, body { background: #FEF9F2; }
 
-/* laptop: Taman Istana tampil selebar layar (.ti.sg max-width none), jadi sampulnya tetap penuh
-   menutup taman di belakangnya; hanya fotonya yang dibatasi selebar HP di tengah. */
-@media (min-width: 600px) {
-  .ti-cover.sg-cover { left: 0; right: 0; box-shadow: none; }
-  /* tepi kiri-kanan foto ikut memudar, tidak terpotong lurus */
-  .ti-cover-ph { width: 520px; margin: 0 auto;
-    -webkit-mask: linear-gradient(#000 58%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
-    -webkit-mask-composite: source-in; mask: linear-gradient(#000 58%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
-    mask-composite: intersect; }
-}
+/* laptop: sisi kiri-kanan kolom memakai warna latar tema, seperti template lain */
+@media (min-width: 600px) { html, body { background: var(--bg); } }
