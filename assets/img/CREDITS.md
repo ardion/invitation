@@ -84,8 +84,11 @@ Gambar "pendopo malam" dan foto pasangan dari Stitch tidak dipakai karena tampak
 | mandiri.svg | [Bank Mandiri logo 2016.svg](https://commons.wikimedia.org/wiki/File:Bank_Mandiri_logo_2016.svg), Wikimedia Commons | Domain publik |
 | bni.svg | [Bank Negara Indonesia logo (2004) (cropped).svg](https://commons.wikimedia.org/wiki/File:Bank_Negara_Indonesia_logo_(2004)_(cropped).svg), Wikimedia Commons | Domain publik |
 | bri.svg | [Bank Rakyat Indonesia.svg](https://commons.wikimedia.org/wiki/File:Bank_Rakyat_Indonesia.svg), Wikimedia Commons | Domain publik |
+| dana.svg | [Logo dana blue.svg](https://commons.wikimedia.org/wiki/File:Logo_dana_blue.svg), Wikimedia Commons | Domain publik |
+| ovo.svg | [Logo ovo purple.svg](https://commons.wikimedia.org/wiki/File:Logo_ovo_purple.svg), Wikimedia Commons | Domain publik |
+| gopay.svg | [Logo Gopay.svg](https://commons.wikimedia.org/wiki/File:Logo_Gopay.svg), Wikimedia Commons | CC0 |
 
-Logo adalah merek dagang bank masing-masing. Dipakai hanya untuk menunjukkan bank tujuan transfer.
+Logo adalah merek dagang bank dan dompet digital masing-masing. Dipakai hanya untuk menunjukkan tujuan transfer.
 
 ## istana/ (template Taman Istana)
 

@@ -13,6 +13,7 @@
   var DAYS = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
   var MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
   var DEFAULT_TEMPLATE = 'pawiwahan-prada';
+  var BANK_LOGOS = ['bca', 'mandiri', 'bni', 'bri', 'dana', 'ovo', 'gopay']; /* = berkas di assets/img/bank/<kode>.svg */
 
   function slug() {
     var p = location.pathname.replace(/^\/+|\/+$/g, '');
@@ -67,13 +68,14 @@
     if (c('resepsi')) events.push({ n: 'Resepsi', t: c('resepsi') });
     if (!events.length) events.push({ n: 'Acara', t: '08.00 WIB' });
 
-    var banks = [];
-    for (var i = 1; i <= 4; i++) {
-      var no = c('rek' + i + '_no'), who = c('rek' + i + '_nama');
-      if (!no || !who) continue;
-      var logo = c('rek' + i + '_logo').toLowerCase();
-      banks.push({ name: c('rek' + i + '_bank') || 'Rekening', logo: /^[a-z0-9-]+$/.test(logo) ? logo : '', no: no, owner: who });
-    }
+    /* kolom rekening: "BNI | 0947 5362 3893 | Danu Pras; DANA | 0894 ... | Sri P" (pisah ; atau baris baru), jumlah bebas.
+       Logo dipilih dari nama bank bila ada di assets/img/bank/; selain itu nama bank ditulis sebagai teks. */
+    var banks = c('rekening').split(/[;\n]/).map(function (r) {
+      var f = r.split('|').map(function (x) { return x.trim(); });
+      if (f.length < 3 || !f[1] || !f[2]) return null;
+      var words = f[0].toLowerCase().split(/[^a-z0-9]+/);
+      return { name: f[0] || 'Rekening', logo: BANK_LOGOS.filter(function (k) { return words.indexOf(k) > -1; })[0] || '', no: f[1], owner: f[2] };
+    }).filter(Boolean);
     var story = [];
     for (var k = 1; k <= 5; k++) {
       if (c('kisah' + k + '_judul') || c('kisah' + k + '_isi')) story.push({ y: c('kisah' + k + '_tahun'), t: c('kisah' + k + '_judul'), d: c('kisah' + k + '_isi') });

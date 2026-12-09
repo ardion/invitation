@@ -31,7 +31,7 @@ Baris pertama adalah nama kolom (persis seperti di bawah). Contoh lengkap: `docs
 | `tanggal` | Format `2027-01-23` | `2027-01-23` |
 | `akad`, `resepsi` | Jam. Kosong = acara itu tidak tampil. | `08.00 WIB` |
 | `tempat` | Lokasi. Dipakai juga untuk tombol Google Maps. | `Gedung Kenanga, Yogyakarta` |
-| `rek1_bank`, `rek1_logo`, `rek1_no`, `rek1_nama` | Rekening 1 (sampai `rek4_`). Kosong semua = bagian Tanda kasih tidak tampil. | `BCA`, `bca`, `0000 0000 00`, `Diky Pratama` |
+| `rekening` | Semua rekening dan dompet digital dalam satu sel: `Bank \| nomor \| nama`, antar rekening dipisah `;`. Jumlah bebas. Kosong = bagian Tanda kasih tidak tampil. | `BNI \| 0947 5362 3893 \| Diky Pratama; DANA \| 0812 3456 7890 \| Diky Pratama`<br>Dompet digital: `DANA \| 0812 3456 7890 \| Diky Pratama; OVO \| 0813 2222 3333 \| Sri P; GoPay \| 0857 4444 5555 \| Sri P`. Isi nomor HP yang terdaftar. |
 | `kisah1_tahun`, `kisah1_judul`, `kisah1_isi` | Babak Kisah Kami (sampai `kisah5_`). Kosong = bagian Kisah Kami tidak tampil. | `2019`, `Pertama bertemu`, `...` |
 
 | `foto_pria`, `foto_wanita` | Foto tiap mempelai | link Google Drive |
@@ -49,7 +49,7 @@ bergiliran dari foto yang ada, jadi satu foto pun sudah cukup. Bila semua kolom 
 Foto pelanggan baru dipakai di template yang sudah memakai foto: Pawiwahan Prada, Lukis Delima, Taman Istana,
 Galeri Cermin. Template lain masih berupa bingkai foto kosong.
 
-Kode logo bank (`rek1_logo`): `bca`, `mandiri`, `bni`, `bri`. Kosong = nama bank ditulis sebagai teks.
+Logo dipilih otomatis dari nama bank: BCA, Mandiri, BNI, BRI, DANA, OVO, GoPay (misalnya `BNI` atau `Bank Mandiri`). Bank atau dompet digital lain (BSI, ShopeePay, ...) ditulis sebagai teks.
 
 **Kolom pilihan (`sembunyikan`, `salam`, `musik`).** Semuanya boleh kosong. Isi hanya bila pelanggan meminta.
 

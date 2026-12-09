@@ -60,7 +60,7 @@ Tambahkan baris baru di bawah baris terakhir. Kolom wajib: `slug`, `pria`, `wani
 | `tanggal` | Format `TTTT-BB-HH` | `2027-05-09` |
 | `akad`, `resepsi` | Jam. Kosong berarti acara itu tidak ditampilkan. | `08.00 WIB` |
 | `tempat` | Alamat. Dipakai juga untuk tombol Google Maps. | `Gedung Kenanga, Yogyakarta` |
-| `rek1_bank`, `rek1_logo`, `rek1_no`, `rek1_nama` | Rekening pertama. `rek2_...` untuk rekening kedua. Semua kosong berarti bagian amplop tidak tampil. | `BCA`, `bca`, `0000 0000 00`, `Rizki R` |
+| `rekening` | Semua rekening dan dompet digital dalam satu sel: `Bank \| nomor \| nama`, antar rekening dipisah `;`. Jumlah bebas. Kosong = bagian Tanda kasih tidak tampil. | `BNI \| 0947 5362 3893 \| Rizki R; DANA \| 0812 3456 7890 \| Rizki R`<br>Dompet digital: `DANA \| 0812 3456 7890 \| Rizki R; OVO \| 0813 2222 3333 \| Sri P; GoPay \| 0857 4444 5555 \| Sri P`. Isi nomor HP yang terdaftar. |
 | `kisah1_tahun`, `kisah1_judul`, `kisah1_isi` | Babak Kisah Kami, sampai `kisah3_`. Semua kosong berarti bagian Kisah Kami tidak tampil. | `2020`, `Pertama bertemu`, `...` |
 | `foto_pria`, `foto_wanita` | Link Drive foto tiap mempelai | `https://drive.google.com/file/d/.../view` |
 | `foto_berdua`, `foto_berdua2` | Foto berdua (sampul dan bagian tengah) | link Drive |
@@ -70,7 +70,7 @@ Tambahkan baris baru di bawah baris terakhir. Kolom wajib: `slug`, `pria`, `wani
 | `salam` | Salam pembuka sesuai agama atau adat. Kosong berarti salam bawaan template. | `Om Swastyastu` |
 | `musik` | Lagu latar: link Drive file MP3 (dibagikan "Siapa saja yang memiliki link"). Kosong berarti denting bawaan. | link Drive |
 
-Kode logo bank (`rek1_logo`): `bca`, `mandiri`, `bni`, `bri`. Kosong berarti nama bank ditulis sebagai teks.
+Logo dipilih otomatis dari nama bank: BCA, Mandiri, BNI, BRI, DANA, OVO, GoPay (misalnya `BNI` atau `Bank Mandiri`). Bank atau dompet digital lain (BSI, ShopeePay, ...) ditulis sebagai teks.
 
 **Kolom pilihan (`sembunyikan`, `salam`, `musik`).** Semuanya boleh kosong. Isi hanya bila pelanggan meminta.
 
