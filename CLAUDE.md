@@ -7,10 +7,10 @@ Berlaku untuk setiap template baru dan setiap perombakan template lama.
 1. **Tidak ada gambar terpotong kaku.** Setiap potongan aset (bunga, ornamen, hewan) harus berakhir dengan tepi yang memudar halus (mask gradasi atau alpha yang dipudarkan). Batang, sisi, atau kotak kertas yang terpotong lurus tidak boleh terlihat.
 2. **Harus ada animasi dan gerak.**
    - Satu momen pembuka yang berkesan, misalnya gerbang terbuka atau lampu menyala.
-   - Hiasan yang bergerak terus di setiap bagian, misalnya bangau, capung, kelopak jatuh, atau bunga bergoyang.
-   - Gerak harus sungguhan, bukan gambar utuh yang digeser: pecah aset per bagian (sayap dan badan, batang dan kepala bunga) lalu gerakkan dari titik sendinya.
+   - Gerak yang hidup di setiap bagian. Bentuknya boleh salah satu dari dua ini, atau gabungan keduanya:
+     - **Hiasan bergerak**, misalnya bangau, capung, kelopak jatuh, atau bunga bergoyang. Gerak harus sungguhan, bukan gambar utuh yang digeser: pecah aset per bagian (sayap dan badan, batang dan kepala bunga) lalu gerakkan dari titik sendinya. Teknik per jenis hiasan (kupu-kupu, burung, kelopak, bunga, serangga) ada di `ANIMASI.md`. Baca sebelum membuat hiasan bergerak.
+     - **Motion foto dan teks yang cantik**, tanpa hiasan sama sekali. Contohnya foto berganti dengan zoom pelan, deretan foto bergeser terus, latar foto paralaks, foto terbuka seperti tirai saat digulir, dan judul muncul per huruf. Contoh: template Bingkai Abu (layout `monokrom`, mengikuti alur vitee.id luxury-12).
    - Hormati `prefers-reduced-motion`: halaman tetap lengkap dan terbaca tanpa gerak.
-   - Teknik per jenis hiasan (kupu-kupu, burung, kelopak, bunga, serangga) ada di `ANIMASI.md`. Baca sebelum membuat hiasan bergerak.
 3. **Jangan pakai foto asli dalam desain.** Hiasan, latar, dan ornamen hanya dari lukisan, ukiran, atau ilustrasi lama. Foto hanya untuk foto pasangan pelanggan. Demo memakai foto contoh pasangan hasil AI (Gemini, dibuat pengguna) di `assets/img/delima/`; foto pasangan asli dari `fotoprewed` disimpan di `assets/img/delima-asli/` dan tidak dipublikasikan.
 4. **Tidak boleh monoton.**
    - Tiap template punya identitas sendiri: palet, huruf, tata letak, dan momen pembuka yang berbeda dari template lain.
@@ -20,6 +20,12 @@ Berlaku untuk setiap template baru dan setiap perombakan template lama.
 ## Aturan tambahan
 
 5. **Aset hanya domain publik atau CC0.** Catat sumber dan lisensinya di `assets/img/CREDITS.md`. Jangan menggambar ilustrasi dengan kode. Jangan menyalin desain atau aset pesaing: contoh boleh ditiru alurnya, bukan gambarnya.
+   - Contoh dari pesaing (misalnya vitee.id luxury-12 untuk Bingkai Abu) boleh dipakai sebagai acuan alur, tata letak, dan jenis gerak. Kode, foto, teks, dan berkas lain dari situs itu tidak diambil; semuanya ditulis ulang dan memakai foto contoh kita sendiri.
+   - **Jangan plek ketiplek.** Hasilnya harus punya ciri sendiri. Minimal ubah tiga hal ini dari contoh:
+     - momen pembuka (cara sampul terbuka),
+     - label dan teks (pakai bahasa Indonesia sendiri, jangan menyalin "The Wedding Of", "Save The Date", dan sejenisnya),
+     - warna atau pasangan huruf.
+     Bila sempat, ubah juga satu bagian lagi, misalnya deretan foto, Kisah Kami, atau kartu rekening.
    - Pengecualian: ilustrasi buatan pengguna sendiri (misalnya dari proyek Google Stitch milik pengguna) boleh dipakai. Catat asalnya di `CREDITS.md`. Aturan 3 dan 6 tetap berlaku: gambar yang tampak seperti foto asli tidak dipakai.
 6. **Isi aset harus bersih.** Tidak boleh ada bendera, logo, teks, tanda tangan, atau cap yang ikut terlihat. Pengecualian: logo bank atau dompet digital di kartu tanda kasih boleh, karena itu isi, bukan hiasan.
 7. **Bagian wajib.** Setiap template punya bagian "Kisah Kami" dan "Momen Kami" dengan judul persis seperti itu (`UK.sg.TITLES`).

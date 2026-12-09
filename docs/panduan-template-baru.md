@@ -16,7 +16,7 @@ Bila ragu, buka salah satu file itu dan tiru polanya, bukan gambarnya.
 ## Urutan kerja
 
 1. **Tentukan identitas.** Tulis di komentar kepala file: tema, palet (4 sampai 6 warna hex), huruf, momen pembuka, dan
-   hiasan yang terus bergerak. Bandingkan dengan template lain. Palet, huruf, dan momen pembukanya harus berbeda.
+   gerak yang hidup (hiasan bergerak, atau motion foto dan teks). Bandingkan dengan template lain. Palet, huruf, dan momen pembukanya harus berbeda.
 2. **Cari aset.** Hanya lukisan, ukiran, atau ilustrasi lama (domain publik atau CC0), atau ilustrasi Stitch milik
    pengguna. Minta izin sebelum mengunduh: sebut nama berkas, sumber, dan perkiraan ukuran.
 3. **Olah aset.**
@@ -167,7 +167,7 @@ lewat CSS. Foto yang ditulis di file CSS tidak ikut ditukar.
 Desain:
 - [ ] Palet, huruf, tata letak, dan momen pembuka berbeda dari template lain.
 - [ ] Ada satu momen pembuka yang berkesan.
-- [ ] Ada hiasan yang terus bergerak di setiap bagian, digerakkan dari sendinya.
+- [ ] Ada gerak yang hidup di setiap bagian: hiasan yang digerakkan dari sendinya, atau motion foto dan teks.
 - [ ] Tidak ada potongan gambar bertepi lurus.
 - [ ] Latar gelap dan terang berselang-seling. Bagian tidak berulang dengan pola yang sama.
 - [ ] Tidak ada bendera, logo, teks, tanda tangan, atau cap di aset.
