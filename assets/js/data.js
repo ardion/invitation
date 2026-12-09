@@ -5,7 +5,7 @@ window.UK = window.UK || {};
 
 /* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
    Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
-UK.version = '166';
+UK.version = '167';
 
 /* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
    Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
@@ -335,14 +335,14 @@ UK.templates = [
   { id: 'rumah-gadang',    name: 'Rumah Gadang',      sec: 'adat',     cat: 'Adat Minang', events: ['Pernikahan'],                price: 169, theme: 'songket',    quote: 'islam' },
   { id: 'garden-party', ready: 1,    name: 'Garden Party',      sec: 'alam',     cat: 'Taman',       events: ['Pernikahan'],                price: 149, theme: 'gerbang',    quote: 'umum' },
   { id: 'taman-istana', ready: 1, shot: 1,    name: 'Taman Istana',      sec: 'alam',     cat: 'Taman',       events: ['Pernikahan'],                price: 199, theme: 'istana',     quote: 'islam', badge: 'Baru' },
-  { id: 'senja-pantai', ready: 1,    name: 'Senja di Pantai',   sec: 'alam',     cat: 'Pantai',      events: ['Pernikahan'],                price: 159, theme: 'pantai',     quote: 'umum', badge: 'Baru' },
+  { id: 'senja-pantai', ready: 0,    name: 'Senja di Pantai',   sec: 'alam',     cat: 'Pantai',      events: ['Pernikahan'],                price: 159, theme: 'pantai',     quote: 'umum', badge: 'Baru' },
   { id: 'puncak-kabut',    name: 'Puncak Kabut',      sec: 'alam',     cat: 'Pegunungan',  events: ['Pernikahan'],                price: 159, theme: 'pinus',      quote: 'umum', badge: 'Baru' },
-  { id: 'nur-hidayah', ready: 1,     name: 'Nur Hidayah',       sec: 'religius', cat: 'Islami',      events: ['Pernikahan', 'Khitanan'],    price: 149, theme: 'misykat',    quote: 'islam' },
+  { id: 'nur-hidayah', ready: 0,     name: 'Nur Hidayah',       sec: 'religius', cat: 'Islami',      events: ['Pernikahan', 'Khitanan'],    price: 149, theme: 'misykat',    quote: 'islam' },
   { id: 'berkat-kasih',    name: 'Berkat Kasih',      sec: 'religius', cat: 'Kristiani',   events: ['Pernikahan'],                price: 149, theme: 'kaca',       quote: 'kristen' },
   { id: 'surat-bersegel',  name: 'Surat Bersegel',    sec: 'modern',   cat: 'Klasik',      events: ['Pernikahan'],                price: 179, theme: 'surat',      quote: 'umum' },
   { id: 'grand-ballroom',  name: 'Grand Ballroom',    sec: 'modern',   cat: 'Art Deco',    events: ['Pernikahan', 'Ulang Tahun'], price: 169, theme: 'deco',       quote: 'umum' },
   { id: 'galeri-cermin', ready: 1, shot: 1,   name: 'Galeri Cermin',     sec: 'modern',   cat: 'Klasik',      events: ['Pernikahan'],                price: 199, theme: 'galeri',     quote: 'islam', badge: 'Baru' },
-  { id: 'lukis-delima', ready: 1,    name: 'Lukis Delima',      sec: 'modern',   cat: 'Oriental',    events: ['Pernikahan'],                price: 189, theme: 'delima',     quote: 'islam', badge: 'Baru' },
+  { id: 'lukis-delima', ready: 0,    name: 'Lukis Delima',      sec: 'modern',   cat: 'Oriental',    events: ['Pernikahan'],                price: 189, theme: 'delima',     quote: 'islam', badge: 'Baru' },
   { id: 'ivory',           name: 'Ivory',             sec: 'modern',   cat: 'Minimalis',   events: ['Pernikahan', 'Ulang Tahun'], price: 129, theme: 'ivory',      quote: 'umum' },
   { id: 'tiket-pesta',     name: 'Tiket Pesta',       sec: 'anak',     cat: 'Ulang Tahun', events: ['Ulang Tahun', 'Khitanan'],   price: 119, theme: 'tiket',      quote: 'anak' },
   { id: 'si-jagoan',       name: 'Si Jagoan',         sec: 'anak',     cat: 'Khitanan',    events: ['Khitanan', 'Ulang Tahun'],   price: 109, theme: 'komik',      quote: 'anak' },
