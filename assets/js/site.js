@@ -6,9 +6,6 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Motif kawung sebagai latar (dipakai CSS lewat variabel) */
-  document.documentElement.style.setProperty('--kawung', UK.kawungBG('#a8795b', 0.28));
-  document.documentElement.style.setProperty('--kawung-light', UK.kawungBG('#d9b56a', 0.14));
 
   /* Ikon statis: <span data-icon="nama" data-size="18"></span> */
   $$('[data-icon]').forEach(function (el) { el.outerHTML = UK.icon(el.getAttribute('data-icon'), +el.getAttribute('data-size') || 20); });
