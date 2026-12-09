@@ -32,7 +32,7 @@
   function satin() {
     var cv = document.getElementById('lt-satin');
     if (!cv) return;
-    var W = 240, H = Math.round(W * innerHeight / innerWidth);
+    var W = 240, H = Math.round(W * (cv.clientHeight || innerHeight) / (cv.clientWidth || innerWidth));
     cv.width = W; cv.height = H;
     var cs = getComputedStyle(cv), dark = !!cv.closest('.dark');
     var hex = function (v) { v = cs.getPropertyValue(v).trim().slice(1); return [0, 2, 4].map(function (i) { return parseInt(v.substr(i, 2), 16); }); };

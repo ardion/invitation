@@ -200,3 +200,14 @@
 .ti-world .ti-d.flw.cf, .ti-cover-fl .ti-d.flw.cf { left: 22%; bottom: -9%; width: 56%; }
 /* HP dengan bilah navigasi menyatu: area di bawah viewport menampilkan latar halaman. Samakan dengan gading sampul supaya tidak ada pita merah */
 html, body { background: #FEF9F2; }
+
+/* laptop: Taman Istana tampil selebar layar (.ti.sg max-width none), jadi sampulnya tetap penuh
+   menutup taman di belakangnya; hanya fotonya yang dibatasi selebar HP di tengah. */
+@media (min-width: 600px) {
+  .ti-cover.sg-cover { left: 0; right: 0; box-shadow: none; }
+  /* tepi kiri-kanan foto ikut memudar, tidak terpotong lurus */
+  .ti-cover-ph { width: 520px; margin: 0 auto;
+    -webkit-mask: linear-gradient(#000 58%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+    -webkit-mask-composite: source-in; mask: linear-gradient(#000 58%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+    mask-composite: intersect; }
+}

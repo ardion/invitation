@@ -5,7 +5,7 @@ window.UK = window.UK || {};
 
 /* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
    Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
-UK.version = '155';
+UK.version = '159';
 
 /* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
    Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
@@ -326,8 +326,8 @@ UK.templates = [
   { id: 'kayon-wana', ready: 0, shot: 1,      name: 'Kayon Wana',        sec: 'adat',     cat: 'Adat Jawa',   events: ['Pernikahan'],                price: 199, theme: 'wana',       quote: 'islam', badge: 'Terlaris' },
   { id: 'sekar-kedhaton',  name: 'Sekar Kedhaton',    sec: 'adat',     cat: 'Adat Jawa',   events: ['Pernikahan'],                price: 179, theme: 'canting',    quote: 'islam' },
   { id: 'layar-kelir', shot: 1,     name: 'Layar Kelir',       sec: 'adat',     cat: 'Adat Jawa',   events: ['Pernikahan'],                price: 189, theme: 'kelir',      quote: 'islam' },
-  { id: 'potret-terang', name: 'Potret Terang', sec: 'modern', cat: 'Modern', events: ['Pernikahan'], price: 79, theme: 'potret', quote: 'islam', badge: 'Lite' },
-  { id: 'potret-malam',  name: 'Potret Malam',  sec: 'modern', cat: 'Modern', events: ['Pernikahan'], price: 79, theme: 'potret-malam', quote: 'islam', badge: 'Lite' },
+  { id: 'potret-terang', ready: 1, shot: 1, name: 'Potret Terang', sec: 'modern', cat: 'Modern', events: ['Pernikahan'], price: 79, theme: 'potret', quote: 'islam', badge: 'Lite' },
+  { id: 'potret-malam', ready: 1, shot: 1,  name: 'Potret Malam',  sec: 'modern', cat: 'Modern', events: ['Pernikahan'], price: 79, theme: 'potret-malam', quote: 'islam', badge: 'Lite' },
   { id: 'pawiwahan-prada', ready: 1, shot: 1, name: 'Pawiwahan Prada',   sec: 'adat',     cat: 'Adat Jawa',   events: ['Pernikahan'],                price: 199, theme: 'prada',      quote: 'islam', badge: 'Baru' },
   { id: 'tirai-keraton', ready: 1, shot: 1,   name: 'Tirai Keraton',     sec: 'adat',     cat: 'Adat Jawa',   events: ['Pernikahan'],                price: 199, theme: 'keraton',    quote: 'islam', badge: 'Baru' },
   { id: 'kembang-setaman', name: 'Kembang Setaman',   sec: 'adat',     cat: 'Adat Jawa',   events: ['Pernikahan', 'Khitanan'],    price: 159, theme: 'setaman',    quote: 'islam' },

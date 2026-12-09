@@ -5,7 +5,7 @@
 const BOT = 'WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|Slackbot|Discordbot|LinkedInBot|Line/|Pinterest|SkypeUriPreview|Applebot|redditbot|Iframely|vkShare|Viber';
 const API = 'https://script.google.com/macros/s/AKfycbx9F16LKruDAd7KWyfXepehrStgmGmqptTCfXCDKffVVkEmVQfFB4kSX211uiULTrKrDw/exec';
 /* shortcut: daftar ini ditulis tangan; tambahkan id template baru setelah membuat assets/img/og/<id>.jpg */
-const OG = ['kayon-wana', 'pawiwahan-prada', 'tirai-keraton', 'garden-party', 'taman-istana', 'senja-pantai', 'nur-hidayah', 'galeri-cermin', 'lukis-delima'];
+const OG = ['kayon-wana', 'pawiwahan-prada', 'tirai-keraton', 'garden-party', 'taman-istana', 'senja-pantai', 'nur-hidayah', 'galeri-cermin', 'lukis-delima', 'potret-terang', 'potret-malam'];
 
 export const config = { matcher: ['/:slug([a-z0-9-]+)', '/demo.html'] };
 
