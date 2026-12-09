@@ -5,7 +5,7 @@ window.UK = window.UK || {};
 
 /* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
    Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
-UK.version = '141';
+UK.version = '143';
 
 /* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
    Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
@@ -321,7 +321,7 @@ UK.sections = [
 /* Daftar template. ready: 1 = tampil di katalog dan beranda (siap dijual); tanpa ready tetap bisa dibuka lewat
    demo.html#<id> dan kolom template di sheet. id dipakai di demo.html#<id>. shot: 1 = ada tangkapan sampul di assets/img/sampul/<id>.jpg. sec = bagian, cat = gaya di dalam bagian */
 UK.templates = [
-  { id: 'kayon-wana', ready: 1, shot: 1,      name: 'Kayon Wana',        sec: 'adat',     cat: 'Adat Jawa',   events: ['Pernikahan'],                price: 199, theme: 'wana',       quote: 'islam', badge: 'Terlaris' },
+  { id: 'kayon-wana', ready: 0, shot: 1,      name: 'Kayon Wana',        sec: 'adat',     cat: 'Adat Jawa',   events: ['Pernikahan'],                price: 199, theme: 'wana',       quote: 'islam', badge: 'Terlaris' },
   { id: 'sekar-kedhaton',  name: 'Sekar Kedhaton',    sec: 'adat',     cat: 'Adat Jawa',   events: ['Pernikahan'],                price: 179, theme: 'canting',    quote: 'islam' },
   { id: 'layar-kelir', shot: 1,     name: 'Layar Kelir',       sec: 'adat',     cat: 'Adat Jawa',   events: ['Pernikahan'],                price: 189, theme: 'kelir',      quote: 'islam' },
   { id: 'pawiwahan-prada', ready: 1, shot: 1, name: 'Pawiwahan Prada',   sec: 'adat',     cat: 'Adat Jawa',   events: ['Pernikahan'],                price: 199, theme: 'prada',      quote: 'islam', badge: 'Baru' },

@@ -94,7 +94,7 @@
   }
 
   var featured = $('#featured-grid');
-  if (featured) featured.innerHTML = ['kayon-wana', 'taman-istana', 'galeri-cermin', 'pawiwahan-prada'].map(function (id) {
+  if (featured) featured.innerHTML = ['tirai-keraton', 'taman-istana', 'galeri-cermin', 'pawiwahan-prada'].map(function (id) {
     return UK.card(UK.templates.filter(function (t) { return t.id === id; })[0]);
   }).join('');
 
