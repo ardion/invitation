@@ -211,7 +211,7 @@
 .gc-st { position: relative; margin-bottom: 40px; }
 .gc-st:last-child { margin-bottom: 0; }
 .gc-st::before { content: ''; position: absolute; left: -31px; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: #F0E6C8; box-shadow: 0 0 0 4px #26334A, 0 0 0 5px rgba(240,232,210,.5); }
-.gc-st-ph { aspect-ratio: 4 / 3; margin-bottom: 14px; background-size: cover; background-position: 50% 35%; border-radius: 120px 120px 4px 4px; }
+.gc-st-ph { aspect-ratio: 4 / 5; margin-bottom: 14px; background-size: cover; background-position: 50% 35%; border-radius: 120px 120px 4px 4px; }
 .gc-st-y { font: italic 400 15px 'EB Garamond', serif; color: #E4D9B8; }
 .gc-st h3 { font: 400 32px/1.2 'Pinyon Script', cursive; color: #F7F3E8; margin: 2px 0 4px; }
 .gc-st p { font-size: 16px; line-height: 1.6; color: #EEE8DA; }

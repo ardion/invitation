@@ -15,7 +15,7 @@
   var S = UK.sg, run = S.run, motion = S.motion, instant = S.instant, splitIn = S.splitIn, namesOf = S.namesOf;
   var L = S.common();
   L.fonts = 'Playfair+Display:ital,wght@0,500;0,600;1,500&family=Raleway:wght@400;500;600&family=Red+Hat+Mono:wght@500';
-  var A = 'assets/img/pawiwahan/', P = 'assets/img/delima/';
+  var A = 'assets/img/pawiwahan/', P = 'assets/img/delima/jawa/';
 
   function img(f, cls) { return '<img class="' + (cls || '') + '" src="' + A + f + '" alt="" loading="lazy">'; }
   /* wayang: badan + lengan belakang dipotong terpisah. who = putra / putri */

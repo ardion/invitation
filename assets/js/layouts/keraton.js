@@ -18,7 +18,7 @@
   var S = UK.sg, run = S.run, motion = S.motion, instant = S.instant, splitIn = S.splitIn, namesOf = S.namesOf;
   var L = S.common();
   L.fonts = 'Cinzel:wght@500;600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400';
-  var A = 'assets/img/keraton/', P = 'assets/img/delima/';
+  var A = 'assets/img/keraton/', P = 'assets/img/delima/jawa/';
 
   /* tirai sampul diunduh begitu skrip dimuat, supaya sampul tidak tampil polos */
   var CURTAIN = new Image();

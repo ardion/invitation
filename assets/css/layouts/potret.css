@@ -135,7 +135,7 @@
 .lt-story .lt-h, .lt-story .lt-eye, .lt-gal .lt-h, .lt-gal .lt-eye { text-align: left; }
 .lt-stories { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
 .lt-st { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--sky); }
-.lt-ph.st { aspect-ratio: 16 / 10; }
+.lt-ph.st { aspect-ratio: 4 / 5; }
 .lt-st-body { padding: 16px 18px 20px; }
 .lt-st-y { display: block; font-size: 12px; color: var(--accent); }
 .lt-st h3 { margin: 6px 0 6px; font: 500 20px/1.25 'Playfair Display', serif; }

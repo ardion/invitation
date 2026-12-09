@@ -32,13 +32,13 @@ Baris pertama adalah nama kolom (persis seperti di bawah). Contoh lengkap: `docs
 | `akad`, `resepsi` | Jam. Kosong = acara itu tidak tampil. | `08.00 WIB` |
 | `tempat` | Lokasi. Dipakai juga untuk tombol Google Maps. | `Gedung Kenanga, Yogyakarta` |
 | `rekening` | Semua rekening dan dompet digital dalam satu sel: `Bank \| nomor \| nama`, antar rekening dipisah `;`. Jumlah bebas. Kosong = bagian Tanda kasih tidak tampil. | `BNI \| 0947 5362 3893 \| Diky Pratama; DANA \| 0812 3456 7890 \| Diky Pratama`<br>Dompet digital: `DANA \| 0812 3456 7890 \| Diky Pratama; OVO \| 0813 2222 3333 \| Sri P; GoPay \| 0857 4444 5555 \| Sri P`. Isi nomor HP yang terdaftar. |
-| `kisah1_tahun`, `kisah1_judul`, `kisah1_isi` | Babak Kisah Kami (sampai `kisah5_`). Kosong = bagian Kisah Kami tidak tampil. | `2019`, `Pertama bertemu`, `...` |
+| `kisah1_tahun`, `kisah1_judul`, `kisah1_isi` | Babak Kisah Kami (sampai `kisah3_`, sama dengan jumlah foto kisah). Kosong = bagian Kisah Kami tidak tampil. | `2019`, `Pertama bertemu`, `...` |
 
 | `foto_pria`, `foto_wanita` | Foto tiap mempelai | link Google Drive |
 | `foto_berdua`, `foto_berdua2` | Foto berdua (sampul dan bagian tengah) | link Google Drive |
 | `foto_kisah1` … `foto_kisah3` | Foto tiap babak Kisah Kami | link Google Drive |
 | `foto_momen1` … `foto_momen6` | Foto galeri Momen Kami | link Google Drive |
-| `sembunyikan` | Bagian yang tidak mau ditampilkan, pisah koma: `kisah`, `amplop`, `ucapan`. Kosong = semua tampil. | `kisah, amplop` |
+| `sembunyikan` | Bagian yang tidak mau ditampilkan, pisah koma: `kisah`, `foto-kisah`, `amplop`, `ucapan`. Kosong = semua tampil. | `kisah, amplop` |
 | `salam` | Ganti salam pembuka bawaan template. Galeri Cermin tidak memakai salam. | `Om Swastyastu` |
 | `musik` | Lagu latar. Link berbagi Google Drive file MP3, atau URL `https://` ke file audio. Kosong = denting bawaan. | link Google Drive |
 
@@ -55,6 +55,7 @@ Logo dipilih otomatis dari nama bank: BCA, Mandiri, BNI, BRI, DANA, OVO, GoPay (
 
 - `sembunyikan`: pilih dari dropdown di sel (boleh lebih dari satu). Bila diketik manual, pisahkan dengan koma.
   - `kisah`: bagian Kisah Kami tidak tampil.
+  - `foto-kisah`: Kisah Kami tetap tampil, tetapi teks saja tanpa foto.
   - `amplop`: bagian Tanda kasih (nomor rekening) tidak tampil.
   - `ucapan`: form Ucapan & doa (konfirmasi hadir) dan daftar ucapan tamu tidak tampil.
   - Contoh: `kisah, ucapan`. Kata lain diabaikan.

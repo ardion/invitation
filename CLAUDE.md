@@ -11,7 +11,7 @@ Berlaku untuk setiap template baru dan setiap perombakan template lama.
    - Gerak harus sungguhan, bukan gambar utuh yang digeser: pecah aset per bagian (sayap dan badan, batang dan kepala bunga) lalu gerakkan dari titik sendinya.
    - Hormati `prefers-reduced-motion`: halaman tetap lengkap dan terbaca tanpa gerak.
    - Teknik per jenis hiasan (kupu-kupu, burung, kelopak, bunga, serangga) ada di `ANIMASI.md`. Baca sebelum membuat hiasan bergerak.
-3. **Jangan pakai foto asli dalam desain.** Hiasan, latar, dan ornamen hanya dari lukisan, ukiran, atau ilustrasi lama. Foto hanya untuk foto pasangan pelanggan. Demo memakai foto contoh dari folder `fotoprewed` milik pengguna.
+3. **Jangan pakai foto asli dalam desain.** Hiasan, latar, dan ornamen hanya dari lukisan, ukiran, atau ilustrasi lama. Foto hanya untuk foto pasangan pelanggan. Demo memakai foto contoh pasangan hasil AI (Gemini, dibuat pengguna) di `assets/img/delima/`; foto pasangan asli dari `fotoprewed` disimpan di `assets/img/delima-asli/` dan tidak dipublikasikan.
 4. **Tidak boleh monoton.**
    - Tiap template punya identitas sendiri: palet, huruf, tata letak, dan momen pembuka yang berbeda dari template lain.
    - Di dalam satu template, bagian-bagiannya tidak boleh berulang dengan pola yang sama (judul + teks + kartu). Variasikan tata letak, dan selang-seling latar gelap dan terang.

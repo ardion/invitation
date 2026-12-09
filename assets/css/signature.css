@@ -30,3 +30,6 @@
 /* bersama: catatan kaki, galeri dasar */
 .sg-credit { display: block; margin-top: 28px; font-family: 'DM Sans', sans-serif; font-size: 12px; opacity: .7; }
 .sg [data-ph] { color: #fff; font-family: 'DM Sans', sans-serif; font-size: 13px; }
+
+/* Kisah Kami tanpa foto (sembunyikan: foto-kisah): babak yang biasanya dua kolom jadi satu kolom */
+.sg ol.st-nophoto > li { grid-template-columns: 1fr; }

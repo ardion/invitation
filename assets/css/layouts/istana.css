@@ -150,7 +150,7 @@
 .ti-stories { list-style: none; padding: 0; margin: 26px auto 0; max-width: 340px; text-align: left; }
 .ti-st { perspective: 900px; position: relative; margin: 0 0 30px; padding: 12px 12px 18px; background: #FFFDF8; border: 1px solid #DAC1C1; border-radius: 16px; }
 .ti-st:last-child { margin-bottom: 0; }
-.ti-st-ph { aspect-ratio: 16 / 10; border-radius: 10px; background-size: cover; background-position: 50% 35%; }
+.ti-st-ph { aspect-ratio: 4 / 5; border-radius: 10px; background-size: cover; background-position: 50% 35%; }
 .ti-st-body { padding: 14px 6px 0; }
 .ti-st-y { font: 700 14px 'Cormorant Garamond', serif; letter-spacing: .1em; color: #8E4B5A; }
 .ti-st h3 { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: 32px; color: #702430; margin: 0 0 4px; }

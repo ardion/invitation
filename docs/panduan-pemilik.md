@@ -66,7 +66,7 @@ Tambahkan baris baru di bawah baris terakhir. Kolom wajib: `slug`, `pria`, `wani
 | `foto_berdua`, `foto_berdua2` | Foto berdua (sampul dan bagian tengah) | link Drive |
 | `foto_kisah1` … `foto_kisah3` | Foto tiap babak kisah | link Drive |
 | `foto_momen1` … `foto_momen6` | Galeri Momen Kami | link Drive |
-| `sembunyikan` | Bagian yang tidak mau tampil, pisah koma: `kisah`, `amplop`, `ucapan`. Kosong berarti semua tampil. | `amplop` |
+| `sembunyikan` | Bagian yang tidak mau tampil, pisah koma: `kisah`, `foto-kisah` (Kisah Kami teks saja), `amplop`, `ucapan`. Kosong berarti semua tampil. | `amplop` |
 | `salam` | Salam pembuka sesuai agama atau adat. Kosong berarti salam bawaan template. | `Om Swastyastu` |
 | `musik` | Lagu latar: link Drive file MP3 (dibagikan "Siapa saja yang memiliki link"). Kosong berarti denting bawaan. | link Drive |
 

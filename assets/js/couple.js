@@ -77,11 +77,11 @@
       return { name: f[0] || 'Rekening', logo: BANK_LOGOS.filter(function (k) { return words.indexOf(k) > -1; })[0] || '', no: f[1], owner: f[2] };
     }).filter(Boolean);
     var story = [];
-    for (var k = 1; k <= 5; k++) {
+    for (var k = 1; k <= 3; k++) {
       if (c('kisah' + k + '_judul') || c('kisah' + k + '_isi')) story.push({ y: c('kisah' + k + '_tahun'), t: c('kisah' + k + '_judul'), d: c('kisah' + k + '_isi') });
     }
 
-    /* sembunyikan: "kisah, amplop, ucapan" (pisah koma) untuk klien yang tidak mau bagian itu tampil */
+    /* sembunyikan: "kisah, foto-kisah, amplop, ucapan" (pisah koma) untuk klien yang tidak mau bagian itu tampil */
     var hide = c('sembunyikan').toLowerCase().split(/[,;]/).map(function (x) { return x.trim(); });
     if (hide.indexOf('kisah') > -1) story = [];
 
@@ -94,6 +94,7 @@
       intro: 'untuk menghadiri acara pernikahan putra-putri kami:',
       people: [{ n: c('pria'), d: c('ortu_pria') }, { n: c('wanita'), d: c('ortu_wanita') }],
       events: events, place: c('tempat'), banks: banks, bank: banks[0] || null, story: story.length ? story : undefined,
+      storyNoPhoto: hide.indexOf('foto-kisah') > -1,
       noGift: hide.indexOf('amplop') > -1 || !banks.length, noWishes: hide.indexOf('ucapan') > -1,
       salam: c('salam'), musik: audioUrl(c('musik'))
     };
@@ -130,7 +131,7 @@
   }
   /* ganti foto contoh di undangan yang sudah dirender */
   function swapPhotos(root, map) {
-    var re = /assets\/img\/delima\/([a-z0-9-]+)\.jpg/g;
+    var re = /assets\/img\/delima\/(?:jawa\/)?([a-z0-9-]+)\.jpg/g;
     var to = function (all, k) { return map[k] || all; };
     [].forEach.call(root.querySelectorAll('[src*="img/delima/"]'), function (el) { el.setAttribute('src', el.getAttribute('src').replace(re, to)); });
     [].forEach.call(root.querySelectorAll('[style*="img/delima/"]'), function (el) { el.setAttribute('style', el.getAttribute('style').replace(re, to)); });

@@ -141,3 +141,9 @@ Ilustrasi buatan pengguna sendiri lewat proyek Google Stitch "Hero Section Anima
 | sirih.png | Daun sirih dan bunga marigold | Milik pengguna (Stitch) |
 | bunga.png | Rangkaian bunga sudut (tertanam di kode Stitch) | Milik pengguna (Stitch) |
 | gunungan.png | Gunungan emas (tertanam di kode Stitch) | Milik pengguna (Stitch) |
+
+## delima/ (foto contoh pasangan untuk demo)
+
+Foto pasangan fiktif hasil AI (Google Gemini), dibuat oleh pengguna dan dibagikan lewat folder Google Drive "invitationimage" (diambil 9 Desember 2026). Hanya dipakai sebagai foto contoh pasangan di demo, bukan sebagai hiasan. Foto dipotong ke rasio slot dan dikompres. Foto yang memuat teks (papan "Welcome", "Save the date", kartu undangan) atau wajah yang berbeda dari pasangan utama tidak dipakai.
+
+`delima/jawa/` berisi set foto pasangan yang sama dalam busana adat Jawa, untuk Tirai Keraton dan Pawiwahan Prada. Sumbernya sama (Gemini, folder Drive "invitationimage", 9 Desember 2026). Foto Kisah Kami "Pertama bertemu" dan "Lamaran" ada di kedua folder. Papan bertulisan di foto lamaran dikaburkan.

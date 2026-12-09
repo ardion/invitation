@@ -133,7 +133,7 @@
 .pp-st { position: relative; margin: 0 0 36px; }
 .pp-st:last-child { margin-bottom: 0; }
 .pp-st::before { content: ""; position: absolute; left: -28px; top: 4px; width: 9px; height: 9px; background: #c59b5f; transform: rotate(45deg); box-shadow: 0 0 0 4px #173839; }
-.pp-st-ph { width: 100%; aspect-ratio: 16 / 10; margin-top: 14px; border: 1px solid rgba(197,155,95,.7); border-radius: 4px; background-size: cover; background-position: 50% 35%; box-shadow: 0 14px 28px -18px rgba(0,0,0,.8); }
+.pp-st-ph { width: 100%; aspect-ratio: 4 / 5; margin-top: 14px; border: 1px solid rgba(197,155,95,.7); border-radius: 4px; background-size: cover; background-position: 50% 35%; box-shadow: 0 14px 28px -18px rgba(0,0,0,.8); }
 .pp-st { display: flex; flex-direction: column-reverse; }
 .pp-st-body { padding-top: 0; }
 .pp-st-y { font: 500 13px 'Red Hat Mono', monospace; color: #c59b5f; letter-spacing: .06em; }

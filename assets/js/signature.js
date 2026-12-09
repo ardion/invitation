@@ -123,7 +123,8 @@
   function story(c, p, photo) {
     var st = c.e.story;
     if (!st || !st.length) return '';
-    return '<ol class="' + p + '-stories">' + st.map(function (x, i) {
+    if (c.e.storyNoPhoto) photo = null; /* sembunyikan: foto-kisah = Kisah Kami teks saja */
+    return '<ol class="' + p + '-stories' + (photo ? '' : ' st-nophoto') + '">' + st.map(function (x, i) {
       return '<li class="' + p + '-st" data-rv>' + (photo ? photo(x, i) : '') +
         '<div class="' + p + '-st-body"><span class="' + p + '-st-y">' + x.y + '</span><h3>' + x.t + '</h3><p>' + x.d + '</p></div></li>';
     }).join('') + '</ol>';

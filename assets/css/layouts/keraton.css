@@ -159,12 +159,14 @@
 /* 6. kisah kami: garis waktu */
 .kr-d.stj { top: 8px; left: 50%; width: 260px; margin-left: -130px; opacity: .45; }
 .kr-d.stj .kr-sw { transform-origin: 50% 0; }
+/* Kisah Kami tanpa foto: janur memudar sebelum teks babak pertama */
+.kr-story:has(.st-nophoto) .kr-d.stj { -webkit-mask-image: linear-gradient(#000 22%, transparent 40%); mask-image: linear-gradient(#000 22%, transparent 40%); }
 .kr-stories { --kr-line: 1; position: relative; list-style: none; max-width: 340px; margin: 26px auto 0; padding: 0 0 0 30px; text-align: left; }
 .kr-stories::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: rgba(203,166,94,.75); transform: scaleY(var(--kr-line)); transform-origin: 50% 0; }
 .kr-st { position: relative; margin-bottom: 30px; }
 .kr-st:last-child { margin-bottom: 0; }
 .kr-st::before { content: ""; position: absolute; left: -29px; top: 6px; width: 12px; height: 12px; border: 2px solid #CBA65E; border-radius: 50%; background: #5E1922; }
-.kr-st-ph { aspect-ratio: 16 / 10; margin-bottom: 12px; border: 1px solid rgba(203,166,94,.6); border-radius: 12px; background-size: cover; background-position: 50% 35%; }
+.kr-st-ph { aspect-ratio: 4 / 5; margin-bottom: 12px; border: 1px solid rgba(203,166,94,.6); border-radius: 12px; background-size: cover; background-position: 50% 35%; }
 .kr-st-y { font: 700 14px 'Alegreya Sans', sans-serif; letter-spacing: .1em; color: #FED488; }
 .kr-st h3 { margin: 2px 0 4px; font: 600 18px/1.35 'Cinzel', serif; color: #FFFFFF; }
 .kr-st p { font-size: 15px; line-height: 1.6; color: #FFDADA; }
