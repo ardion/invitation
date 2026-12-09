@@ -76,8 +76,6 @@
   };
 
   /* ---------- Beranda ---------- */
-  var heroScreen = $('#hero-screen');
-  if (heroScreen) heroScreen.insertAdjacentHTML('afterbegin', UK.cover(UK.themes.wana, false));
 
   /* Hanya template ready: 1 yang dipajang; bagian tanpa template siap tidak tampil.
      shortcut: undangan dari sheet baru mendukung pernikahan; tambah acara lain di EVENTS setelah couple.js mendukungnya. */

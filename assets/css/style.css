@@ -121,6 +121,12 @@ p { text-wrap: pretty; }
 .phone-mock { position: relative; width: 280px; aspect-ratio: 9 / 18.5; border-radius: 40px; padding: 10px; background: var(--sogan-900); box-shadow: var(--shadow-lg); z-index: 2; animation: floaty 7s ease-in-out infinite; }
 .phone-mock .screen { position: relative; width: 100%; height: 100%; border-radius: 31px; overflow: hidden; background: #8a6a55; }
 .phone-mock .screen svg { width: 100%; height: 100%; }
+.phone-mock .screen > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* nama di area krem atas panggung Tirai Keraton, gaya judul template itu */
+.hero-names { position: absolute; top: 40px; left: 0; right: 0; padding: 4px 0 34px; text-align: center; color: #41030F; background: radial-gradient(ellipse 62% 50% at 50% 46%, rgba(254,249,240,.94) 0 45%, rgba(254,249,240,0) 100%); }
+.hero-names small { display: inline-block; padding: 3px 10px; border: 1px solid #CBA65E; border-radius: 999px; background: rgba(254,249,240,.92); font: 500 9px 'Alegreya Sans', sans-serif; letter-spacing: .18em; text-transform: uppercase; }
+.hero-names strong { display: block; margin-top: 6px; font: 700 24px/1.1 'Cinzel', serif; text-shadow: 0 0 3px #FEF9F0, 0 0 14px rgba(254,249,240,.95), 0 0 24px rgba(254,249,240,.9); }
+.hero-names span { color: #8A6A2E; font-size: .7em; }
 .phone-mock .notch { position: absolute; top: 18px; left: 50%; width: 86px; height: 22px; margin-left: -43px; border-radius: 20px; background: var(--sogan-900); z-index: 3; }
 .screen-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 18px 26px; text-align: center; color: #fff; background: linear-gradient(transparent, rgba(30, 18, 10, .7) 45%); }
 .screen-info small { font-size: 10px; letter-spacing: .24em; text-transform: uppercase; opacity: .85; }
