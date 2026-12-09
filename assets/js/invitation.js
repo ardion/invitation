@@ -100,9 +100,11 @@
           '<div class="ok" id="rsvp-ok" role="status" hidden>Terima kasih, ucapanmu sudah tampil di bawah.</div>' +
         '</form>' +
         '<div class="wishes" id="wishes" aria-live="polite"></div>',
-      /* e.banks = [{name, no, owner}, ...] untuk beberapa rekening; bila tidak ada, pakai e.bank */
+      /* e.banks = [{name, logo, no, owner}, ...] untuk beberapa rekening; bila tidak ada, pakai e.bank.
+         logo = kode berkas assets/img/bank/<kode>.svg; tanpa logo, nama bank ditulis */
       gift: (e.banks || [e.bank]).map(function (b) {
-        return '<div class="rek"><small>' + UK.esc(b.name) + '</small><b class="rek-no">' + b.no + '</b><small>a.n. ' + UK.esc(b.owner) + (e.real ? '' : ' (contoh)') + '</small><br>' +
+        var head = b.logo ? '<img class="rek-logo" src="assets/img/bank/' + b.logo + '.svg" alt="' + UK.esc(b.name) + '">' : '<small>' + UK.esc(b.name) + '</small>';
+        return '<div class="rek">' + head + '<b class="rek-no">' + b.no + '</b><small>a.n. ' + UK.esc(b.owner) + (e.real ? '' : ' (contoh)') + '</small><br>' +
           '<button class="pbtn light copy" type="button">' + UK.icon('copy', 18) + '<span>Salin nomor</span></button></div>';
       }).join('')
     };

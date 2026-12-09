@@ -136,6 +136,8 @@ button { font: inherit; cursor: pointer; }
 
 .rek { background: var(--bg); color: #fff; border-radius: 20px; padding: 22px; margin-top: 16px; font-family: 'DM Sans', sans-serif; }
 .rek small { opacity: .85; font-size: 13px; }
+/* logo di lencana putih supaya terbaca di kartu gelap maupun terang */
+.rek .rek-logo { display: inline-block; height: 34px; width: auto; max-width: 140px; padding: 6px 10px; background: #fff; border-radius: 8px; object-fit: contain; box-sizing: border-box; vertical-align: middle; }
 .rek b { display: block; font-size: 24px; letter-spacing: .08em; margin: 4px 0; font-variant-numeric: tabular-nums; }
 .rek .pbtn { margin-top: 14px; }
 
