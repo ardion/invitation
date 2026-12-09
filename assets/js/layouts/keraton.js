@@ -243,25 +243,42 @@
   }
 
   /* ---------- gerak ---------- */
+  /* animasi tanpa akhir dicatat per bagian, lalu dijeda saat bagian itu di luar layar (hemat GPU di HP) */
+  var loops = [];
+  function keep(tw, el) { loops.push({ tw: tw, sec: el.closest('section, footer') || el }); return tw; }
+  function pauseOffscreen() {
+    var by = [];
+    loops.forEach(function (l) {
+      var g = by.filter(function (x) { return x.sec === l.sec; })[0];
+      if (!g) by.push(g = { sec: l.sec, tws: [] });
+      g.tws.push(l.tw);
+    });
+    loops = [];
+    by.forEach(function (g) {
+      var set = function (on) { g.tws.forEach(function (t) { on ? t.resume() : t.pause(); }); };
+      var st = ScrollTrigger.create({ trigger: g.sec, start: 'top bottom', end: 'bottom top', onToggle: function (self) { set(self.isActive); } });
+      set(st.isActive);
+    });
+  }
   function sway(sel, deg, dur) {
     gsap.utils.toArray(sel).forEach(function (f, i) {
-      gsap.fromTo(f, { rotation: i % 2 ? deg : -deg }, { rotation: i % 2 ? -deg : deg, duration: (dur || 3.4) + (i % 3) * 0.7, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      keep(gsap.fromTo(f, { rotation: i % 2 ? deg : -deg }, { rotation: i % 2 ? -deg : deg, duration: (dur || 3.4) + (i % 3) * 0.7, ease: 'sine.inOut', yoyo: true, repeat: -1 }), f);
     });
   }
   /* gunungan diputar pelan bolak-balik seperti dimainkan dalang */
   function twirl(sel) {
     gsap.utils.toArray(sel).forEach(function (f) {
-      gsap.fromTo(f, { rotationY: -16, rotation: -1.5, transformPerspective: 500 }, { rotationY: 16, rotation: 1.5, duration: 4.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      keep(gsap.fromTo(f, { rotationY: -16, rotation: -1.5, transformPerspective: 500 }, { rotationY: 16, rotation: 1.5, duration: 4.2, ease: 'sine.inOut', yoyo: true, repeat: -1 }), f);
     });
   }
   function fall(scope) {
     gsap.utils.toArray(scope + ' .kr-petals i').forEach(function (pt) {
       var box = pt.parentNode, d = gsap.utils.random(9, 14);
-      gsap.timeline({ repeat: -1, delay: -gsap.utils.random(0, d), repeatRefresh: true })
+      keep(gsap.timeline({ repeat: -1, delay: -gsap.utils.random(0, d), repeatRefresh: true })
         .fromTo(pt, { y: -20, x: 0, rotation: 'random(0, 360)', rotationX: 0, autoAlpha: 0 },
           { y: function () { return box.offsetHeight + 20; }, x: 'random(-40, 40)', rotation: '+=random(120, 300)', rotationX: 'random(360, 720)', duration: d, ease: 'none' }, 0)
         .to(pt, { autoAlpha: 0.95, duration: 1 }, 0)
-        .to(pt, { autoAlpha: 0, duration: 1 }, d - 1);
+        .to(pt, { autoAlpha: 0, duration: 1 }, d - 1), pt);
     });
   }
 
@@ -316,7 +333,7 @@
     sway('#kr-stage .an .kr-sw, #kr-stage .sb .kr-sw, #kr-stage .fcn .kr-sw', 3, 3.4);
     sway('#kr-stage .wy .kr-sw', 1.4, 3.8);
     twirl('#kr-stage .gun .kr-sw');
-    gsap.to('#kr-stage .kr-chev svg', { y: 6, duration: 1, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    keep(gsap.to('#kr-stage .kr-chev svg', { y: 6, duration: 1, ease: 'sine.inOut', yoyo: true, repeat: -1 }), document.getElementById('kr-stage'));
     /* digulir keluar panggung: kamera maju lagi ke arah pendopo, hiasan terdekat melintas keluar layar */
     ScrollTrigger.create({ trigger: '#kr-stage', start: 'top top', end: 'bottom top', scrub: 0.6,
       onUpdate: function (self) { cam.s = self.progress; shoot(); } });
@@ -333,6 +350,8 @@
     if (!CURTAIN.complete) CURTAIN.onload = drawCurtain;
     window.addEventListener('resize', drawCurtain);
     giftSwitch(); sealSwitch();
+    /* olah gambar panggung selagi sampul tampil, supaya tidak tersendat saat tirai dibuka */
+    gsap.utils.toArray('#kr-stage img').forEach(function (im) { if (im.decode) im.decode().catch(function () {}); });
     var rp = document.getElementById('kr-replay');
     if (rp) {
       if (!motion()) rp.hidden = true;
@@ -346,6 +365,7 @@
   L.open = function (done) {
     if (!motion()) return instant(done);
     run(function () {
+      gsap.killTweensOf('.kr-glow'); /* kilau sampul berhenti, tidak berebut opacity dengan gerak keluar */
       gsap.set('#kr-stage .kr-title > *, #kr-stage .kr-veil, #kr-stage .kr-chev', { autoAlpha: 0 });
       gsap.timeline({ onComplete: function () { window.removeEventListener('resize', drawCurtain); done(); } })
         .to('.kr-cover-in', { autoAlpha: 0, y: -10, duration: 0.5 }, 0)
@@ -371,10 +391,10 @@
         gsap.from(f.querySelector('.kr-oval'), { x: i % 2 ? 44 : -44, rotation: i % 2 ? 2 : -2, autoAlpha: 0, duration: 1.1, ease: 'power3.out',
           scrollTrigger: { trigger: f, start: 'top 82%', once: true } });
         gsap.fromTo(f.querySelector('.kr-oval-in'), { backgroundPosition: '50% 10%' }, { backgroundPosition: '50% 34%', ease: 'none',
-          scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } });
+          scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
       });
       /* pendopo pemisah: tampak mendekat saat digulir */
-      gsap.fromTo('.kr-scene-in', { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.kr-scene', start: 'top bottom', end: 'bottom top', scrub: true } });
+      gsap.fromTo('.kr-scene-in', { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.kr-scene', start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
       /* foto berdua: jatuh miring ke bingkainya */
       gsap.from('.kr-tilt-fr', { rotation: 9, y: 40, autoAlpha: 0, duration: 1.3, ease: 'back.out(1.4)', scrollTrigger: { trigger: '.kr-tilt', start: 'top 80%', once: true } });
       /* kartu acara masuk bergantian kiri-kanan */
@@ -383,7 +403,7 @@
       });
       /* garis waktu kisah tergambar dari atas ke bawah */
       gsap.utils.toArray('.kr-stories').forEach(function (o) {
-        gsap.fromTo(o, { '--kr-line': 0 }, { '--kr-line': 1, ease: 'none', scrollTrigger: { trigger: o, start: 'top 75%', end: 'bottom 60%', scrub: true } });
+        gsap.fromTo(o, { '--kr-line': 0 }, { '--kr-line': 1, ease: 'none', scrollTrigger: { trigger: o, start: 'top 75%', end: 'bottom 60%', scrub: 0.6 } });
       });
       /* momen kami: foto utama terbuka dari tengah, sisanya menyusul seperti kartu dibagikan */
       gsap.fromTo('.kr-g.g1', { clipPath: 'inset(50% 50% 50% 50% round 200px 200px 16px 16px)' }, { clipPath: 'inset(0% 0% 0% 0% round 200px 200px 16px 16px)', duration: 1.4, ease: 'expo.out', clearProps: 'clipPath',
@@ -391,6 +411,7 @@
       gsap.utils.toArray('.kr-gal .kr-g').forEach(function (g, i) {
         gsap.from(g, { y: 50, rotation: i % 2 ? 4 : -4, autoAlpha: 0, duration: 0.9, delay: (i % 2) * 0.12, ease: 'power3.out', scrollTrigger: { trigger: g, start: 'top 92%', once: true } });
       });
+      pauseOffscreen();
       L.watchCommon();
     });
   };

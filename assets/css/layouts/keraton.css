@@ -17,6 +17,8 @@
 /* hiasan berlapis: .kr-d posisi, .kr-m gerak masuk, .kr-sw goyang; gambar dicerminkan lewat CSS */
 .kr-d { position: absolute; pointer-events: none; }
 .kr-d .kr-m, .kr-d .kr-sw { position: relative; }
+/* lapisan GPU sendiri: goyang dan kamera cukup digeser kompositor, gambar berbayangan tidak digambar ulang tiap frame */
+.kr-d .kr-sw, .kr-stage .kr-m, .kr-cam { will-change: transform; }
 .kr-d img { display: block; width: 100%; height: auto; }
 .kr-d img.flip { transform: scaleX(-1); }
 .kr-sw { transform-origin: 50% 100%; }
