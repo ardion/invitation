@@ -280,7 +280,8 @@
       gsap.utils.toArray('#kr-stage ' + d[0]).forEach(function (el) {
         var x = 0, y = 0, n = el;
         while (n && n !== world) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
-        layers.push({ el: el, z: d[1], o: (fx - x) + 'px ' + (fy - y) + 'px' });
+        layers.push({ el: el, z: d[1] });
+        gsap.set(el, { transformOrigin: (fx - x) + 'px ' + (fy - y) + 'px' });
       });
     });
   }
@@ -288,9 +289,10 @@
     var c = C0 * (1 - cam.p) + 0.3 * cam.s;
     layers.forEach(function (l) {
       var k = l.z - c, sc = k > 0 ? l.z / k : 99;
-      /* masih di belakang kamera atau terlalu dekat: belum tampak, lalu muncul pelan saat skala turun dari 5 ke 2.5 */
-      var a = l.z === 1 ? 1 : gsap.utils.clamp(0, 1, (5 - sc) / 2.5);
-      gsap.set(l.el, { scale: Math.min(sc, 8), autoAlpha: a, transformOrigin: l.o, force3D: true });
+      /* masih di belakang kamera atau terlalu dekat: belum tampak, lalu muncul pelan saat skala turun dari 4 ke 2.
+         Dibatasi 4x karena tanpa lapisan GPU tiap frame menggambar ulang gambar seukuran skala itu (berat di HP). */
+      var a = l.z === 1 ? 1 : gsap.utils.clamp(0, 1, (4 - sc) / 2);
+      gsap.set(l.el, { scale: Math.min(sc, 4), autoAlpha: a, force3D: true });
     });
   }
   function stageTl() {
