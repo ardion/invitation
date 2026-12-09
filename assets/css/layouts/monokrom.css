@@ -13,6 +13,7 @@
 /* foto latar penuh: pembungkus diam, gambar di dalamnya yang bergerak */
 .mk-bg { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
 .mk-bg i { position: absolute; inset: -4%; background: center / cover no-repeat; }
+.mk-hero .mk-bg i + i { opacity: 0; }
 .mk-bg.dim::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,.35), rgba(10,10,10,.6) 55%, rgba(10,10,10,.75)); }
 .mk-bg.blur i { filter: blur(3px); inset: -10%; }
 .mk-bg.blur::after { content: ""; position: absolute; inset: 0; background: rgba(30,30,30,.45); }

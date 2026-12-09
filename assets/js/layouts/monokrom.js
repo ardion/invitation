@@ -65,7 +65,7 @@
 
     return '' +
       '<div class="sg-cover mk-cover" id="cover">' +
-        '<div class="mk-slides" aria-hidden="true">' + ['berdua', 'berdua-2', 'momen-3'].map(function (k) { return '<i style="background-image:url(' + P + k + '.jpg)"></i>'; }).join('') + '</div>' +
+        '<div class="mk-slides" aria-hidden="true"><i style="background-image:url(' + P + 'berdua.jpg)"></i></div>' +
         '<div class="mk-cover-in">' +
           '<p class="mk-of">The Wedding Of</p><h1 class="mk-cover-nm">' + names + '</h1><p class="mk-cover-d">' + e.long + '</p>' +
           '<div class="mk-to"><div class="sg-to">Kepada Yth.</div><div class="sg-guest" id="guest-name">' + c.guest + '</div></div>' +
@@ -73,7 +73,8 @@
         '</div>' +
       '</div>' +
       '<main class="sg mk" id="inv">' +
-        '<section class="mk-sec mk-hero">' + bg(P + 'momen-1.jpg', 'dim') +
+        '<section class="mk-sec mk-hero"><div class="mk-bg dim" aria-hidden="true">' +
+          ['momen-1', 'berdua-2', 'momen-3'].map(function (k) { return '<i style="background-image:url(' + P + k + '.jpg)"></i>'; }).join('') + '</div>' +
           '<div class="mk-hero-in"><p class="mk-of">The Wedding Of</p><h1 class="mk-hero-nm">' + names + '</h1>' +
           '<p class="mk-hero-q">“Dua hati yang dipertemukan dengan cara-Nya, kini berjanji melangkah bersama dalam satu ikatan.”</p>' +
           '<div class="mk-cd">' + c.parts.countdown + '</div>' +
@@ -110,19 +111,11 @@
       '</main>';
   };
 
-  /* sampul: foto berganti silang dengan zoom pelan; isi naik halus */
+  /* sampul: satu foto diam dengan zoom pelan; isi naik halus */
   L.intro = function () {
     if (!motion()) return;
     run(function () {
-      var sl = gsap.utils.toArray('.mk-slides i');
-      gsap.set(sl, { autoAlpha: 0 }); gsap.set(sl[0], { autoAlpha: 1 });
-      sl.forEach(function (s) { gsap.fromTo(s, { scale: 1.12 }, { scale: 1, duration: 9, ease: 'none', repeat: -1, yoyo: true }); });
-      /* satu putaran: tiap 4,5 detik foto berikutnya muncul; diulang terus */
-      var tl = gsap.timeline({ repeat: -1 });
-      sl.forEach(function (s, i) {
-        var t = 4.5 * (i + 1);
-        tl.to(s, { autoAlpha: 0, duration: 1.6, ease: 'sine.inOut' }, t).to(sl[(i + 1) % sl.length], { autoAlpha: 1, duration: 1.6, ease: 'sine.inOut' }, t);
-      });
+      gsap.fromTo('.mk-slides i', { scale: 1.12 }, { scale: 1, duration: 9, ease: 'none', repeat: -1, yoyo: true });
       gsap.from('.mk-cover-in > *', { y: 22, autoAlpha: 0, duration: 1, stagger: 0.14, ease: 'power3.out', delay: 0.3 });
     });
   };
@@ -142,6 +135,13 @@
     if (!motion()) return;
     run(function () {
       L.watchCommon();
+      /* layar Save The Date: foto berganti silang tiap 4,5 detik, diulang terus */
+      var sl = gsap.utils.toArray('.mk-hero .mk-bg i'), tl = gsap.timeline({ repeat: -1, delay: 2.5 });
+      gsap.set(sl, { autoAlpha: 0 }); gsap.set(sl[0], { autoAlpha: 1 });
+      if (sl.length > 1) sl.forEach(function (s, i) {
+        var t = 4.5 * (i + 1);
+        tl.to(s, { autoAlpha: 0, duration: 1.6, ease: 'sine.inOut' }, t).to(sl[(i + 1) % sl.length], { autoAlpha: 1, duration: 1.6, ease: 'sine.inOut' }, t);
+      });
       /* foto hero & penutup bernapas: zoom pelan bolak-balik */
       gsap.to('.mk-hero .mk-bg i', { scale: 1, duration: 10, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2.8 });
       gsap.fromTo('.mk-end .mk-bg i', { scale: 1 }, { scale: 1.12, duration: 12, ease: 'sine.inOut', yoyo: true, repeat: -1 });
