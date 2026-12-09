@@ -304,10 +304,13 @@
     if (!motion()) return instant(done);
     run(function () {
       stageIn();
-      var a = camAt(STOPS[0]), W = window.innerWidth, H = window.innerHeight;
-      /* titik foto panel kiri di dinding sampul, lalu geser supaya foto itu ke tengah layar */
+      var a = camAt(STOPS[0]), b = pinBox(), W = b.W, H = b.H;
+      /* titik foto panel kiri di dinding sampul, digeser ke titik yang sama di panggung (bukan tengah jendela:
+         di laptop panggung hanya kolom 480px dan kameranya bisa tertahan tepi dinding) */
       var cw = document.querySelector('.gc-cv-world').getBoundingClientRect();
       var ax = cw.left + 0.168 * cw.width, ay = cw.top + 0.5 * cw.height;
+      var pin = document.querySelector('.gc-pin').getBoundingClientRect(), ww = document.querySelector('.gc-wall .gc-world');
+      var tx = pin.left + a.x + STOPS[0].fx * ww.offsetWidth * a.scale, ty = pin.top + a.y + STOPS[0].fy * ww.offsetHeight * a.scale;
       gsap.timeline({ onComplete: done })
         .to('.gc-swipe', { autoAlpha: 0, y: -10, duration: 0.3 }, 0)
         .to('.gc-cloud, .cv-rose', { autoAlpha: 0, xPercent: 60, duration: 0.9, ease: 'power2.in' }, 0)
@@ -315,7 +318,7 @@
         /* geser kiri: lapis dekat bergeser paling jauh ke kanan (paralaks) */
         .to('.gc-cv-garden', { xPercent: 85, yPercent: 30, duration: 1.7, ease: 'power2.inOut' }, 0.1)
         .to('.gc-cv-hang', { xPercent: 70, yPercent: -25, duration: 1.7, ease: 'power2.inOut' }, 0.1)
-        .to('.gc-cv-world', { transformOrigin: '16.8% 50%', x: W / 2 - ax, y: H * 0.56 - ay, scale: 1.9, duration: 1.8, ease: 'power2.inOut' }, 0.1)
+        .to('.gc-cv-world', { transformOrigin: '16.8% 50%', x: tx - ax, y: ty - ay, scale: 1.9, duration: 1.8, ease: 'power2.inOut' }, 0.1)
         /* panggung mengambil alih di posisi foto yang sama, kupu-kupu panggung melanjutkan dari titik temu */
         .fromTo('.gc-wall .gc-world', { scale: a.scale * 0.92, x: a.x + W * 0.04, y: a.y + H * 0.03 }, { scale: a.scale, x: a.x, y: a.y, duration: 1.2, ease: 'power2.out' }, 1.5)
         .to('#cover', { autoAlpha: 0, duration: 0.45 }, 1.6)
