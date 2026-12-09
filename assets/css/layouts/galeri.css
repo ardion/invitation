@@ -9,7 +9,8 @@
 /* lapis-lapis sampul: makin besar data-d makin dekat ke kamera */
 .gc-cover { touch-action: none; background: linear-gradient(#CFC5B8 0 22%, #F3EEE6 22%); color: #263040; }
 .gc-dp { position: absolute; inset: 0; pointer-events: none; }
-.gc-cv-world { position: absolute; left: 50%; top: 17svh; height: 66svh; aspect-ratio: 2000 / 1522; transform-origin: 50% 45%; translate: -50% 0; }
+/* dipusatkan dengan margin, bukan translate: GSAP mengambil alih translate CSS ke x miliknya, lalu x itu tertimpa saat zoom membuka */
+.gc-cv-world { position: absolute; left: 50%; top: 17svh; height: 66svh; aspect-ratio: 2000 / 1522; margin-left: calc(66svh * 2000 / 1522 / -2); transform-origin: 50% 45%; }
 .gc-cv-world img { display: block; width: 100%; height: 100%; filter: blur(.6px); }
 /* sampul: lampu gantung di tengah atas, berayun dari kaitnya; cincin kaitnya tersembunyi di atas layar */
 .gc-pl.lampu { left: 0; right: 0; width: max-content; margin-inline: auto; top: -6px; height: calc(var(--lamp) - 20px); transform-origin: 50% 0; }
