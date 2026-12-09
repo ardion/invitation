@@ -151,6 +151,9 @@ button { font: inherit; cursor: pointer; }
 .music.show { display: inline-flex; }
 .music.on svg { animation: spin 4s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+/* status memuat tombol Kirim ucapan; dipakai semua template */
+.pbtn[aria-busy=true] { cursor: progress; opacity: .85; }
+.pbtn-spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin .8s linear infinite; flex: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }

@@ -238,7 +238,9 @@
         wishes.unshift({ n: n, h: h, u: u || '—' }); draw(); form.reset();
         return thanks('Terima kasih, ucapanmu sudah tampil di bawah.');
       }
-      btn.disabled = true;
+      var label = btn.innerHTML;
+      btn.disabled = true; btn.setAttribute('aria-busy', 'true');
+      btn.innerHTML = '<span class="pbtn-spin" aria-hidden="true"></span>Mengirim…';
       fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: 'ucapan', slug: slug, n: n, h: h, u: u }) })
         .then(function (r) { return r.json(); })
         .then(function (d) {
@@ -248,7 +250,7 @@
           thanks(u ? 'Terima kasih, ucapanmu sudah tampil di bawah.' : 'Terima kasih, konfirmasi kehadiranmu sudah kami terima.');
         })
         .catch(function () { thanks('Belum terkirim. Periksa koneksi internet, lalu tekan Kirim ucapan lagi.'); })
-        .then(function () { btn.disabled = false; });
+        .then(function () { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.innerHTML = label; });
     });
 
     /* tombol salin di tiap kartu rekening (kelas .copy, nomor di .rek-no pada kartu yang sama) */
