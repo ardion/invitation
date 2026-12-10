@@ -142,6 +142,19 @@ Ilustrasi buatan pengguna sendiri lewat proyek Google Stitch "Hero Section Anima
 | bunga.png | Rangkaian bunga sudut (tertanam di kode Stitch) | Milik pengguna (Stitch) |
 | gunungan.png | Gunungan emas (tertanam di kode Stitch) | Milik pengguna (Stitch) |
 
+## merak/ (template Taman Merak)
+
+Ilustrasi buatan pengguna sendiri lewat proyek Google Stitch "Design Replica", layar "Undangan Pernikahan — Dio Ahmad & Leviana" (milik pengguna, diambil 10 Desember 2026). Desain Stitch itu dibuat pengguna dari video undangan vendor lain, lalu diubah pengguna. Atas permintaan pengguna, tata letak, warna, dan huruf mengikuti desain Stitch miliknya; gerak pembuka mengikuti video acuan dari pengguna, ditulis ulang tanpa aset vendor. Foto pasangan dari Stitch tidak dipakai karena tampak seperti foto asli; demo memakai `delima/`.
+
+| Berkas | Isi | Olahan |
+|---|---|---|
+| merak-badan.png, merak-ekor.png, merak-kepala.png | Burung merak bertengger di dahan pakis | Satu gambar dipecah menjadi badan, ekor, dan kepala dengan topeng bertepi lembut, supaya ekor dan kepala bisa digerakkan dari sendinya. Bintik di bawah gambar dipotong. PNG palet. |
+| buket.png | Buket mawar dan pakis berpita | Dikecilkan, PNG palet |
+| bingkai.jpg | Kartu zamrud berbingkai mawar | Hanya bagian dalam kartu; meja dan kain di sekitar kartu (tampak seperti foto) dibuang |
+| lukisan.jpg | Lukisan merak di antara mawar | Hanya bagian dalam kartu; kertas dan latar di sekitarnya dibuang |
+| gunungan.jpg | Kartu zamrud dengan ginkgo emas, mawar, dan gunungan | Dikecilkan |
+| tekstur.jpg | Serat linen dari bidang polos kartu ginkgo dan gunungan (sumber yang sama dengan gunungan.jpg) | Hanya bidang polos tanpa hiasan; cahaya diratakan, serat dipertegas, diwarnai hijau zamrud, dicerminkan 2x2 agar menyambung |
+
 ## delima/ (foto contoh pasangan untuk demo)
 
 Foto pasangan fiktif hasil AI (Google Gemini), dibuat oleh pengguna dan dibagikan lewat folder Google Drive "invitationimage" (diambil 9 Desember 2026). Hanya dipakai sebagai foto contoh pasangan di demo, bukan sebagai hiasan. Foto dipotong ke rasio slot dan dikompres. Foto yang memuat teks (papan "Welcome", "Save the date", kartu undangan) atau wajah yang berbeda dari pasangan utama tidak dipakai.
