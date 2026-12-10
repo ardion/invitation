@@ -8,7 +8,7 @@
      sepasang merak naik di sudut bawah, salam muncul.
    Hiasan hidup: merak dipecah badan, ekor, dan kepala (ekor berayun dari pangkal, kepala mematuk dari leher),
      foto lengkung mendekat dan menjauh pelan, buket mawar bawah bernapas.
-   Gerak isi: bagian masuk bertahap saat digulir, foto bulat membesar pelan, garis kisah tumbuh mengikuti gulir,
+   Gerak isi: judul bagian tertulis dari kiri ke kanan, bagian masuk bertahap saat digulir, foto bulat membesar pelan, garis kisah tumbuh mengikuti gulir,
      foto Momen Kami membesar dari dalam bingkai, bilah navigasi bawah menandai bagian yang sedang dibaca.
    ========================================================= */
 (function (UK) {
@@ -95,7 +95,7 @@
         '</div></section>' +
         /* 2. mempelai */
         '<section class="mr-sec" id="mr-mempelai">' +
-          '<h2 class="mr-script mr-h" data-rv>' + (pair ? 'Mempelai' : 'Yang Berbahagia') + '</h2>' +
+          '<h2 class="mr-script mr-h">' + (pair ? 'Mempelai' : 'Yang Berbahagia') + '</h2>' +
           '<p class="mr-lead" data-rv>Kami nantikan kehadiran para keluarga dan sahabat untuk menjadi saksi di hari yang bahagia.</p>' +
           '<div class="mr-wide" data-rv><i style="background-image:url(' + P + 'berdua.jpg)" role="img" aria-label="Foto berdua"></i></div>' +
           '<p class="mr-lead mr-verse" data-rv>' + c.q.text + (c.q.src ? '<br><b>' + c.q.src + '</b>' : '') + '</p>' +
@@ -103,26 +103,26 @@
         /* 3. hari pernikahan dan acara */
         '<section class="mr-sec" id="mr-acara">' +
           '<div class="mr-medal" data-rv><i style="background-image:url(' + A + 'lukisan.jpg)"></i></div>' +
-          '<h2 class="mr-script mr-h" data-rv>Hari Pernikahan</h2>' +
+          '<h2 class="mr-script mr-h">Hari Pernikahan</h2>' +
           '<p class="mr-lead" data-rv>Perjalanan Kita Bersama Dimulai di Sini</p>' +
           '<p class="mr-date" data-rv>' + e.long + '</p>' +
           '<div class="mr-cd" data-rv>' + c.parts.countdown + '</div>' + events + '</section>' +
         /* 4. kisah kami */
-        (e.story ? '<section class="mr-sec mr-kisah"><h2 class="mr-script mr-h" data-rv>' + S.TITLES.story + '</h2>' +
+        (e.story ? '<section class="mr-sec mr-kisah"><h2 class="mr-script mr-h">' + S.TITLES.story + '</h2>' +
           '<div class="mr-line"><i class="mr-line-l" aria-hidden="true"></i>' +
           S.story(c, 'mr', function (x, i) { return '<div class="mr-st-ph"><i style="background-image:url(' + P + 'kisah-' + (i + 1) + '.jpg)" role="img" aria-label="Foto kisah ' + (i + 1) + '"></i></div>'; }) +
           '</div></section>' : '') +
         /* 5. momen kami */
-        '<section class="mr-sec" id="mr-momen"><h2 class="mr-script mr-h" data-rv>' + S.TITLES.moments + '</h2>' +
+        '<section class="mr-sec" id="mr-momen"><h2 class="mr-script mr-h">' + S.TITLES.moments + '</h2>' +
           '<div class="mr-gal">' + gal + '</div>' +
           '<blockquote class="mr-card mr-quote" data-rv><span aria-hidden="true">&ldquo;</span><p>' + c.q.text + '</p>' + (c.q.src ? '<cite>' + c.q.src + '</cite>' : '') + '</blockquote></section>' +
         /* 6. ucapan */
         '<section class="mr-sec" id="mr-rsvp"><div class="mr-card mr-rsvp">' +
-          '<p class="mr-label" data-rv>Konfirmasi Kehadiran</p><h2 class="mr-script mr-h" data-rv>Ucapan &amp; Doa</h2>' +
+          '<p class="mr-label" data-rv>Konfirmasi Kehadiran</p><h2 class="mr-script mr-h">Ucapan &amp; Doa</h2>' +
           '<p class="mr-lead" data-rv>Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>' +
           '<div data-rv>' + c.parts.rsvp + '</div></div></section>' +
         /* 7. kirim hadiah: kartu rekening tampil setelah tombol ditekan */
-        (banks.length ? '<section class="mr-sec" id="mr-hadiah"><h2 class="mr-script mr-h" data-rv>Kirim Hadiah</h2>' +
+        (banks.length ? '<section class="mr-sec" id="mr-hadiah"><h2 class="mr-script mr-h">Kirim Hadiah</h2>' +
           '<p class="mr-lead" data-rv>Doa restu Anda adalah hadiah terbaik. Bila ingin berbagi tanda kasih, dapat melalui:</p>' +
           '<button class="mr-pill" id="mr-gift-btn" type="button" aria-expanded="false" aria-controls="mr-gift-box" data-rv>' + UK.icon('gift', 18) + 'Kirim Kado Spesial</button>' +
           '<div id="mr-gift-box" hidden>' + gift + '</div></section>' : '') +
@@ -218,6 +218,11 @@
       birdLife();
       L.watchCommon();
       var at = function (el, start) { return { trigger: el, start: start || 'top 85%', once: true }; };
+      /* judul bagian tertulis dari kiri ke kanan seperti digoreskan pena, sambil naik sedikit */
+      gsap.utils.toArray('.mr-h').forEach(function (h) {
+        gsap.fromTo(h, { clipPath: 'inset(-30% 100% -30% -5%)', y: 14 },
+          { clipPath: 'inset(-30% -5% -30% -5%)', y: 0, duration: 1.6, ease: 'power2.inOut', scrollTrigger: at(h, 'top 88%') });
+      });
       /* foto bulat dan medali membesar pelan dari dalam bingkainya */
       gsap.utils.toArray('.mr-round i, .mr-medal i, .mr-wide i').forEach(function (p) {
         gsap.fromTo(p, { scale: 1.25 }, { scale: 1, duration: 1.8, ease: 'power2.out', scrollTrigger: at(p.parentNode) });
