@@ -31,6 +31,7 @@ Baris pertama adalah nama kolom (persis seperti di bawah). Contoh lengkap: `docs
 | `tanggal` | Format `2027-01-23` | `2027-01-23` |
 | `akad`, `resepsi` | Jam. Kosong = acara itu tidak tampil. | `08.00 WIB` |
 | `tempat` | Lokasi. Dipakai juga untuk tombol Google Maps. | `Gedung Kenanga, Yogyakarta` |
+| `tempat_akad`, `tempat_resepsi` | Opsional, bila Akad dan Resepsi beda tempat. Tiap acara lalu tampil dengan tempat dan tombol peta sendiri. Kosong = pakai `tempat`. | `Masjid Agung Al-Azhar, Jakarta` |
 | `rekening` | Semua rekening dan dompet digital dalam satu sel: `Bank \| nomor \| nama`, antar rekening dipisah `;`. Jumlah bebas. Kosong = bagian Tanda kasih tidak tampil. | `BNI \| 0947 5362 3893 \| Diky Pratama; DANA \| 0812 3456 7890 \| Diky Pratama`<br>Dompet digital: `DANA \| 0812 3456 7890 \| Diky Pratama; OVO \| 0813 2222 3333 \| Sri P; GoPay \| 0857 4444 5555 \| Sri P`. Isi nomor HP yang terdaftar. |
 | `kisah1_tahun`, `kisah1_judul`, `kisah1_isi` | Babak Kisah Kami (sampai `kisah3_`, sama dengan jumlah foto kisah). Kosong = bagian Kisah Kami tidak tampil. | `2019`, `Pertama bertemu`, `...` |
 

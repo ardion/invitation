@@ -44,8 +44,8 @@
         '<figcaption><h3>' + UK.esc(p.n) + '</h3><p>' + UK.esc(p.d) + '</p></figcaption></figure>';
     }).join(pair ? '<p class="dl-amp" aria-hidden="true">&amp;</p>' : '');
     var evs = e.events.map(function (v) {
-      return '<div class="dl-ev" data-rv>' + corner('peoni-1', 'tr', '46%') + '<h3>' + v.n + '</h3><p>' + UK.icon('calendar', 16) + e.long + '</p><p>' + UK.icon('clock', 16) + v.t + '</p>' +
-        '<a class="dl-btn sm" href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 16) + 'Lihat lokasi</a></div>';
+      return '<div class="dl-ev" data-rv>' + corner('peoni-1', 'tr', '46%') + '<h3>' + v.n + '</h3><p>' + UK.icon('calendar', 16) + e.long + '</p><p>' + UK.icon('clock', 16) + v.t + '</p>' + (e.split ? '<p class="evw-p">' + UK.icon('map', 16) + ' ' + UK.esc(v.p) + '</p>' : '') +
+        '<a class="dl-btn sm" href="' + v.map + '" target="_blank" rel="noopener">' + UK.icon('map', 16) + 'Lihat lokasi</a></div>';
     }).join('');
     var gal = '';
     for (var i = 1; i <= 6; i++) gal += '<figure class="dl-g g' + i + '" data-ph style="background-image:url(' + P + 'momen-' + i + '.jpg)"></figure>';
@@ -81,7 +81,7 @@
           S.story(c, 'dl', function (x, i) { return '<div class="dl-st-ph" style="background-image:url(' + P + 'kisah-' + (i + 1) + '.jpg)"></div>'; }) + '</section>' : '') +
         '<section class="dl-band dl-cd-band"><h2 class="dl-h light" data-rv>Menuju hari bahagia</h2><div class="dl-cd" data-rv>' + c.parts.countdown + '</div></section>' +
         '<section class="dl-sec dl-paper"><h2 class="dl-h" data-rv>Waktu &amp; tempat</h2>' + evs +
-          '<p class="dl-place" data-rv>' + UK.icon('map', 18) + '<span>' + UK.esc(e.place) + '</span></p></section>' +
+          (e.split ? '' : '<p class="dl-place" data-rv>' + UK.icon('map', 18) + '<span>' + UK.esc(e.place) + '</span></p>') + '</section>' +
         '<section class="dl-band dl-gal-band">' + crane('c4') + '<h2 class="dl-h light" data-rv>' + S.TITLES.moments + '</h2><div class="dl-gal">' + gal + '</div></section>' +
         '<section class="dl-sec dl-paper"><h2 class="dl-h" data-rv>Ucapan &amp; doa</h2><div data-rv>' + c.parts.rsvp + '</div></section>' +
         '<section class="dl-sec dl-paper alt"><h2 class="dl-h" data-rv>Tanda kasih</h2>' +

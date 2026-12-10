@@ -110,7 +110,7 @@
     var evs = e.events.map(function (v, i) {
       return (i ? '<div class="kr-divider" aria-hidden="true">' + deco('sirih.png', 'sir l') + deco('sirih.png', 'sir r', 1) + '</div>' : '') +
         '<article class="kr-ev ' + (i % 2 ? 'r' : 'l') + '"><h3>' + v.n + '</h3><p class="kr-ev-t">' + e.long + ' &middot; ' + v.t + '</p>' +
-        '<p class="kr-ev-p">' + UK.esc(e.place) + '</p><a class="kr-btn sm" href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 16) + 'Google Maps</a></article>';
+        '<p class="kr-ev-p">' + UK.esc(v.p) + '</p><a class="kr-btn sm" href="' + v.map + '" target="_blank" rel="noopener">' + UK.icon('map', 16) + 'Google Maps</a></article>';
     }).join('');
     var times = e.events.map(function (v) { return v.n + ': ' + v.t; }).join(' &middot; ');
     var gal = '';

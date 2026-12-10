@@ -159,3 +159,7 @@ button { font: inherit; cursor: pointer; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   .rv { opacity: 1; transform: none; }
 }
+
+/* tempat per acara (UK.sg.where): hanya muncul bila Akad dan Resepsi beda tempat; ikut warna dan rata teks template */
+.evw-p { margin: 10px 0 0; font-size: 15px; line-height: 1.5; }
+.evw-map { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

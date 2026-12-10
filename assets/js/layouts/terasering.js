@@ -45,7 +45,7 @@
       },
       amp: '<div class="tr-amp" data-rv>&amp;</div>',
       event: function (v) {
-        return '<div class="tr-ev" data-rv><h3>' + v.n + '</h3><p>' + UK.icon('calendar', 16) + e.long + '</p><p>' + UK.icon('clock', 16) + v.t + '</p></div>';
+        return '<div class="tr-ev" data-rv><h3>' + v.n + '</h3><p>' + UK.icon('calendar', 16) + e.long + '</p><p>' + UK.icon('clock', 16) + v.t + '</p>' + UK.sg.where(e, v) + '</div>';
       }
     });
     return '' +

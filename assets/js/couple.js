@@ -64,8 +64,9 @@
     var pp = call(c('pria'), 'panggilan_pria'), pw = call(c('wanita'), 'panggilan_wanita');
 
     var events = [];
-    if (c('akad')) events.push({ n: 'Akad Nikah', t: c('akad') });
-    if (c('resepsi')) events.push({ n: 'Resepsi', t: c('resepsi') });
+    /* tempat_akad / tempat_resepsi opsional; kosong = pakai kolom tempat */
+    if (c('akad')) events.push({ n: 'Akad Nikah', t: c('akad'), p: c('tempat_akad') });
+    if (c('resepsi')) events.push({ n: 'Resepsi', t: c('resepsi'), p: c('tempat_resepsi') });
     if (!events.length) events.push({ n: 'Acara', t: '08.00 WIB' });
 
     /* kolom rekening: "BNI | 0947 5362 3893 | Danu Pras; DANA | 0894 ... | Sri P" (pisah ; atau baris baru), jumlah bebas.
@@ -93,7 +94,7 @@
       target: d.y + '-' + two(d.mo) + '-' + two(d.d) + 'T' + firstTime(c('akad') || c('resepsi')) + ':00+07:00',
       intro: 'untuk menghadiri acara pernikahan putra-putri kami:',
       people: [{ n: c('pria'), d: c('ortu_pria') }, { n: c('wanita'), d: c('ortu_wanita') }],
-      events: events, place: c('tempat'), banks: banks, bank: banks[0] || null, story: story.length ? story : undefined,
+      events: events, place: c('tempat') || (events[0] && events[0].p) || '', banks: banks, bank: banks[0] || null, story: story.length ? story : undefined,
       storyNoPhoto: hide.indexOf('foto-kisah') > -1,
       noGift: hide.indexOf('amplop') > -1 || !banks.length, noWishes: hide.indexOf('ucapan') > -1,
       salam: c('salam'), musik: audioUrl(c('musik'))

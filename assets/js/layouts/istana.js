@@ -133,7 +133,7 @@
     }).join(pair ? '<p class="ti-amp" aria-hidden="true">&amp;</p>' : '');
     var evs = e.events.map(function (v) {
       return '<article class="ti-ev" data-rv><h3>' + v.n + '</h3><p class="ti-ev-d">' + e.long + '</p><p class="ti-ev-t">Pukul ' + v.t + '</p>' +
-        '<p class="ti-ev-p">' + UK.esc(e.place) + '</p><a class="ti-btn sm" href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 16) + 'Lihat lokasi</a></article>';
+        '<p class="ti-ev-p">' + UK.esc(v.p) + '</p><a class="ti-btn sm" href="' + v.map + '" target="_blank" rel="noopener">' + UK.icon('map', 16) + 'Lihat lokasi</a></article>';
     }).join('');
     var gal = '';
     for (var i = 1; i <= 5; i++) gal += '<figure class="ti-g g' + i + '" style="background-image:url(' + P + 'momen-' + i + '.jpg)"></figure>';

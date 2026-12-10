@@ -21,7 +21,7 @@
         return '<figure class="tk-person" data-rv><div class="tk-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="10 9" stroke-linecap="round"/></svg><div>' + UK.portrait(c.t, i === 1) + '</div></div>' +
           '<figcaption><h3>' + UK.esc(p.n) + '</h3><p>' + UK.esc(p.d) + '</p></figcaption></figure>';
       }).join('');
-      var evs = e.events.map(function (v) { return '<div class="tk-ev" data-rv><h3>' + v.n + '</h3><p>' + UK.icon('calendar', 16) + e.long + '</p><p>' + UK.icon('clock', 16) + v.t + '</p></div>'; }).join('');
+      var evs = e.events.map(function (v) { return '<div class="tk-ev" data-rv><h3>' + v.n + '</h3><p>' + UK.icon('calendar', 16) + e.long + '</p><p>' + UK.icon('clock', 16) + v.t + '</p>' + UK.sg.where(e, v) + '</div>'; }).join('');
       var hh = (e.events[0].t.match(/\d{2}\.\d{2}/) || [''])[0];
       return '' +
         '<div class="sg-cover tk-cover" id="cover">' +
@@ -43,8 +43,8 @@
             '<p class="tk-quote" data-rv>“' + c.q.text + '”</p>' +
           '</section>' +
           '<section class="tk-sec p">' + head('Catat!', 'Kapan &amp; di mana') + evs +
-            '<p class="tk-place" data-rv>' + UK.icon('map', 18) + UK.esc(e.place) + '</p>' +
-            '<a class="pbtn" data-rv href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 18) + 'Lihat peta</a>' +
+            (e.split ? '' : '<p class="tk-place" data-rv>' + UK.icon('map', 18) + UK.esc(e.place) + '</p>' +
+            '<a class="pbtn" data-rv href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 18) + 'Lihat peta</a>') +
             '<div data-rv>' + c.parts.countdown + '</div>' +
           '</section>' +
           '<section class="tk-sec b">' + head('Cekrek', 'Galeri seru') + gallery('tk-gal') + '</section>' +

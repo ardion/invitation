@@ -5,7 +5,7 @@ window.UK = window.UK || {};
 
 /* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
    Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
-UK.version = '182';
+UK.version = '196';
 
 /* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
    Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
@@ -292,6 +292,7 @@ UK.themes = {
   songket:    { layout: 'songket',    bg: '#7a1a1c', paper: '#f6ecd9', ink: '#2a1214', accent: '#d4a63a', deep: '#1d1213', sky: '#efdcbc', shape: 'frame',    scene: 'songket',  fr: '10px', greet: SALAM },
   potret:     { layout: 'potret',     thumb: 'assets/img/delima/berdua.jpg', bg: '#2B211C', paper: '#F7F2EC', ink: '#2B211C', accent: '#9A4A30', deep: '#EADFD3', sky: '#FFFFFF', shape: 'arch', scene: 'gerbang', fr: '22px', greet: SALAM },
   monokrom:   { layout: 'monokrom',   thumb: 'assets/img/delima/berdua.jpg', bg: '#151515', paper: '#D2D0CC', ink: '#2A2A2A', accent: '#1D1D1D', deep: '#FFFFFF', sky: '#FFFFFF', shape: 'arch', scene: 'gerbang', fr: '22px', greet: SALAM },
+  majalah:    { layout: 'majalah',    thumb: 'assets/img/delima/berdua.jpg', bg: '#1F3A2E', paper: '#F2F2EE', ink: '#141414', accent: '#1F3A2E', deep: '#55584F', sky: '#E6E6DF', shape: 'arch', scene: 'gerbang', fr: '3px', greet: SALAM },
   'potret-malam': { layout: 'potret', thumb: 'assets/img/delima/berdua.jpg', bg: '#141210', paper: '#141210', ink: '#EFE6D8', accent: '#D9C29A', deep: '#2C2722', sky: '#1E1B18', shape: 'arch', scene: 'gerbang', fr: '22px', greet: SALAM },
   prada:      { layout: 'prada',      thumb: 'assets/img/pawiwahan/bingkai.jpg', bg: '#31170a', paper: '#fff8f6', ink: '#1f1b19', accent: '#c59b5f', deep: '#173839', sky: '#f5ece9', shape: 'gunungan', scene: 'joglo', fr: '50%', greet: SALAM },
   istana:     { layout: 'istana',     thumb: 'assets/img/istana/istana.png', bg: '#702430', paper: '#FEF9F2', ink: '#1D1C18', accent: '#C5A059', deep: '#8E3B46', sky: '#F8F3EC', shape: 'arch', scene: 'gerbang', fr: '200px 200px 14px 14px', greet: SALAM },
@@ -329,6 +330,7 @@ UK.templates = [
   { id: 'layar-kelir', shot: 1,     name: 'Layar Kelir',       sec: 'adat',     cat: 'Adat Jawa',   events: ['Pernikahan'],                price: 150, theme: 'kelir',      quote: 'islam' },
   { id: 'potret-terang', ready: 1, shot: 1, name: 'Segel Gading', sec: 'modern', cat: 'Modern', events: ['Pernikahan'], price: 70, theme: 'potret', quote: 'islam', badge: 'Lite' },
   { id: 'bingkai-abu', ready: 1, shot: 1, name: 'Bingkai Abu', sec: 'modern', cat: 'Modern', events: ['Pernikahan'], price: 150, theme: 'monokrom', quote: 'islam', badge: 'Baru' },
+  { id: 'edisi-kita', name: 'Edisi Kita', sec: 'modern', cat: 'Modern', events: ['Pernikahan'], price: 150, theme: 'majalah', quote: 'islam', badge: 'Baru' },
   { id: 'potret-malam', ready: 1, shot: 1,  name: 'Segel Jelaga',  sec: 'modern', cat: 'Modern', events: ['Pernikahan'], price: 70, theme: 'potret-malam', quote: 'islam', badge: 'Lite' },
   { id: 'pawiwahan-prada', ready: 1, shot: 1, name: 'Pawiwahan Prada',   sec: 'adat',     cat: 'Adat Jawa',   events: ['Pernikahan'],                price: 150, theme: 'prada',      quote: 'islam', badge: 'Baru' },
   { id: 'tirai-keraton', ready: 1, shot: 1,   name: 'Tirai Keraton',     sec: 'adat',     cat: 'Adat Jawa',   events: ['Pernikahan'],                price: 150, theme: 'keraton',    quote: 'islam', badge: 'Baru' },

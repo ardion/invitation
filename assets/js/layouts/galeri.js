@@ -80,12 +80,12 @@
     }
     STOPS.push({ l: 'sofa', fx: 0.5, fy: 0.5, z: 1, sx: 0.5, sy: 0.5, html:
       '<div class="gc-glass-txt"><p class="gc-k">Hari bahagia kami</p><p class="gc-long">' + e.long + '</p>' +
-      '<div class="gc-cd">' + c.parts.countdown + '</div><p class="gc-place">' + UK.esc(e.place) + '</p>' +
-      '<a class="gc-btn sm" href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 16) + 'Lihat lokasi</a></div>' });
+      '<div class="gc-cd">' + c.parts.countdown + '</div>' + (e.split ? '' : '<p class="gc-place">' + UK.esc(e.place) + '</p>' +
+      '<a class="gc-btn sm" href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 16) + 'Lihat lokasi</a>') + '</div>' });
 
     var stops = STOPS.map(function (s, i) { return '<div class="gc-stop s' + i + ' on-' + s.l + '">' + s.html + '</div>'; }).join('');
     var evs = e.events.map(function (v, i) {
-      return '<article class="gc-ev" data-rv><span class="gc-ev-no">' + (i + 1) + '</span><div><h3>' + v.n + '</h3><p>' + e.long + ', pukul ' + v.t + '</p></div></article>';
+      return '<article class="gc-ev" data-rv><span class="gc-ev-no">' + (i + 1) + '</span><div><h3>' + v.n + '</h3><p>' + e.long + ', pukul ' + v.t + '</p>' + UK.sg.where(e, v) + '</div></article>';
     }).join('');
     var gal = '';
     for (var i = 2; i <= 6; i++) gal += '<figure class="gc-g g' + i + '" style="background-image:url(' + P + 'momen-' + i + '.jpg)"></figure>';
@@ -133,8 +133,8 @@
         /* acara: gading, daftar bernomor + mawar di sudut */
         '<section class="gc-sec ivory gc-events">' + plant('mawar', 'rose bl') + plant('mawar', 'rose br', 1) +
           '<h2 class="gc-h" data-rv>Waktu &amp; tempat</h2><div class="gc-evs">' + evs + '</div>' +
-          '<p class="gc-place2" data-rv>' + UK.esc(e.place) + '</p>' +
-          '<a class="gc-btn" data-rv href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 18) + 'Buka Google Maps</a></section>' +
+          (e.split ? '' : '<p class="gc-place2" data-rv>' + UK.esc(e.place) + '</p>' +
+          '<a class="gc-btn" data-rv href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 18) + 'Buka Google Maps</a>') + '</section>' +
         /* momen kami: satu foto besar berbingkai ukir, sisanya kisi */
         '<section class="gc-sec dusk gc-gal-sec">' + petals(6) + '<h2 class="gc-h" data-rv>' + S.TITLES.moments + '</h2>' +
           '<div class="gc-gal-main" data-rv>' + framed(P + 'momen-1.jpg', 'Momen utama') + '</div><div class="gc-gal">' + gal + '</div></section>' +

@@ -99,8 +99,8 @@
         '<figcaption data-rv><h3>' + UK.esc(p.n) + '</h3><p>' + UK.esc(p.d) + '</p></figcaption></figure>';
     }).join(pair ? '<p class="pp-amp" aria-hidden="true">&amp;</p>' : '');
     var evs = e.events.map(function (v) {
-      return '<article class="pp-ev" data-rv><h3>' + v.n + '</h3><p class="pp-mono">' + e.long + '</p><p class="pp-mono">' + v.t + '</p>' +
-        '<a class="pp-btn sm" href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 16) + 'Lihat lokasi</a></article>';
+      return '<article class="pp-ev" data-rv><h3>' + v.n + '</h3><p class="pp-mono">' + e.long + '</p><p class="pp-mono">' + v.t + '</p>' + (e.split ? '<p class="evw-p">' + UK.icon('map', 16) + ' ' + UK.esc(v.p) + '</p>' : '') +
+        '<a class="pp-btn sm" href="' + v.map + '" target="_blank" rel="noopener">' + UK.icon('map', 16) + 'Lihat lokasi</a></article>';
     }).join('');
     var gal = '';
     for (var i = 1; i <= 5; i++) gal += '<figure class="pp-g g' + i + '" data-ph style="background-image:url(' + P + 'momen-' + i + '.jpg)"></figure>';
@@ -149,7 +149,7 @@
         /* 6. acara: gelap dengan bingkai emas */
         '<section class="pp-dark pp-acara">' + frame('soft') +
           '<h2 class="pp-h light" data-rv>Waktu &amp; tempat</h2>' + evs +
-          '<p class="pp-place" data-rv>' + UK.icon('map', 18) + '<span>' + UK.esc(e.place) + '</span></p></section>' +
+          (e.split ? '' : '<p class="pp-place" data-rv>' + UK.icon('map', 18) + '<span>' + UK.esc(e.place) + '</span></p>') + '</section>' +
         /* 7. momen kami */
         '<section class="pp-sec pp-gal-sec">' + bflies(2) + '<h2 class="pp-h" data-rv>' + S.TITLES.moments + '</h2><div class="pp-gal">' + gal + '</div></section>' +
         '<section class="pp-sec alt"><h2 class="pp-h" data-rv>Ucapan &amp; doa</h2><div data-rv>' + c.parts.rsvp + '</div></section>' +

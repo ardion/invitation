@@ -67,7 +67,7 @@
         '<figcaption><h3>' + UK.esc(p.n) + '</h3><p>' + UK.esc(p.d) + '</p></figcaption>', i % 2 ? 'r' : 'l');
     });
     var evs = e.events.map(function (v, i) {
-      return '<div class="gp-tent ' + (i % 2 ? 'r' : 'l') + '" data-rv><h3>' + v.n + '</h3><p>' + e.long + '</p><p class="gp-time">' + v.t + '</p></div>';
+      return '<div class="gp-tent ' + (i % 2 ? 'r' : 'l') + '" data-rv><h3>' + v.n + '</h3><p>' + e.long + '</p><p class="gp-time">' + v.t + '</p>' + UK.sg.where(e, v) + '</div>';
     }).join('');
     var g1 = ['monet-iris.jpg|20% 20%', 'monet-iris.jpg|70% 15%', 'monet-iris.jpg|40% 60%'], g2 = ['monet-iris.jpg|80% 70%', 'monet-iris.jpg|15% 85%'];
     var gl = function (list, off) {
@@ -102,8 +102,8 @@
         (e.story ? '<section class="gp-sec gp-linen alt gp-story">' + dflies(1, 'story') + '<h2 class="gp-h" data-rv>' + S.TITLES.story + '</h2>' +
           S.story(c, 'gp', function (x, i) { return card(photo('Foto ' + (i + 1)), (i % 2 ? 'r' : 'l') + ' st'); }) + '</section>' : '') +
         '<section class="gp-sec gp-night">' + lights(7, 26) + flies(10, 'night') + '<h2 class="gp-h" data-rv>Kapan &amp; di mana</h2>' + evs +
-          '<p class="gp-place" data-rv>' + UK.icon('map', 18) + '<span>' + UK.esc(e.place) + '</span></p>' +
-          '<a class="pbtn light" data-rv href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 18) + 'Lihat lokasi</a>' +
+          (e.split ? '' : '<p class="gp-place" data-rv>' + UK.icon('map', 18) + '<span>' + UK.esc(e.place) + '</span></p>' +
+          '<a class="pbtn light" data-rv href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 18) + 'Lihat lokasi</a>') +
           '<div class="gp-cd" data-rv>' + c.parts.countdown + '</div>' +
         '</section>' +
         '<section class="gp-sec gp-linen gp-moments">' + dflies(1, 'moments') + '<h2 class="gp-h" data-rv>' + S.TITLES.moments + '</h2>' + hanging(gl(g1, 1)) + hanging(gl(g2, 4)) + '</section>' +

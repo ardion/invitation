@@ -42,7 +42,7 @@
       },
       amp: '<div class="sk-amp" data-rv>&amp;</div>',
       event: function (v) {
-        return '<div class="sk-ev" data-rv><h3>' + v.n + '</h3><p>' + e.long + '</p><p>' + v.t + '</p></div>';
+        return '<div class="sk-ev" data-rv><h3>' + v.n + '</h3><p>' + e.long + '</p><p>' + v.t + '</p>' + UK.sg.where(e, v) + '</div>';
       }
     });
     return '' +

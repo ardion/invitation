@@ -51,7 +51,7 @@
         '<figcaption><h3>' + UK.esc(p.n) + '</h3><p>' + UK.esc(p.d) + '</p></figcaption></figure>';
     }).join(pair ? '<div class="nh-amp" data-rv>' + star('tiny') + '</div>' : '');
     var evs = e.events.map(function (v) {
-      return '<div class="nh-ev" data-rv>' + star() + '<h3>' + v.n + '</h3><p>' + e.long + '</p><p class="nh-time">' + v.t + '</p></div>';
+      return '<div class="nh-ev" data-rv>' + star() + '<h3>' + v.n + '</h3><p>' + e.long + '</p><p class="nh-time">' + v.t + '</p>' + UK.sg.where(e, v) + '</div>';
     }).join('');
     var gal = ['masjid-ghoree.jpg|50% 50%', 'masjid-lengkung.jpg|50% 35%', 'masjid-ghoree.jpg|14% 50%', 'masjid-lengkung.jpg|20% 80%'].map(function (g, i) {
       var p = g.split('|');
@@ -87,8 +87,8 @@
         (e.story ? '<section class="nh-sec nh-soft nh-story">' + BAND + '<h2 class="nh-h" data-rv>' + S.TITLES.story + '</h2>' +
           S.story(c, 'nh', function (x, i) { return mihrab(photo('Foto ' + (i + 1)), 'tiny'); }) + '</section>' : '') +
         '<section class="nh-sec nh-tile">' + '<h2 class="nh-h" data-rv>Waktu &amp; Tempat</h2>' + evs +
-          '<p class="nh-place" data-rv>' + UK.icon('map', 18) + '<span>' + UK.esc(e.place) + '</span></p>' +
-          '<a class="pbtn" data-rv href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 18) + 'Buka Google Maps</a>' +
+          (e.split ? '' : '<p class="nh-place" data-rv>' + UK.icon('map', 18) + '<span>' + UK.esc(e.place) + '</span></p>' +
+          '<a class="pbtn" data-rv href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 18) + 'Buka Google Maps</a>') +
           '<div class="nh-cd" data-rv>' + c.parts.countdown + '</div>' +
         '</section>' +
         '<section class="nh-sec">' + BAND + '<h2 class="nh-h" data-rv>' + S.TITLES.moments + '</h2><div class="nh-gal">' + gal + '</div></section>' +

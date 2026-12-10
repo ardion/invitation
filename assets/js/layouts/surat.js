@@ -17,7 +17,7 @@
           '<figcaption><h3>' + UK.esc(p.n) + '</h3><p>' + UK.esc(p.d) + '</p></figcaption></figure>';
       }).join(pair ? '<div class="sr-amp" data-rv>&amp;</div>' : '');
       var agenda = e.events.map(function (v) {
-        return '<div class="sr-row" data-rv><b>' + v.n + '</b><span>' + e.long + '</span><span>' + v.t + '</span></div>';
+        return '<div class="sr-row" data-rv><b>' + v.n + '</b><span>' + e.long + '</span><span>' + v.t + '</span>' + UK.sg.where(e, v) + '</div>';
       }).join('');
       return '' +
         '<div class="sg-cover sr-cover" id="cover">' +
@@ -43,8 +43,8 @@
           '</section>' +
           '<section class="sr-sec">' + head('02', pair ? 'Mempelai' : 'Yang Berbahagia') + '<div class="sr-people">' + people + '</div></section>' +
           '<section class="sr-sec">' + head('03', 'Agenda') + agenda +
-            '<p class="sr-place" data-rv>' + UK.icon('map', 18) + UK.esc(e.place) + '</p>' +
-            '<a class="pbtn" data-rv href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 18) + 'Buka Google Maps</a>' +
+            (e.split ? '' : '<p class="sr-place" data-rv>' + UK.icon('map', 18) + UK.esc(e.place) + '</p>' +
+            '<a class="pbtn" data-rv href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 18) + 'Buka Google Maps</a>') +
             '<div data-rv>' + c.parts.countdown + '</div>' +
           '</section>' +
           '<section class="sr-sec">' + head('04', 'Galeri') + gallery('sr-gal') + '</section>' +

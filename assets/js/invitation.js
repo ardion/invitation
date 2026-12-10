@@ -62,6 +62,11 @@
       return;
     }
     var e = couple ? couple.e : UK.sample[tpl.events[0]], q = UK.quotes[tpl.quote], jw = !!t.jawa;
+    var maps = function (place) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place || ''); };
+    var mapUrl = maps(e.place);
+    /* tiap acara punya tempat (v.p) dan link peta (v.map) sendiri; e.split = Akad dan Resepsi di tempat berbeda */
+    e.events.forEach(function (v) { v.p = v.p || e.place; v.map = maps(v.p); });
+    e.split = e.events.some(function (v) { return v.p !== e.events[0].p; });
     stopMusic(); clearInterval(cdTimer); if (io) io.disconnect();
     document.title = couple ? 'Undangan Pernikahan ' + e.names.join(' & ') : tpl.name + ' · Demo Undangan · ' + UK.config.brand;
     document.body.classList.add('locked');
@@ -83,9 +88,8 @@
         '<div class="person rv"><div class="arch' + (jw ? ' gebyok' : '') + '">' + (jw ? UK.medal(t.accent) : '') + UK.portrait(t, i === 1) + '</div><h3>' + UK.esc(p.n) + '</h3><p>' + UK.esc(p.d) + '</p></div>';
     }).join('');
     var evs = e.events.map(function (v) {
-      return '<div class="ev rv"><h3>' + v.n + '</h3><div class="row">' + UK.icon('calendar', 16) + e.long + '</div><div class="row">' + UK.icon('clock', 16) + v.t + '</div></div>';
+      return '<div class="ev rv"><h3>' + v.n + '</h3><div class="row">' + UK.icon('calendar', 16) + e.long + '</div><div class="row">' + UK.icon('clock', 16) + v.t + '</div>' + UK.sg.where(e, v) + '</div>';
     }).join('');
-    var mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.place);
     var orderUrl = UK.wa('Halo ' + UK.config.brand + ', saya mau pesan template "' + tpl.name + '".');
     var showBar = !couple && params.get('live') !== '1';
 
@@ -171,8 +175,8 @@
 
         '<section class="sec s-paper">' + B +
           '<h2 class="s-title rv"><span class="script">Save the date</span>Waktu &amp; Tempat</h2>' + evs +
-          '<div class="place rv">' + UK.icon('map', 18) + '<span>' + UK.esc(e.place) + '</span></div>' +
-          '<a class="pbtn rv" href="' + mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 18) + 'Buka Google Maps</a>' +
+          (e.split ? '' : '<div class="place rv">' + UK.icon('map', 18) + '<span>' + UK.esc(e.place) + '</span></div>' +
+          '<a class="pbtn rv" href="' + mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 18) + 'Buka Google Maps</a>') +
           '<div class="rv">' + parts.countdown + '</div>' +
         '</section>' +
 

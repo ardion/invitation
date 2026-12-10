@@ -44,8 +44,8 @@
         '<p class="mk-ev-day">' + dp.day + '</p><p class="mk-ev-d">' + dp.d + '</p><p class="mk-ev-my">' + dp.my + '</p>' +
         '<p class="mk-ev-t">Pukul ' + v.t + '</p>' +
         '<span class="mk-ev-ic" aria-hidden="true">' + UK.icon('map', 26) + '</span>' +
-        '<p class="mk-ev-at">Bertempat di:<br>' + place + '</p>' +
-        '<a class="mk-btn" href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 16) + 'Lihat Lokasi</a></div>';
+        '<p class="mk-ev-at">Bertempat di:<br>' + UK.esc(v.p) + '</p>' +
+        '<a class="mk-btn" href="' + v.map + '" target="_blank" rel="noopener">' + UK.icon('map', 16) + 'Lihat Lokasi</a></div>';
     }).join('');
     var strip = [1, 2, 3, 4, 5, 6].map(function (i) { return ph(P + 'momen-' + i + '.jpg', 'Momen ' + i, 'strip'); }).join('');
     /* judul babak ditaruh di atas foto; tanpa foto (sembunyikan: foto-kisah) judul tampil di badan kartu */

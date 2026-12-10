@@ -75,8 +75,8 @@
     }).join('');
     var events = e.events.map(function (v) {
       return '<div class="lt-card lt-ev" data-rv><p class="lt-eye sm">' + v.n + '</p><h3>' + e.long + '</h3>' +
-        '<p class="lt-mono">' + v.t + '</p><p class="lt-place">' + place + '</p>' +
-        '<div class="lt-row"><a class="lt-btn solid sm" href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 16) + 'Buka peta</a>' +
+        '<p class="lt-mono">' + v.t + '</p><p class="lt-place">' + UK.esc(v.p) + '</p>' +
+        '<div class="lt-row"><a class="lt-btn solid sm" href="' + v.map + '" target="_blank" rel="noopener">' + UK.icon('map', 16) + 'Buka peta</a>' +
         '<a class="lt-btn sm" href="' + calUrl(e) + '" target="_blank" rel="noopener">' + UK.icon('calendar', 16) + 'Simpan</a></div></div>';
     }).join('');
     var bab = ['I', 'II', 'III', 'IV', 'V', 'VI'], k = 0;

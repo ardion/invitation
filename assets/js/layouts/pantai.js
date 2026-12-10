@@ -61,7 +61,7 @@
     }).join('');
     var evs = e.events.map(function (v) {
       var hh = (v.t.match(/\d{2}\.\d{2}/) || [''])[0];
-      return '<div class="pt-ev" data-rv><span class="pt-time">' + hh + '</span><div><h3>' + v.n + '</h3><p>' + e.long + '</p><p>' + v.t + '</p></div></div>';
+      return '<div class="pt-ev" data-rv><span class="pt-time">' + hh + '</span><div><h3>' + v.n + '</h3><p>' + e.long + '</p><p>' + v.t + '</p>' + UK.sg.where(e, v) + '</div></div>';
     }).join('');
     var slides = ['laut-senja.jpg|14% 50%', 'pantai-selatan.jpg|25% 50%', 'laut-tenang.jpg|62% 50%', 'pantai-selatan.jpg|88% 40%', 'laut-tenang.jpg|20% 70%'].map(function (g, i) {
       var p = g.split('|');
@@ -103,8 +103,8 @@
         waves('#efe4d3', '#1d2b40') +
         '<section class="pt-sec pt-sea">' +
           '<h2 class="pt-h" data-rv>Waktu dan tempat</h2>' + evs +
-          '<p class="pt-place" data-rv>' + UK.icon('map', 18) + '<span>' + UK.esc(e.place) + '</span></p>' +
-          '<a class="pbtn light" data-rv href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 18) + 'Buka Google Maps</a>' +
+          (e.split ? '' : '<p class="pt-place" data-rv>' + UK.icon('map', 18) + '<span>' + UK.esc(e.place) + '</span></p>' +
+          '<a class="pbtn light" data-rv href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 18) + 'Buka Google Maps</a>') +
           '<div class="pt-cd" data-rv>' + c.parts.countdown + '</div>' +
         '</section>' +
         waves('#1d2b40', '#efe4d3') +

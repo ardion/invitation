@@ -61,12 +61,19 @@
     });
   }
 
+  /* Tempat per acara. Hanya tampil bila Akad dan Resepsi beda tempat (e.split, diisi invitation.js);
+     bila sama, template menampilkan satu tempat bersama seperti biasa. Gaya: .evw-p / .evw-map di invitation.css. */
+  function where(e, v) {
+    if (!e.split) return '';
+    return '<p class="evw-p">' + UK.icon('map', 16) + ' ' + UK.esc(v.p) + '</p>' +
+      '<a class="evw-map" href="' + v.map + '" target="_blank" rel="noopener">Lihat lokasi ' + v.n + '</a>';
+  }
   function namesOf(e, amp) { return e.names.length > 1 ? e.names[0] + amp + e.names[1] : e.names[0]; }
   function initials(e) { return e.names.map(function (n) { return n.charAt(0); }).join(e.names.length > 1 ? '&' : ''); }
   function evRows(e, cls) {
     return e.events.map(function (v, i) {
       return '<div class="' + cls + '" data-rv><span class="no">' + ['I', 'II', 'III', 'IV'][i] + '</span><h3>' + v.n + '</h3>' +
-        '<p>' + UK.icon('calendar', 16) + e.long + '</p><p>' + UK.icon('clock', 16) + v.t + '</p></div>';
+        '<p>' + UK.icon('calendar', 16) + e.long + '</p><p>' + UK.icon('clock', 16) + v.t + '</p>' + where(e, v) + '</div>';
     }).join('');
   }
   function gallery(cls) {
@@ -97,7 +104,7 @@
     };
     var amp = o.amp !== undefined ? o.amp : '<div class="' + p + '-amp" data-rv>&amp;</div>';
     var event = o.event || function (v) {
-      return '<div class="' + p + '-ev" data-rv><h3>' + v.n + '</h3><p>' + UK.icon('calendar', 16) + e.long + '</p><p>' + UK.icon('clock', 16) + v.t + '</p></div>';
+      return '<div class="' + p + '-ev" data-rv><h3>' + v.n + '</h3><p>' + UK.icon('calendar', 16) + e.long + '</p><p>' + UK.icon('clock', 16) + v.t + '</p>' + where(e, v) + '</div>';
     };
     var sec = function (k, inner) { return '<section class="' + p + '-sec ' + p + '-' + k + '">' + inner + '</section>'; };
     return {
@@ -107,8 +114,8 @@
         '<p class="' + p + '-lead" data-rv>' + c.t.greet + '. Dengan memohon rahmat Tuhan Yang Maha Esa, kami mengundang Bapak/Ibu/Saudara/i ' + e.intro + '</p>' +
         e.people.map(person).join(pair ? amp : '')),
       events: sec('events', head('events', T.events) + e.events.map(event).join('') +
-        '<p class="' + p + '-place" data-rv>' + UK.icon('map', 18) + '<span>' + UK.esc(e.place) + '</span></p>' +
-        '<a class="pbtn" data-rv href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 18) + 'Buka Google Maps</a>' +
+        (e.split ? '' : '<p class="' + p + '-place" data-rv>' + UK.icon('map', 18) + '<span>' + UK.esc(e.place) + '</span></p>' +
+        '<a class="pbtn" data-rv href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 18) + 'Buka Google Maps</a>') +
         '<div class="' + p + '-cd" data-rv>' + c.parts.countdown + '</div>'),
       gallery: sec('gallery', head('gallery', T.gallery) + gallery(p + '-gal')),
       rsvp: sec('rsvp', head('rsvp', T.rsvp) + '<div data-rv>' + c.parts.rsvp + '</div>'),
@@ -132,6 +139,6 @@
 
   UK.layouts = UK.layouts || {};
   UK.sg = { run: run, kill: kill, motion: motion, instant: instant, reveal: reveal, splitIn: splitIn, drawOn: drawOn,
-            namesOf: namesOf, initials: initials, evRows: evRows, gallery: gallery, common: common, blocks: blocks, story: story,
+            where: where, namesOf: namesOf, initials: initials, evRows: evRows, gallery: gallery, common: common, blocks: blocks, story: story,
             TITLES: { story: 'Kisah Kami', moments: 'Momen Kami' } };
 })(window.UK);

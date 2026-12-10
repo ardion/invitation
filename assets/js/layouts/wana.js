@@ -76,7 +76,7 @@
       return '<figure class="wn-person" data-rv><div class="wn-gebyok">' + photo(pair ? (i ? 'Foto mempelai wanita' : 'Foto mempelai pria') : 'Foto', 'g') + '</div><h3>' + UK.esc(p.n) + '</h3><p>' + UK.esc(p.d) + '</p></figure>';
     }).join(pair ? '<div class="wn-amp" data-rv>&amp;</div>' : '');
     var evs = e.events.map(function (v) {
-      return '<div class="wn-ev" data-rv><h3>' + v.n + '</h3><p>' + UK.icon('calendar', 16) + e.long + '</p><p>' + UK.icon('clock', 16) + v.t + '</p></div>';
+      return '<div class="wn-ev" data-rv><h3>' + v.n + '</h3><p>' + UK.icon('calendar', 16) + e.long + '</p><p>' + UK.icon('clock', 16) + v.t + '</p>' + UK.sg.where(e, v) + '</div>';
     }).join('');
     var names3 = e.names.length > 1 ? '<span>' + e.names[0] + '</span><span class="amp">&amp;</span><span>' + e.names[1] + '</span>' : '<span>' + e.names[0] + '</span>';
     var gal = ['jendela.jpg|20% 30%', 'hutan.jpg|80% 40%', 'hutan.jpg|10% 70%', 'jendela.jpg|70% 20%', 'hutan.jpg|45% 55%'].map(function (g, i) {
@@ -118,8 +118,8 @@
         (e.story ? '<section class="wn-cream wn-story"><header class="wn-head" data-rv><span class="script">Perjalanan kami</span><h2>' + S.TITLES.story + '</h2></header>' +
           S.story(c, 'wn', function (x, i) { return '<div class="wn-st-ph">' + photo('Foto ' + (i + 1), 'g') + '</div>'; }) + '</section>' : '') +
         '<section class="wn-taupe">' + '<header class="wn-head" data-rv><span class="script">Save the date</span><h2>Waktu &amp; Tempat</h2></header>' + evs +
-          '<p class="wn-place" data-rv>' + UK.icon('map', 18) + UK.esc(e.place) + '</p>' +
-          '<a class="pbtn light" data-rv href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 18) + 'Buka Google Maps</a>' +
+          (e.split ? '' : '<p class="wn-place" data-rv>' + UK.icon('map', 18) + UK.esc(e.place) + '</p>' +
+          '<a class="pbtn light" data-rv href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 18) + 'Buka Google Maps</a>') +
           '<div data-rv>' + c.parts.countdown + '</div>' + ORN +
         '</section>' +
         '<section class="wn-cream"><header class="wn-head" data-rv><span class="script">Kenangan indah</span><h2>' + S.TITLES.moments + '</h2></header><div class="wn-gal">' + gal + '</div></section>' +

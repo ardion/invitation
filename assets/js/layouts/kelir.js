@@ -52,8 +52,8 @@
             '<p class="kl-lead" data-rv>' + c.t.greet + '.<br>Dengan memohon rahmat Tuhan Yang Maha Esa, kami mengundang Bapak/Ibu/Saudara/i ' + e.intro + '</p>' + people +
           '</section>' +
           '<section class="kl-sec kl-alt">' + head('III', 'Wekdal', 'Waktu &amp; Tempat') + evRows(e, 'kl-ev') +
-            '<p class="kl-place" data-rv>' + UK.icon('map', 18) + UK.esc(e.place) + '</p>' +
-            '<a class="pbtn" data-rv href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 18) + 'Buka Google Maps</a>' +
+            (e.split ? '' : '<p class="kl-place" data-rv>' + UK.icon('map', 18) + UK.esc(e.place) + '</p>' +
+            '<a class="pbtn" data-rv href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 18) + 'Buka Google Maps</a>') +
             '<div data-rv>' + c.parts.countdown + '</div>' +
           '</section>' +
           '<section class="kl-sec">' + head('IV', 'Pepeling', 'Galeri') + gallery('kl-gal') + '</section>' +
