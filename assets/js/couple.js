@@ -117,7 +117,8 @@
   /* Lagu latar: link berbagi Google Drive (siapa saja yang punya link boleh melihat) atau URL https file audio */
   function audioUrl(v) {
     var m = /drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/.exec(v);
-    if (m) return 'https://drive.google.com/uc?export=download&id=' + m[1];
+    /* Drive menolak <audio> dari situs lain, jadi diputar lewat proksi api/lagu.js */
+    if (m) return '/api/lagu?id=' + m[1];
     return /^https:\/\/\S+$/.test(v) ? v : '';
   }
   function photos(c) {

@@ -320,7 +320,7 @@
     if (btn) { btn.classList.add('on'); btn.setAttribute('aria-pressed', 'true'); btn.setAttribute('aria-label', 'Matikan musik'); btn.innerHTML = UK.icon('music', 20); }
   }
   function startMusic() {
-    var btn = document.getElementById('music'), src = couple && couple.e.musik;
+    var btn = document.getElementById('music'), src = (couple && couple.e.musik) || (pick().cat !== 'Adat Jawa' && UK.config.lagu);
     if (src) {
       /* lagu klien dari kolom musik; elemen disimpan supaya lanjut dari posisi terakhir */
       stopMusic();

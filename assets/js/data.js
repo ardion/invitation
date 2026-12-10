@@ -5,7 +5,7 @@ window.UK = window.UK || {};
 
 /* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
    Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
-UK.version = '217';
+UK.version = '218';
 
 /* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
    Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
@@ -269,6 +269,9 @@ UK.config = {
   /* Data pasangan dibaca per slug lewat guestApi (?a=pasangan), bukan CSV publik, supaya data klien lain
      tidak bisa diunduh. sheetUrl hanya cadangan untuk uji lokal: 'docs/contoh-pasangan.csv'. */
   sheetUrl: '',
+  /* Lagu latar bawaan untuk template selain Adat Jawa: berkas di Drive pemilik (link terbuka), diputar lewat api/lagu.js.
+     Kolom musik pasangan tetap didahulukan. */
+  lagu: '/api/lagu?id=10-MeLMfK2RsJ5d6TmmWMS8VqyNhpv07W',
   /* Web app Apps Script (docs/apps-script/tamu.gs): data pasangan, daftar tamu klien, ucapan & kehadiran.
      Kosong = undangan /<slug> memakai sheetUrl, dan buat-link-tamu.html hanya menyimpan di perangkat klien. */
   guestApi: 'https://script.google.com/macros/s/AKfycbx9F16LKruDAd7KWyfXepehrStgmGmqptTCfXCDKffVVkEmVQfFB4kSX211uiULTrKrDw/exec'
