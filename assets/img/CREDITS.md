@@ -151,9 +151,8 @@ Ilustrasi buatan pengguna sendiri lewat proyek Google Stitch "Design Replica", l
 | merak-badan.png, merak-ekor.png, merak-kepala.png | Burung merak bertengger di dahan pakis | Satu gambar dipecah menjadi badan, ekor, dan kepala dengan topeng bertepi lembut, supaya ekor dan kepala bisa digerakkan dari sendinya. Bintik di bawah gambar dipotong. PNG palet. |
 | buket.png | Buket mawar dan pakis berpita | Dikecilkan, PNG palet |
 | bingkai.jpg | Kartu zamrud berbingkai mawar | Hanya bagian dalam kartu; meja dan kain di sekitar kartu (tampak seperti foto) dibuang |
-| lukisan.jpg | Lukisan merak di antara mawar | Hanya bagian dalam kartu; kertas dan latar di sekitarnya dibuang |
-| gunungan.jpg | Kartu zamrud dengan ginkgo emas, mawar, dan gunungan | Dikecilkan |
-| tekstur.jpg | Serat linen dari bidang polos kartu ginkgo dan gunungan (sumber yang sama dengan gunungan.jpg) | Hanya bidang polos tanpa hiasan; cahaya diratakan, serat dipertegas, diwarnai hijau zamrud, dicerminkan 2x2 agar menyambung |
+| lukisan.jpg | Lukisan merak di antara mawar (medali Acara dan latar kartu penutup) | Hanya bagian dalam kartu; kertas dan latar di sekitarnya dibuang |
+| tekstur.jpg | Serat linen dari bidang polos kartu zamrud ginkgo dan gunungan di desain Stitch (kartunya sendiri tidak dipakai) | Hanya bidang polos tanpa hiasan; cahaya diratakan, serat dipertegas, diwarnai hijau zamrud, dicerminkan 2x2 agar menyambung |
 
 ## delima/ (foto contoh pasangan untuk demo)
 

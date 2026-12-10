@@ -126,8 +126,8 @@
           '<p class="mr-lead" data-rv>Doa restu Anda adalah hadiah terbaik. Bila ingin berbagi tanda kasih, dapat melalui:</p>' +
           '<button class="mr-pill" id="mr-gift-btn" type="button" aria-expanded="false" aria-controls="mr-gift-box" data-rv>' + UK.icon('gift', 18) + 'Kirim Kado Spesial</button>' +
           '<div id="mr-gift-box" hidden>' + gift + '</div></section>' : '') +
-        /* penutup: kartu ginkgo dan gunungan */
-        '<footer class="mr-end"><div class="mr-card mr-end-card" data-rv><div class="mr-end-bg" aria-hidden="true"><i style="background-image:url(' + A + 'gunungan.jpg)"></i></div>' +
+        /* penutup: kartu di atas lukisan merak */
+        '<footer class="mr-end"><div class="mr-card mr-end-card" data-rv><div class="mr-end-bg" aria-hidden="true"><i style="background-image:url(' + A + 'lukisan.jpg)"></i></div>' +
           '<div class="mr-end-in"><p class="mr-lead">Atas kehadiran dan doa restunya, kami ucapkan terima kasih. Kami yang berbahagia, keluarga besar kedua mempelai.</p>' +
           '<h2 class="mr-script mr-names">' + names + '</h2>' + family + '</div></div>' +
           '<small class="sg-credit">Dibuat dengan ' + UK.config.brand + '</small></footer>' +
