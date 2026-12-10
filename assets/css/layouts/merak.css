@@ -42,10 +42,11 @@
   -webkit-mask-image: linear-gradient(#000 50%, transparent); mask-image: linear-gradient(#000 50%, transparent); }
 .mr-ph i { position: absolute; inset: 0; background-size: cover; background-position: 50% 30%; }
 .mr-ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(13,31,25,0) 45%, rgba(13,31,25,.7)); }
-.mr-greet { position: relative; z-index: 6; max-width: 420px; padding: 330px 22px 250px; }
+/* jarak ikut tinggi layar, supaya di HP (layar pendek) merak dan buket tetap terlihat di layar pertama */
+.mr-greet { position: relative; z-index: 6; max-width: 420px; padding: clamp(190px, 33svh, 330px) 22px clamp(180px, 31svh, 250px); }
 .mr-greet h2, .mr-greet p { text-shadow: 0 1px 10px rgba(8,20,16,.9); }
 .mr-greet p { margin-top: 14px; font: 400 15px/1.7 'Lato', sans-serif; color: #F5F2EB; }
-.mr-bird { position: absolute; z-index: 4; bottom: -2%; width: min(46%, 190px); aspect-ratio: 560 / 725; pointer-events: none; }
+.mr-bird { position: absolute; z-index: 4; bottom: -2%; width: min(46%, 190px, 25svh); aspect-ratio: 560 / 725; pointer-events: none; }
 .mr-bird.l { left: -14%; }
 .mr-bird.r { right: -14%; }
 .mr-bird-in { position: absolute; inset: 0; }
@@ -53,7 +54,7 @@
 .mr-bird-in img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .mr-bird .ekor { transform-origin: 49% 46.6%; }
 .mr-bird .kepala { transform-origin: 77% 33%; }
-.mr-bk { position: absolute; z-index: 5; left: 0; right: 0; bottom: -10px; width: 58%; margin: 0 auto; pointer-events: none; }
+.mr-bk { position: absolute; z-index: 5; left: 0; right: 0; bottom: -10px; width: min(58%, 36svh); margin: 0 auto; pointer-events: none; }
 .mr-bk img { display: block; width: 100%; height: auto; }
 
 /* 2. mempelai */
