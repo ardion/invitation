@@ -63,9 +63,6 @@
         '<button class="mr-pill copy" type="button">' + UK.icon('copy', 16) + '<span>Salin nomor</span></button></div>';
     }).join('');
 
-    var family = pair ? '<div class="mr-fam">' + e.people.map(function (p, i) {
-      return '<div><p class="mr-fam-h">Keluarga Besar</p><p class="mr-fam-n">' + UK.esc(e.names[i] || p.n) + '</p><p class="mr-small">' + UK.esc(p.d) + '</p></div>';
-    }).join('') + '</div>' : '';
 
     var nav = [['mr-salam', 'mail', 'Salam'], ['mr-mempelai', 'users', 'Mempelai'], ['mr-acara', 'calendar', 'Acara'],
       ['mr-momen', 'image', 'Momen'], ['mr-rsvp', 'message', 'Ucapan'], banks.length ? ['mr-hadiah', 'gift', 'Hadiah'] : null]
@@ -129,7 +126,7 @@
         /* penutup: kartu di atas lukisan merak */
         '<footer class="mr-end"><div class="mr-card mr-end-card" data-rv><div class="mr-end-bg" aria-hidden="true"><i style="background-image:url(' + A + 'lukisan.jpg)"></i></div>' +
           '<div class="mr-end-in"><p class="mr-lead">Atas kehadiran dan doa restunya, kami ucapkan terima kasih. Kami yang berbahagia, keluarga besar kedua mempelai.</p>' +
-          '<h2 class="mr-script mr-names">' + names + '</h2>' + family + '</div></div>' +
+          '<h2 class="mr-script mr-names">' + names + '</h2></div></div>' +
           '<small class="sg-credit">Dibuat dengan ' + UK.config.brand + '</small></footer>' +
         '<nav class="mr-nav" aria-label="Navigasi bagian">' + nav + '</nav>' +
       '</main>';

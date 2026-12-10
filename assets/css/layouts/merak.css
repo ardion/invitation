@@ -126,15 +126,12 @@
 .mr .mr-end { position: relative; padding: 24px 16px 40px; background: transparent; }
 .mr-end-card { position: relative; overflow: hidden; max-width: 420px; margin: 0 auto; }
 .mr-end-bg { position: absolute; inset: 0; overflow: hidden; }
-.mr-end-bg i { position: absolute; inset: 0; background-size: cover; background-position: 50% 50%; }
+/* jangkar atas: kepala merak selalu terlihat walau kartu pendek */
+.mr-end-bg i { position: absolute; inset: 0; background-size: cover; background-position: 50% 0; transform-origin: 50% 0; }
 .mr-end-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 85% 42% at 50% 44%, rgba(8,20,16,.82), rgba(8,20,16,.35) 85%); }
 .mr-end-in { position: relative; z-index: 2; padding: 120px 18px 220px; }
 .mr-end-in .mr-lead { color: #F5F2EB; }
 .mr-names { margin: 12px 0 18px; font-size: 44px; line-height: 1.15; }
-.mr-fam { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.mr-fam-h { font: 600 20px 'Cormorant Garamond', serif; color: #F5F2EB; }
-.mr-fam-n { margin: 4px 0; font: 700 12px 'Lato', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #E5C281; }
-.mr-fam .mr-small { font-size: 13px; }
 .mr-end .sg-credit { margin-top: 22px; color: #D3CEC4; opacity: 1; }
 
 /* bilah navigasi bawah */
