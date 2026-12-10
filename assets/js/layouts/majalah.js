@@ -209,6 +209,10 @@
   };
 
   L.watch = function () {
+    /* contoh isian di form Surat Pembaca (markup form dari invitation.js, jadi diisi di sini) */
+    var rn = document.getElementById('rn'), ru = document.getElementById('ru');
+    if (rn) rn.placeholder = 'Nama Anda';
+    if (ru) ru.placeholder = 'Tulis ucapan dan doa untuk kami';
     if (!motion()) return;
     run(function () {
       L.watchCommon();

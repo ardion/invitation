@@ -180,12 +180,16 @@
 
 /* ---------- surat pembaca ---------- */
 .mj .mj-pembaca { background: #E6E6DF; }
-.mj .form { gap: 16px; font-family: 'Figtree', sans-serif; }
-.mj .form label { font: 600 14px 'Figtree', sans-serif; color: var(--ink); }
-.mj .form input, .mj .form select, .mj .form textarea { min-height: 46px; padding: 10px 2px; border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0; background: transparent; font: 400 16px 'Figtree', sans-serif; color: var(--ink); }
-.mj .form textarea { min-height: 90px; }
-.mj .form input:focus-visible, .mj .form select:focus-visible, .mj .form textarea:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-.mj .form .pbtn { align-self: flex-start; min-height: 46px; padding: 0 22px; border-radius: 3px; background: var(--green); color: #F2F2EE; font: 600 15px 'Figtree', sans-serif; }
+.mj .form { gap: 18px; margin-top: 6px; padding: 24px 20px 22px; border: 1px solid var(--ink); border-radius: 3px; background: #FBFBF8; font-family: 'Figtree', sans-serif; }
+.mj .form label { display: block; margin-bottom: 8px; font: 600 14px 'Figtree', sans-serif; color: var(--ink); }
+.mj .form input, .mj .form select, .mj .form textarea { width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 14px; border: 1px solid #BDBDB4; border-radius: 3px;
+  background: #F2F2EE; font: 400 16px 'Figtree', sans-serif; color: var(--ink); -webkit-appearance: none; appearance: none; }
+.mj .form input::placeholder, .mj .form textarea::placeholder { color: #6F7268; }
+.mj .form select { padding-right: 42px; background: #F2F2EE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23141414' stroke-width='1.6'/%3E%3C/svg%3E") right 16px center / 12px 8px no-repeat; }
+.mj .form textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
+.mj .form input:focus, .mj .form select:focus, .mj .form textarea:focus { border-color: var(--green); }
+.mj .form input:focus-visible, .mj .form select:focus-visible, .mj .form textarea:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+.mj .form .pbtn { width: 100%; justify-content: center; min-height: 50px; margin-top: 4px; padding: 0 22px; border-radius: 3px; background: var(--green); color: #F2F2EE; font: 600 15px 'Figtree', sans-serif; }
 .mj .form .ok { color: var(--green); }
 .mj .wishes { gap: 0; margin-top: 26px; }
 .mj .wish { display: flex; flex-direction: column-reverse; padding: 16px 0; border-top: 1px solid #BDBDB4; border-radius: 0; background: none; font: italic 400 17px/1.55 'Fraunces', serif; color: var(--ink); }
