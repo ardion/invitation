@@ -5,7 +5,7 @@ window.UK = window.UK || {};
 
 /* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
    Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
-UK.version = '196';
+UK.version = '197';
 
 /* Naikkan setiap kali file JS/CSS diubah, supaya browser tamu mengambil versi baru.
    Samakan juga dengan ?v= di demo.html, index.html, katalog.html. */
@@ -330,7 +330,7 @@ UK.templates = [
   { id: 'layar-kelir', shot: 1,     name: 'Layar Kelir',       sec: 'adat',     cat: 'Adat Jawa',   events: ['Pernikahan'],                price: 150, theme: 'kelir',      quote: 'islam' },
   { id: 'potret-terang', ready: 1, shot: 1, name: 'Segel Gading', sec: 'modern', cat: 'Modern', events: ['Pernikahan'], price: 70, theme: 'potret', quote: 'islam', badge: 'Lite' },
   { id: 'bingkai-abu', ready: 1, shot: 1, name: 'Bingkai Abu', sec: 'modern', cat: 'Modern', events: ['Pernikahan'], price: 150, theme: 'monokrom', quote: 'islam', badge: 'Baru' },
-  { id: 'edisi-kita', name: 'Edisi Kita', sec: 'modern', cat: 'Modern', events: ['Pernikahan'], price: 150, theme: 'majalah', quote: 'islam', badge: 'Baru' },
+  { id: 'edisi-kita', ready: 1, shot: 1, name: 'Edisi Kita', sec: 'modern', cat: 'Modern', events: ['Pernikahan'], price: 150, theme: 'majalah', quote: 'islam', badge: 'Baru' },
   { id: 'potret-malam', ready: 1, shot: 1,  name: 'Segel Jelaga',  sec: 'modern', cat: 'Modern', events: ['Pernikahan'], price: 70, theme: 'potret-malam', quote: 'islam', badge: 'Lite' },
   { id: 'pawiwahan-prada', ready: 1, shot: 1, name: 'Pawiwahan Prada',   sec: 'adat',     cat: 'Adat Jawa',   events: ['Pernikahan'],                price: 150, theme: 'prada',      quote: 'islam', badge: 'Baru' },
   { id: 'tirai-keraton', ready: 1, shot: 1,   name: 'Tirai Keraton',     sec: 'adat',     cat: 'Adat Jawa',   events: ['Pernikahan'],                price: 150, theme: 'keraton',    quote: 'islam', badge: 'Baru' },
