@@ -73,8 +73,18 @@
 .mj-ar { margin: 0 0 16px; font: 400 21px/2 'Amiri', serif; text-align: right; }
 .mj-pull-q { margin: 0; font: italic 300 23px/1.45 'Fraunces', serif; }
 .mj-pull cite { display: block; margin-top: 12px; font: 500 13px 'Figtree', sans-serif; font-style: normal; opacity: .85; }
-.mj-sign { margin: 0; font-size: 15px; }
-.mj-sign em { display: block; margin-top: 4px; font: italic 400 30px/1.2 'Fraunces', serif; }
+.mj-sign { margin-top: 8px; padding-top: 22px; border-top: 1px solid rgba(242,242,238,.35); }
+.mj-sign p { margin: 0; font-size: 15px; }
+.mj-sign .mj-sign-n { margin-top: 6px; font: italic 300 44px/1.1 'Fraunces', serif; font-variation-settings: 'opsz' 144; letter-spacing: -.01em; }
+.mj-sign-l { display: block; width: 120px; height: 1.5px; margin-top: 12px; background: #F2F2EE; }
+
+/* Dari Kami Berdua: latar foto pasangan diwarnai hijau botol (duotone) dan digelapkan supaya teks terbaca */
+.mj .mj-surat { position: relative; isolation: isolate; }
+.mj-surat > :not(.mj-surat-bg) { position: relative; z-index: 1; }
+.mj-surat-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: #1F3A2E; }
+.mj-surat-bg i { position: absolute; inset: -12% 0; background: center 30% / cover no-repeat; filter: grayscale(1) contrast(1.15) brightness(.9); mix-blend-mode: luminosity; opacity: .85; }
+.mj-surat-bg::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(20,40,31,.38) 0%, rgba(20,40,31,.66) 22%, rgba(20,40,31,.74) 60%, rgba(20,40,31,.9) 100%), rgba(31,58,46,.3); }
 
 /* ---------- sosok ---------- */
 .mj-person { position: relative; }
@@ -120,6 +130,15 @@
 .mj-ev h3 { margin: 0 0 8px; font: italic 500 26px/1.15 'Fraunces', serif; }
 .mj-ev-t { margin: 0; font: 600 18px/1.4 'Figtree', sans-serif; }
 .mj-rule { flex: none; width: 1px; background: var(--ink); }
+/* Akad dan Resepsi beda tempat: baris agenda, jam besar di kiri, acara + tempat + tombol garis di kanan */
+.mj-evs.split { flex-direction: column; gap: 0; border-bottom: 1px solid var(--ink); }
+.mj-row { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 22px 0; border-top: 1px solid var(--ink); }
+.mj-row-t { margin: 0; }
+.mj-row-t b { display: block; font: 400 38px/1 'Fraunces', serif; font-variation-settings: 'opsz' 144; letter-spacing: -.02em; }
+.mj-row-t span { display: block; margin-top: 6px; font: 500 13px/1.35 'Figtree', sans-serif; color: var(--mute); }
+.mj-row h3 { margin: 0 0 4px; }
+.mj-row-p { margin: 0 0 14px; font: 400 15px/1.45 'Figtree', sans-serif; color: var(--mute); }
+.mj-btn.sm { min-height: 44px; padding: 0 14px; font-size: 14px; gap: 6px; }
 .mj-place { margin-top: 38px; padding-top: 14px; border-top: 1px solid var(--ink); }
 .mj-place-n { margin: 6px 0 20px; font: 400 23px/1.35 'Fraunces', serif; }
 

@@ -76,8 +76,13 @@
     }).join('');
 
     var events = e.events.map(function (v) {
-      return '<div class="mj-ev"><h3 data-rv>' + v.n + '</h3><p class="mj-ev-t" data-rv>' + v.t + '</p>' + (e.split ? '<div data-rv>' + UK.sg.where(e, v) + '</div>' : '') + '</div>';
-    }).join('<i class="mj-rule" aria-hidden="true"></i>');
+      if (!e.split) return '<div class="mj-ev"><h3 data-rv>' + v.n + '</h3><p class="mj-ev-t" data-rv>' + v.t + '</p></div>';
+      /* beda tempat: baris agenda ala majalah, jam besar di kiri, acara dan tempat di kanan */
+      var m = /^(\d{1,2}[.:]\d{2})\s*(.*)$/.exec(v.t) || [0, v.t, ''];
+      return '<div class="mj-ev mj-row" data-rv><p class="mj-row-t"><b>' + m[1] + '</b>' + (m[2] ? '<span>' + m[2] + '</span>' : '') + '</p>' +
+        '<div><h3>' + v.n + '</h3><p class="mj-row-p">' + UK.esc(v.p) + '</p>' +
+        '<a class="mj-btn line sm" href="' + v.map + '" target="_blank" rel="noopener">' + UK.icon('map', 15) + 'Petunjuk arah</a></div></div>';
+    }).join(e.split ? '' : '<i class="mj-rule" aria-hidden="true"></i>');
 
     var story = S.story(c, 'mj', function (x, i) { return ph(P + 'kisah-' + (i + 1) + '.jpg', 'Foto kisah ' + (i + 1), 'st'); });
 
@@ -117,6 +122,7 @@
             '<figcaption data-rv>' + plain + ', menjelang hari pernikahan.</figcaption></figure>' +
         '</section>' +
         '<section class="mj-sec mj-surat" id="mj-surat">' +
+          '<div class="mj-surat-bg" aria-hidden="true"><i style="background-image:url(' + P + 'momen-2.jpg)"></i></div>' +
           '<div class="mj-folio"><span>Dari Kami Berdua</span><span>03</span></div>' +
           '<p class="mj-greet" data-rv>' + c.t.greet + '</p>' +
           '<p class="mj-letter" data-rv><span class="mj-drop" aria-hidden="true">D</span><span class="sr">D</span>engan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i ' + e.intro + '</p>' +
@@ -125,7 +131,7 @@
             '<p class="mj-pull-q">“' + c.q.text + '”</p>' +
             (c.q.src ? '<cite data-rv>' + c.q.src + '</cite>' : '') +
           '</blockquote>' +
-          '<p class="mj-sign" data-rv>Salam hangat,<br><em>' + names + '</em></p>' +
+          '<div class="mj-sign" data-rv><p>Salam hangat,</p><p class="mj-sign-n">' + names + '</p><i class="mj-sign-l" aria-hidden="true"></i></div>' +
         '</section>' +
         '<section class="mj-sec mj-sosok" id="mj-sosok">' +
           '<div class="mj-folio"><span>' + (pair ? 'Sosok' : 'Yang Berbahagia') + '</span><span>05</span></div>' +
@@ -141,7 +147,7 @@
         '</section>' +
         '<section class="mj-sec mj-jadwal">' +
           '<h2 class="mj-h">Jadwal Acara</h2>' +
-          '<div class="mj-evs">' + events + '</div>' +
+          '<div class="mj-evs' + (e.split ? ' split' : '') + '">' + events + '</div>' +
           (e.split ? '' : '<div class="mj-place" data-rv><p class="mj-kick">Bertempat di</p><p class="mj-place-n">' + UK.esc(e.place || '') + '</p>' +
             '<a class="mj-btn" href="' + c.mapUrl + '" target="_blank" rel="noopener">' + UK.icon('map', 16) + 'Petunjuk arah</a></div>') +
         '</section>' +
@@ -245,6 +251,9 @@
         gsap.fromTo(el, { yPercent: 30 }, { yPercent: -30, ease: 'none', scrollTrigger: { trigger: el.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
       });
       /* huruf pertama surat membesar */
+      /* latar foto surat bergeser lebih lambat dari halaman; garis tanda tangan tergores dari kiri */
+      gsap.fromTo('.mj-surat-bg i', { yPercent: -10 }, { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.mj-surat', start: 'top bottom', end: 'bottom top', scrub: true } });
+      gsap.from('.mj-sign-l', { scaleX: 0, transformOrigin: '0% 50%', duration: 1.2, ease: 'power3.inOut', delay: 0.3, scrollTrigger: at('.mj-sign', 'top 90%') });
       gsap.from('.mj-drop', { scale: 0.4, autoAlpha: 0, transformOrigin: '0% 0%', duration: 1, ease: 'back.out(1.6)', scrollTrigger: at('.mj-surat') });
       /* kutipan "terbaca": kata demi kata menebal dari pudar ke penuh, mengikuti gulir */
       var pq = document.querySelector('.mj-pull-q');
@@ -263,7 +272,8 @@
         gsap.to(n, { v: d, duration: 1.6, ease: 'power2.out', snap: { v: 1 }, onUpdate: function () { day.textContent = n.v; }, scrollTrigger: at(day, 'top 80%') });
       }
       /* garis pemisah jadwal tumbuh dari atas */
-      gsap.from('.mj-rule', { scaleY: 0, transformOrigin: '50% 0%', duration: 1, ease: 'power3.inOut', scrollTrigger: at('.mj-evs') });
+      /* garis pemisah acara (hanya ada bila satu tempat; bila beda tempat acara tampil sebagai baris agenda) */
+      if (document.querySelector('.mj-rule')) gsap.from('.mj-rule', { scaleY: 0, transformOrigin: '50% 0%', duration: 1, ease: 'power3.inOut', scrollTrigger: at('.mj-evs') });
       /* pita judul berjalan (isi diulang empat kali, -50% = dua ulangan) */
       var tick = gsap.to('.mj-ticker-in', { xPercent: -50, duration: 30, ease: 'none', repeat: -1 }), push;
       tick.totalTime(30 * 200);   /* mulai jauh dari awal supaya bisa diputar mundur tanpa berhenti di titik nol */
