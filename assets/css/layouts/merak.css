@@ -118,7 +118,8 @@
 .mr-rek-logo { display: block; height: 32px; width: auto; max-width: 130px; margin: 0 auto 10px; padding: 6px 10px; background: #fff; border-radius: 8px; object-fit: contain; box-sizing: border-box; }
 .mr-rek-bank { display: block; color: #D3CEC4; }
 .mr .mr-rek .rek-no { display: block; margin: 4px 0; font: 600 28px 'Cormorant Garamond', serif; letter-spacing: .06em; color: #F5F2EB; font-variant-numeric: tabular-nums; }
-.mr-rek .mr-pill { margin-top: 14px; }
+.mr-rek .mr-small { display: block; }
+.mr-rek .mr-pill { margin-top: 16px; }
 
 /* penutup */
 .mr .mr-end { position: relative; padding: 24px 16px 40px; background: transparent; }

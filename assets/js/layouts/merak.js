@@ -77,7 +77,7 @@
           '<p class="mr-label">Undangan Pernikahan</p>' +
           '<h1 class="mr-script mr-cnames">' + names + '</h1>' +
           '<div class="mr-glass">' +
-            '<div class="mr-to"><div class="sg-to">Yth Bapak/Ibu/Saudara/i</div><div class="sg-guest" id="guest-name">' + c.guest + '</div></div>' +
+            '<div class="mr-to"><div class="sg-to">Kepada Yth.</div><div class="sg-guest" id="guest-name">' + c.guest + '</div></div>' +
             '<p class="mr-small">Anda diundang dengan hormat ke pernikahan kami</p>' +
             '<button class="mr-pill" id="open-btn" type="button">' + UK.icon('mail', 18) + 'Buka Undangan</button>' +
           '</div>' +
